@@ -173,8 +173,8 @@ Troque o `AssemblyVersion` em `src\App.cs`, faça o commit e o push, e rode:
 .\release.ps1 notas.md
 ```
 
-O script compila, testa e cria a release com o `LedController.zip` (para baixar) e o `LedController.exe` (que o
-atualizador procura).
+O script compila, testa e cria a release com o `LedController.zip` (para baixar), o `LedController.exe` e o
+`LedController.exe.sha256` (que o atualizador procura). Sem o `.sha256`, os apps instalados não se atualizam.
 
 ### Estrutura
 

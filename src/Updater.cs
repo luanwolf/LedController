@@ -1,31 +1,26 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Security.Cryptography;
-using System.Web.Script.Serialization;
 
-// Atualiza pelo GitHub Releases: publique uma release com tag "v0.2.0" e o LedController.exe anexado.
+// Atualiza pelo GitHub Releases: publique com release.ps1, que anexa o LedController.exe e o LedController.exe.sha256.
 static class Updater
 {
     public const string Repo = "luanwolf/LedController";
 
-    public class Release { public Version Version; public string Url, Sha256; }
-
-    public static Release Parse(string json)
+    // A página da última release redireciona para ".../releases/tag/v0.3.1". A API daria o mesmo, mas só aceita 60 consultas
+    // por hora por IP, e muitas operadoras dividem um IP entre vários clientes.
+    static Version Latest()
     {
-        var root = (Dictionary<string, object>)new JavaScriptSerializer().DeserializeObject(json);
-        var release = new Release { Version = new Version(((string)root["tag_name"]).TrimStart('v')) };
-        foreach (Dictionary<string, object> asset in (IEnumerable)root["assets"])
-            if ((string)asset["name"] == "LedController.exe")
-            {
-                release.Url = (string)asset["browser_download_url"];
-                release.Sha256 = ((string)asset["digest"]).Replace("sha256:", "");
-            }
-        return release;
+        var ask = (HttpWebRequest)WebRequest.Create("https://github.com/" + Repo + "/releases/latest");
+        ask.AllowAutoRedirect = false;
+        ask.UserAgent = "LedController";
+        ask.Timeout = 30000;
+        using (WebResponse answer = ask.GetResponse()) return FromTag(answer.Headers["Location"]);
     }
+
+    public static Version FromTag(string url) { return new Version(url.Substring(url.LastIndexOf("/tag/v") + 6)); }
 
     public static bool HashMatches(byte[] data, string sha256)
     {
@@ -52,14 +47,14 @@ static class Updater
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             using (var web = new WebClient())
             {
-                web.Headers["User-Agent"] = "LedController";
-                Release release = Parse(web.DownloadString("https://api.github.com/repos/" + Repo + "/releases/latest"));
-                if (release.Version <= current || release.Url == null) return "Você tem a versão mais recente";
-                web.Headers["User-Agent"] = "LedController";
-                byte[] data = web.DownloadData(release.Url);
-                if (!HashMatches(data, release.Sha256)) return "Atualização recusada: arquivo corrompido";
+                Version latest = Latest();
+                if (latest <= current) return "Você tem a versão mais recente";
+                string url = "https://github.com/" + Repo + "/releases/download/v" + latest + "/LedController.exe";
+                string sha256 = web.DownloadString(url + ".sha256").Trim();
+                byte[] data = web.DownloadData(url);
+                if (!HashMatches(data, sha256)) return "Atualização recusada: arquivo corrompido";
                 Swap(exe, data);
-                return "Versão " + release.Version + " pronta: reabra o app";
+                return "Versão " + latest + " pronta: reabra o app";
             }
         }
         catch (Exception) { return "Não foi possível buscar atualização"; }

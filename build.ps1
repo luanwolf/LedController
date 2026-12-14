@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $csc = "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$opts = '/nologo', '/codepage:65001', '/platform:x64', '/optimize+', '/warnaserror+', '/r:System.Web.Extensions.dll', '/r:System.Management.dll'
+$opts = '/nologo', '/codepage:65001', '/platform:x64', '/optimize+', '/warnaserror+', '/r:System.Management.dll'
 
 $test = Join-Path $env:TEMP 'LedController.SelfTest.exe'
 & $csc $opts /target:exe /main:SelfTest "/out:$test" src\*.cs tests\*.cs

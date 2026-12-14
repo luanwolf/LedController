@@ -199,9 +199,8 @@ static class SelfTest
 
         byte[] data = Encoding.ASCII.GetBytes("novo");
         string sha = BitConverter.ToString(System.Security.Cryptography.SHA256.Create().ComputeHash(data)).Replace("-", "").ToLower();
-        Updater.Release rel = Updater.Parse("{\"tag_name\":\"v0.2.0\",\"assets\":[{\"name\":\"a.zip\",\"digest\":null,\"browser_download_url\":\"x\"},{\"name\":\"LedController.exe\",\"digest\":\"sha256:" + sha + "\",\"browser_download_url\":\"https://e/LedController.exe\"}]}");
-        Check(rel.Version > new Version("0.1.0") && rel.Url == "https://e/LedController.exe", "leitura da release");
-        Check(Updater.HashMatches(data, rel.Sha256) && !Updater.HashMatches(new byte[1], rel.Sha256), "hash confere só com o arquivo certo");
+        Check(Updater.FromTag("https://github.com/luanwolf/LedController/releases/tag/v0.10.2") == new Version("0.10.2"), "leitura da versão publicada");
+        Check(Updater.HashMatches(data, sha) && !Updater.HashMatches(new byte[1], sha) && !Updater.HashMatches(data, ""), "hash confere só com o arquivo certo");
         string exe = Path.Combine(Path.GetTempPath(), "ledcontroller-" + Guid.NewGuid() + ".exe");
         File.WriteAllText(exe, "antigo");
         Updater.Swap(exe, data);
