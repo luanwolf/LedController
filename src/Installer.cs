@@ -11,6 +11,7 @@ using Microsoft.Win32;
 // ganha atalho no Menu Iniciar e aparece em Configurações > Aplicativos instalados.
 static class Installer
 {
+    public const string Publisher = "Heyash Softwares"; // Aplicativos instalados e Gerenciador de Tarefas
     static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Programs\LedController");
     static readonly string Exe = Path.Combine(Dir, "LedController.exe");
     static readonly string Shortcut = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "LED Controller.lnk");
@@ -50,7 +51,7 @@ static class Installer
             {
                 k.SetValue("DisplayName", "LED Controller");
                 k.SetValue("DisplayVersion", MainForm.AppVersion.ToString(3));
-                k.SetValue("Publisher", "Heyash");
+                k.SetValue("Publisher", Publisher);
                 k.SetValue("DisplayIcon", Exe);
                 k.SetValue("InstallLocation", Dir);
                 k.SetValue("UninstallString", "\"" + Exe + "\" --uninstall");
