@@ -188,6 +188,7 @@ static class SelfTest
                     Preview.LedColor(effect.Mode, Color.White, 4, true, led, 8, t);
         Check(true, "prévia de todos os efeitos, sem estouro após um mês ligado");
 
+        Check(Installer.Keeps("0.4.0.0", new Version("0.3.0.0")) && !Installer.Keeps("0.3.0.0", new Version("0.3.0.0")) && !Installer.Keeps("0.2.0.0", new Version("0.3.0.0")) && !Installer.Keeps(null, new Version("0.3.0.0")), "download antigo não substitui a versão instalada mais nova");
         var mouse = new Device { Kind = "Mouse", Name = "Mouse & cia", Id = "1D57:FA60", Alias = "apelido particular", Note = "Modelo fora da lista" };
         string body = SupportRequest.Body(mouse, new List<string> { "FF00/0001 0/0/64" }, Scanner.Report(new List<Device> { mouse }, true));
         Check(body.Contains("1D57:FA60") && body.Contains("FF00/0001 0/0/64") && !body.Contains("particular") && !body.Contains(Environment.UserName) && !body.Contains(Environment.MachineName), "pedido leva os códigos, sem apelido, usuário ou nome do PC");

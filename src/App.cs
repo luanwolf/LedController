@@ -14,7 +14,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("LED Controller")]
-[assembly: AssemblyVersion("0.2.0")]
+[assembly: AssemblyVersion("0.3.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 static class Program
@@ -22,7 +22,7 @@ static class Program
     [DllImport("user32", CharSet = CharSet.Unicode)] static extern int RegisterWindowMessage(string name);
     [DllImport("user32")] static extern bool PostMessage(IntPtr window, int message, IntPtr w, IntPtr l);
 
-    public static readonly int ShowMessage = RegisterWindowMessage("LedController.Show");
+    public static readonly int ShowMessage = RegisterWindowMessage("LedController.Show"), RemoveMessage = RegisterWindowMessage("LedController.Remove");
 
     [STAThread]
     static int Main(string[] args)
@@ -30,17 +30,33 @@ static class Program
         if (args.Length > 0 && args[0] == "--apply") return ApplyFromArgs(args);
         if (args.Length > 0 && args[0] == "--scan") return PawnIo.Use(Ene.Scan);
 
-        bool first;
-        using (new Mutex(true, "LedController", out first))
+        bool first, remove = Array.IndexOf(args, "--uninstall") >= 0;
+        using (var mutex = new Mutex(false, "LedController"))
         {
+            try { first = mutex.WaitOne(0); }
+            catch (AbandonedMutexException) { first = true; }
             if (!first)
             {
-                PostMessage((IntPtr)0xFFFF, ShowMessage, IntPtr.Zero, IntPtr.Zero);
+                PostMessage((IntPtr)0xFFFF, remove ? RemoveMessage : ShowMessage, IntPtr.Zero, IntPtr.Zero);
                 return 0;
             }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Theme.Dark = MainForm.Read("Dark", 1, 1) == 1;
+            Theme.ReadAccent();
+            if (remove)
+            {
+                if (Installer.ConfirmRemove(null)) Installer.Remove();
+                return 0;
+            }
             if (!Consent.Given()) return 0;
+            if (Installer.IsInstalledCopy) Installer.Register();
+            else
+            {
+                mutex.ReleaseMutex(); // a cópia instalada precisa ser a primeira instância
+                if (Installer.InstallAndOpen(args)) return 0;
+                mutex.WaitOne(0);
+            }
             Application.Run(new MainForm(Array.IndexOf(args, "--tray") >= 0));
             return 0;
         }
@@ -100,6 +116,7 @@ class MainForm : Form
     // Página de opções
     readonly Toggle dark = new Toggle(), motion = new Toggle(), startup = new Toggle(), toTray = new Toggle(), closeToTray = new Toggle(), autoUpdate = new Toggle();
     readonly FluentButton copyAll = new FluentButton { Text = "Copiar", AccessibleName = "Copiar relatório da busca" }, requestAny = new FluentButton { Text = "Pedir" };
+    readonly FluentButton removeApp = new FluentButton { Text = "Remover", AccessibleName = "Remover o app" };
     readonly SettingCard reportCard, versionCard;
 
     readonly NotifyIcon tray = new NotifyIcon();
@@ -197,6 +214,12 @@ class MainForm : Form
         copyAll.Click += (s, e) => reportCard.Value = CopyReport();
         cards.Controls.Add(reportCard = new SettingCard("", "Relatório da busca", "Inclui também as peças sem LED, que não aparecem na lista", copyAll));
         cards.Controls.Add(versionCard = new SettingCard("", "Versão " + AppVersion.ToString(3), "Software livre (GPL-2.0-or-later), feito com base no OpenRGB", null));
+        if (Installer.IsInstalledCopy)
+        {
+            removeApp.Size = requestAny.Size;
+            removeApp.Click += (s, e) => RemoveApp();
+            cards.Controls.Add(new SettingCard("\ue74d", "Remover o app", "Apaga o app, o atalho e as configurações", removeApp));
+        }
         dark.CheckedChanged += (s, e) => { Theme.Dark = dark.Checked; ApplyTheme(); SaveSettings(); };
         motion.CheckedChanged += (s, e) => { Tween.Enabled = motion.Checked; SaveSettings(); };
         startup.CheckedChanged += StartupChanged;
@@ -230,7 +253,7 @@ class MainForm : Form
 
     public static Icon AppIcon() { return new Icon(Assembly.GetExecutingAssembly().GetManifestResourceStream("app.ico")); }
 
-    static Version AppVersion { get { return Assembly.GetExecutingAssembly().GetName().Version; } }
+    public static Version AppVersion { get { return Assembly.GetExecutingAssembly().GetName().Version; } }
 
     // Medidas em 96 dpi, ajustadas à escala da tela.
     public static void Place(Control parent, Control child, int x, int y, int w, int h)
@@ -587,7 +610,7 @@ class MainForm : Form
         toTray.Checked = Read("ToTray", 1, 1) == 1;
         closeToTray.Checked = Read("CloseToTray", 0, 1) == 1;
         autoUpdate.Checked = Read("AutoUpdate", 1, 1) == 1;
-        startup.Checked = Registry.GetValue(RunKey, "LedController", null) != null;
+        startup.Checked = Startup;
         folded = Read("Folded", 0, 1) == 1;
         colorOpen = Read("ColorOpen", 1, 1) == 1;
         Tween.Enabled = motion.Checked;
@@ -623,10 +646,26 @@ class MainForm : Form
 
     void StartupChanged(object sender, EventArgs e)
     {
-        if (loading) return;
-        if (startup.Checked) Registry.SetValue(RunKey, "LedController", "\"" + Application.ExecutablePath + "\" --tray");
-        else using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
-            key.DeleteValue("LedController", false);
+        if (!loading) Startup = startup.Checked;
+    }
+
+    public static bool Startup
+    {
+        get { return Registry.GetValue(RunKey, "LedController", null) != null; }
+        set
+        {
+            if (value) Registry.SetValue(RunKey, "LedController", "\"" + Application.ExecutablePath + "\" --tray");
+            else using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
+                if (key != null) key.DeleteValue("LedController", false);
+        }
+    }
+
+    void RemoveApp()
+    {
+        if (!Installer.ConfirmRemove(this)) return;
+        leaving = loading = true; // loading: fechar não pode gravar as configurações de novo
+        Close();
+        Installer.Remove();
     }
 
     async void CheckUpdate()
@@ -839,6 +878,7 @@ class MainForm : Form
     protected override void WndProc(ref Message m)
     {
         if (m.Msg == Program.ShowMessage) Restore();
+        if (m.Msg == Program.RemoveMessage) { Restore(); BeginInvoke((Action)RemoveApp); }
         base.WndProc(ref m);
     }
 }

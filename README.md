@@ -5,7 +5,7 @@
     <a href="https://github.com/luanwolf/LedController/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/luanwolf/LedController?label=versão&color=00A5CC&style=flat-square" /></a>
     <img alt="Plataforma" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows&logoColor=white" />
     <img alt="C#" src="https://img.shields.io/badge/C%23-WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
-    <img alt="Tamanho" src="https://img.shields.io/badge/tamanho-~360%20KB-2b3140?style=flat-square" />
+    <img alt="Tamanho" src="https://img.shields.io/badge/tamanho-~370%20KB-2b3140?style=flat-square" />
     <a href="LICENSE"><img alt="Licença" src="https://img.shields.io/badge/licença-GPL--2.0--or--later-2b3140?style=flat-square" /></a>
   </p>
 </div>
@@ -50,8 +50,9 @@ Tem um aparelho que não funciona? [Peça suporte pelo próprio app](#pedir-supo
 ## Começando
 
 1. Baixe o `LedController.zip` na [página de releases](https://github.com/luanwolf/LedController/releases/latest).
-2. Extraia numa pasta fixa e abra o `LedController.exe`. Não tem instalador.
-3. Leia o aviso da primeira abertura e clique em _Entendi, continuar_.
+2. Extraia e abra o `LedController.exe`. Não precisa de administrador.
+3. Leia o aviso da primeira abertura e clique em _Entendi, continuar_. O app se instala em
+   `%LOCALAPPDATA%\Programs\LedController` e cria o atalho no Menu Iniciar. Depois disso, pode apagar o zip.
 4. Para controlar as memórias, instale o driver [PawnIO](https://pawnio.eu/). O teclado não precisa dele.
 5. Escolha o aparelho à esquerda, ajuste a luz e clique em **Aplicar**. Nas memórias, o Windows pede permissão de
    administrador a cada vez.
@@ -60,6 +61,8 @@ Tem um aparelho que não funciona? [Peça suporte pelo próprio app](#pedir-supo
 > Atualização automática: toda vez que abre, o app consulta a última release aqui no GitHub. Se tiver versão nova, ele
 > baixa, confere o SHA-256 e troca o arquivo. A versão nova vale na próxima abertura. Dá para desligar em
 > _Opções > Atualizar sozinho_.
+>
+> Quem usava a 0.2.0 só precisa abrir a versão nova uma vez: ela se instala e mantém as configurações.
 
 ## O que dá pra fazer
 
@@ -86,6 +89,7 @@ Tem um aparelho que não funciona? [Peça suporte pelo próprio app](#pedir-supo
 | Atualizar sozinho | Busca versão nova no GitHub |
 | Pedir suporte a um aparelho | Abre um pedido já preenchido |
 | Relatório da busca | Copia a lista de tudo o que foi encontrado |
+| Remover o app | Apaga o app, o atalho e as configurações |
 
 ### Pedir suporte a um aparelho
 
@@ -120,7 +124,8 @@ necessário para começar a análise. Pedir não garante o suporte: depende de d
 - **O teclado não respondeu:** feche o programa da Philco e clique em _Buscar aparelhos_.
 - **O aparelho não aparece na lista:** a lista só mostra peças em que o app reconhece LED. O relatório, em _Opções_,
   traz todas.
-- **Mudei o app de pasta:** desligue e ligue _Iniciar com o Windows_, para ele gravar o caminho novo.
+- **Instalar uma versão à mão:** feche o app (_Sair_ no ícone ao lado do relógio) e abra o `LedController.exe` novo. Se a
+  versão instalada for mais nova que a do arquivo, ela é mantida.
 
 > [!IMPORTANT]
 > Aplicar uma cor no teclado **apaga as cores personalizadas** salvas nele. O app não consegue ler essas cores antes,
@@ -136,8 +141,9 @@ necessário para começar a análise. Pedir não garante o suporte: depende de d
 
 ## Desinstalar
 
-Desligue _Iniciar com o Windows_ em _Opções_, saia pelo ícone ao lado do relógio e apague a pasta do app. As
-configurações ficam em `HKCU\Software\LedController` e podem ser apagadas também.
+Em **Configurações do Windows > Aplicativos > Aplicativos instalados**, procure _LED Controller_ e clique em _Desinstalar_.
+Ou use _Remover o app_ em _Opções_. Os dois apagam o app, o atalho e as configurações. A luz que já está nos aparelhos não
+muda, e o driver PawnIO é removido à parte.
 
 ## Desenvolvimento
 
@@ -157,6 +163,7 @@ configurações ficam em `HKCU\Software\LedController` e podem ser apagadas tamb
 ```
 
 Roda os testes de `tests\` e gera o `LedController.exe` na raiz. Os testes usam chips simulados e não mexem em nenhum LED.
+Abrir o exe de dentro do projeto instala por cima da cópia instalada (feche o app antes).
 
 ### Publicando uma versão
 
@@ -174,6 +181,7 @@ atualizador procura).
 ```text
 src/
   App.cs           # início, janela principal, configurações (registro) e bandeja
+  Installer.cs     # instalação por usuário, atalho e entrada em Aplicativos instalados
   Dialogs.cs       # aviso da primeira abertura e pedido de suporte
   Controls.cs      # tema e controles no estilo do Windows 11, e a prévia
   Scanner.cs       # busca de aparelhos e relatório

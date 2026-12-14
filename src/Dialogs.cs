@@ -37,30 +37,35 @@ class Dialog : Form
     protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); MainForm.ThemeTitleBar(this); }
 }
 
-// Aparece uma vez, antes de qualquer leitura do computador ou acesso à internet.
-class Consent : Dialog
+// Pergunta com um texto e dois botões.
+class Ask : Dialog
+{
+    public Ask(string title, string message, int height, string yes, string no) : base(title, height)
+    {
+        MainForm.Place(this, new Muted { Text = message }, 22, 66, PageWidth, height - 132);
+        ok.Text = yes;
+        ok.DialogResult = DialogResult.OK;
+        cancel.Text = no;
+        if (MainForm.ActiveForm == null) StartPosition = FormStartPosition.CenterScreen;
+    }
+}
+
+// Aparece uma vez, antes de instalar, de ler o computador ou de acessar a internet.
+static class Consent
 {
     const string Message =
         "O LED Controller vai ler quais peças este computador tem: memórias, placa-mãe, placa de vídeo, discos e aparelhos USB. Isso é necessário para localizar os LEDs e saber quais dá para controlar.\n\n"
         + "O que é lido: nome, modelo e código das peças. O app não abre seus arquivos nem guarda número de série, nome do computador ou do usuário.\n\n"
         + "Para onde vai: fica neste computador. Nenhum dado é compartilhado com terceiros.\n\n"
-        + "Internet: o app acessa o GitHub para procurar versão nova, e dá para desligar em Opções. Se um dia você pedir suporte a um aparelho, verá o texto inteiro antes de abrir o pedido.";
+        + "Internet: o app acessa o GitHub para procurar versão nova, e dá para desligar em Opções. Se um dia você pedir suporte a um aparelho, verá o texto inteiro antes de abrir o pedido.\n\n"
+        + "Instalação: ao continuar, o app se copia para a sua pasta de programas e cria um atalho no Menu Iniciar. Não precisa de administrador, e dá para remover em Aplicativos instalados.";
 
-    public Consent() : base("Antes de começar", 312)
-    {
-        StartPosition = FormStartPosition.CenterScreen;
-        MainForm.Place(this, new Muted { Text = Message }, 22, 66, PageWidth, 180);
-        ok.Text = "Entendi, continuar";
-        ok.DialogResult = DialogResult.OK;
-        cancel.Text = "Sair";
-    }
+    public static Ask Window() { return new Ask("Antes de começar", Message, 372, "Entendi, continuar", "Sair"); }
 
     public static bool Given()
     {
         if (MainForm.Read("Consent", 0, 1) == 1) return true;
-        Theme.Dark = MainForm.Read("Dark", 1, 1) == 1;
-        Theme.ReadAccent();
-        using (var dialog = new Consent()) if (dialog.ShowDialog() != DialogResult.OK) return false;
+        using (Ask ask = Window()) if (ask.ShowDialog() != DialogResult.OK) return false;
         Registry.SetValue(MainForm.SettingsKey, "Consent", 1);
         return true;
     }
