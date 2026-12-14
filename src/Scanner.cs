@@ -13,8 +13,8 @@ enum Support { Controllable, Unverified, Known, Unknown }
 
 class Device
 {
-    public const string Blocked = "Cada modelo entende comandos diferentes, e um comando errado pode desconfigurar ou estragar o aparelho. Por isso os controles ficam bloqueados até o modelo ter suporte.\n\n"
-        + "Enquanto isso, use o programa do fabricante ou os atalhos do próprio aparelho. Para pedir que ele seja incluído, clique em Pedir suporte: o pedido já abre preenchido.";
+    public const string Blocked = "Cada modelo usa comandos próprios, e mandar o comando errado pode desconfigurar ou até estragar o aparelho. Por isso os controles ficam bloqueados enquanto o modelo não tiver suporte.\n\n"
+        + "Por enquanto, troque a luz pelo programa do fabricante ou pelos atalhos do aparelho. Se quiser controlar por aqui, clique em Pedir suporte.";
 
     public Support Support;
     public string Kind, Name, Id, Note, Brand, Advice = Blocked;
@@ -82,7 +82,7 @@ static class Scanner
             device.Note = "Teclado compatível com o Philco PKB92";
         }
         else if (id == Keyboard.UsbId)
-            device.Note = "Código usado por teclados diferentes: só com o modelo exato confirmado";
+            device.Note = "Vários teclados usam este mesmo código, e este não parece ser o PKB92";
         else if (models.TryGetValue(id.Replace(":", ""), out model))
         {
             device.Support = Support.Known;
@@ -90,7 +90,7 @@ static class Scanner
         }
         else if (usb.Lamp)
         {
-            device.Advice = "O Windows já sabe controlar este aparelho. Abra Configurações, Personalização, Iluminação Dinâmica para mudar a cor.\n\nPara pedir o controle por este app, clique em Pedir suporte.";
+            device.Advice = "O próprio Windows controla a luz deste aparelho. Vá em Configurações > Personalização > Iluminação Dinâmica.\n\nSe preferir controlar por aqui, clique em Pedir suporte.";
             device.Support = Support.Known;
             device.Note = "Usa a Iluminação Dinâmica do Windows 11";
         }
@@ -122,7 +122,7 @@ static class Scanner
     {
         bool led = Regex.IsMatch(model, @"SPECTRIX|RGB", RegexOptions.IgnoreCase);
         return new Device { Kind = "Disco", Name = model, Support = led ? Support.Known : Support.Unknown, Note = led ? "Modelo com LED" : "Sem indicação de LED no nome",
-            Advice = led ? Device.Blocked : "Pelo nome do modelo, este disco não tem LED. Não há nada para ajustar aqui." };
+            Advice = led ? Device.Blocked : "Pelo nome, este disco não tem LED." };
     }
 
     // chips: resultado de Ene.Scan, ou null se ainda não foi verificado.
@@ -132,24 +132,24 @@ static class Scanner
         if (!amd)
         {
             d.Note = "Placas Intel ainda não têm suporte";
-            d.Advice = "O app fala com as memórias por um caminho que só existe em placas AMD.\n\nEnquanto isso, use o programa do fabricante da memória ou da placa-mãe.";
+            d.Advice = "O app só consegue acessar as memórias em placas AMD.\n\nPor enquanto, use o programa do fabricante da memória ou da placa-mãe.";
         }
         else if (chips > 0)
         {
             d.Support = Support.Controllable;
             d.Note = chips == Ene.Unmapped ? "Chip de LED compatível encontrado" : chips + " com chip de LED compatível";
         }
-        else if (chips == Ene.Strange) { d.Support = Support.Known; d.Note = "Chip de LED da mesma família, mas versão ainda sem suporte"; }
+        else if (chips == Ene.Strange) { d.Support = Support.Known; d.Note = "O chip de LED é da família certa, mas esta versão ainda não tem suporte"; }
         else if (chips == 0)
         {
-            d.Note = "Nenhum chip de LED compatível respondeu";
-            d.Advice = "Estas memórias podem não ter LED ou usar um chip que o app ainda não conhece.\n\nSe elas acendem, feche outros programas de RGB e clique em Verificar memórias.";
+            d.Note = "Nenhum chip de LED compatível foi encontrado";
+            d.Advice = "Estas memórias podem não ter LED ou usar um chip que o app não conhece.\n\nSe elas acendem, feche os outros programas de RGB e clique em Verificar memórias.";
         }
         else
         {
             // Aplicar também é seguro aqui: ele confere o chip antes de escrever.
             d.Support = Support.Unverified;
-            d.Note = !driver ? "Instale o driver PawnIO para controlar" : chips == null ? "O chip de LED é conferido ao aplicar" : "Não foi possível verificar o chip de LED";
+            d.Note = !driver ? "Instale o driver PawnIO para controlar" : chips == null ? "O app confere o chip de LED quando você aplica" : "Não foi possível verificar o chip de LED";
         }
         return d;
     }
@@ -206,8 +206,8 @@ static class Scanner
         }
 
         foreach (var board in Query("SELECT Manufacturer, Product FROM Win32_BaseBoard"))
-            found.Add(new Device { Kind = "Placa-mãe", Name = Text(board, "Manufacturer") + " " + Text(board, "Product"), Support = Support.Unknown, Note = "Se tiver controlador USB de LED, ele aparece como item separado",
-                Advice = "O app ainda não controla os LEDs da placa-mãe nem as fitas e fans ligados nela.\n\nFans ligados numa caixinha com controle remoto não aparecem na lista: o PC só fornece energia a eles." });
+            found.Add(new Device { Kind = "Placa-mãe", Name = Text(board, "Manufacturer") + " " + Text(board, "Product"), Support = Support.Unknown, Note = "Se ela tiver um controlador de LED por USB, ele aparece separado na lista",
+                Advice = "O app ainda não controla os LEDs da placa-mãe nem as fitas e fans ligados nela.\n\nFans com controle remoto próprio não aparecem na lista, porque o PC só manda energia para eles." });
         foreach (var gpu in Query("SELECT Name, PNPDeviceID FROM Win32_VideoController"))
             found.Add(ClassifyGpu(Text(gpu, "Name"), Text(gpu, "PNPDeviceID"), models));
         foreach (var same in UsbDevices().GroupBy(u => UsbId.Match(u.Id).Value.ToUpperInvariant()))

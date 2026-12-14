@@ -54,11 +54,11 @@ class Ask : Dialog
 static class Consent
 {
     const string Message =
-        "O LED Controller vai ler quais peças este computador tem: memórias, placa-mãe, placa de vídeo, discos e aparelhos USB. Isso é necessário para localizar os LEDs e saber quais dá para controlar.\n\n"
-        + "O que é lido: nome, modelo e código das peças. O app não abre seus arquivos nem guarda número de série, nome do computador ou do usuário.\n\n"
-        + "Para onde vai: fica neste computador. Nenhum dado é compartilhado com terceiros.\n\n"
-        + "Internet: o app acessa o GitHub para procurar versão nova, e dá para desligar em Opções. Se um dia você pedir suporte a um aparelho, verá o texto inteiro antes de abrir o pedido.\n\n"
-        + "Instalação: ao continuar, o app se copia para a sua pasta de programas e cria um atalho no Menu Iniciar. Não precisa de administrador, e dá para remover em Aplicativos instalados.";
+        "Para encontrar os LEDs, o LED Controller precisa ver quais peças este computador tem: memórias, placa-mãe, placa de vídeo, discos e aparelhos USB.\n\n"
+        + "Ele lê só o nome, o modelo e o código de cada peça. Não abre seus arquivos e não guarda número de série, nome do computador nem nome de usuário.\n\n"
+        + "Essas informações ficam no seu computador e não são compartilhadas com terceiros. Se um dia você pedir suporte a um aparelho pelo GitHub, o app mostra o texto antes de abrir a página.\n\n"
+        + "O app usa a internet para procurar versões novas no GitHub. Você pode desligar isso em Opções.\n\n"
+        + "Ao continuar, ele será instalado na sua pasta de programas, com um atalho no Menu Iniciar. Para remover, use os Aplicativos instalados do Windows.";
 
     public static Ask Window() { return new Ask("Antes de começar", Message, 372, "Entendi, continuar", "Sair"); }
 
@@ -90,12 +90,12 @@ class SupportRequest : Dialog
         var pick = new DropButton("Aparelho", choices.Select(d => d.Kind + ": " + d.Name).Concat(new[] { "Outro, que não apareceu na busca" }));
         MainForm.Place(this, new Muted { Text = "Qual aparelho?" }, 22, 64, PageWidth, 20);
         MainForm.Place(this, pick, 24, 88, PageWidth, 34);
-        MainForm.Place(this, new Muted { Text = "O pedido leva este texto:" }, 22, 136, PageWidth, 20);
+        MainForm.Place(this, new Muted { Text = "É isto que vai no pedido:" }, 22, 136, PageWidth, 20);
         text.BackColor = Theme.Control;
         text.ForeColor = Theme.Text;
         text.HandleCreated += (s, e) => SetWindowTheme(text.Handle, Theme.Dark ? "DarkMode_Explorer" : "Explorer", null);
         MainForm.Place(this, text, 24, 160, PageWidth, 250);
-        MainForm.Place(this, new Muted { Text = "O GitHub recebe o texto quando a página abrir, e o pedido fica público depois que você enviar por lá. É preciso ter uma conta no GitHub. Complete a marca e o modelo na página." }, 22, 420, PageWidth, 44);
+        MainForm.Place(this, new Muted { Text = "O GitHub recebe este texto assim que a página abre, mas o pedido só fica público depois que você enviar. Você precisa de uma conta lá e completa a marca e o modelo na página." }, 22, 420, PageWidth, 44);
         pick.Picked += i => { pick.Index = i; Choose(i); };
         int index = choices.IndexOf(selected);
         pick.Index = index < 0 ? choices.Count : index;
@@ -135,7 +135,7 @@ class SupportRequest : Dialog
             // Muitas peças: o texto vai pela área de transferência.
             Clipboard.SetText(text.Text);
             if (!TryStart(Url(chosen, null))) throw new Win32Exception();
-            MessageBox.Show(this, "O relatório é grande demais para ir no endereço. Ele já foi copiado: cole no campo Relatório com Ctrl+V.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, "O relatório ficou grande demais para abrir já preenchido, então o texto foi copiado. Cole no campo Relatório com Ctrl+V.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
             DialogResult = DialogResult.OK;
         }
         catch (ExternalException) // Win32Exception também cai aqui

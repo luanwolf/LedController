@@ -6,13 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        O jeito mais fácil é abrir este formulário pelo app, em **Opções > Pedir suporte a um aparelho**: o relatório já vem preenchido.
-        O pedido é público. Confira o texto antes de enviar.
+        Se puder, abra este formulário pelo app, em **Opções > Pedir suporte a um aparelho**. Assim o relatório já vem preenchido.
+        O pedido é público, então confira o texto antes de enviar.
   - type: input
     id: modelo
     attributes:
       label: Marca e modelo
-      description: Como está na etiqueta, na caixa ou na nota fiscal. O nome que o Windows mostra costuma ser genérico.
+      description: Use o nome da etiqueta, da caixa ou da nota fiscal, porque o que aparece no Windows costuma ser genérico.
       placeholder: "Exemplo: Philco PKB92"
     validations:
       required: true
@@ -20,19 +20,19 @@ body:
     id: programa
     attributes:
       label: Programa do fabricante
-      description: Link da página de download do programa que muda a luz desse aparelho. Se não existir, escreva "não tem".
+      description: Cole o link de onde se baixa o programa que muda a luz desse aparelho. Se ele não tiver programa, escreva "não tem".
     validations:
       required: true
   - type: textarea
     id: luz
     attributes:
       label: Como a luz funciona hoje
-      description: Quais cores e efeitos ele tem, e como você troca (programa, tecla Fn, botão ou controle remoto).
+      description: Conte quais cores e efeitos ele tem e como você troca hoje, por exemplo pelo programa, pela tecla Fn ou por controle remoto.
   - type: textarea
     id: relatorio
     attributes:
       label: Relatório do app
-      description: Preenchido pelo app. Se estiver vazio, use Opções > Relatório da busca > Copiar e cole aqui.
+      description: O app preenche este campo. Se estiver vazio, vá em Opções > Relatório da busca, clique em Copiar e cole aqui.
       render: text
     validations:
       required: true

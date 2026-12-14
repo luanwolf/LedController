@@ -207,7 +207,7 @@ class MainForm : Form
         cards.Controls.Add(Switch("", "Tema escuro", null, dark));
         cards.Controls.Add(Switch("", "Animações", "Transições ao navegar, abrir e recolher", motion));
         cards.Controls.Add(Switch("", "Iniciar com o Windows", null, startup));
-        cards.Controls.Add(Switch("", "Minimizar para a bandeja", "Continua aberto ao lado do relógio", toTray));
+        cards.Controls.Add(Switch("", "Minimizar para a bandeja", "O app continua aberto ao lado do relógio", toTray));
         cards.Controls.Add(Switch("", "Fechar para a bandeja", "Para sair, use o ícone ao lado do relógio", closeToTray));
         cards.Controls.Add(Switch("", "Atualizar sozinho", null, autoUpdate));
         requestAny.Size = new Size(Theme.Px(100), Theme.Px(34));
@@ -215,7 +215,7 @@ class MainForm : Form
         cards.Controls.Add(new SettingCard("", "Pedir suporte a um aparelho", "Abre um pedido no GitHub já preenchido", requestAny));
         copyAll.Size = requestAny.Size;
         copyAll.Click += (s, e) => reportCard.Value = CopyReport();
-        cards.Controls.Add(reportCard = new SettingCard("", "Relatório da busca", "Inclui também as peças sem LED, que não aparecem na lista", copyAll));
+        cards.Controls.Add(reportCard = new SettingCard("", "Relatório da busca", "Copia tudo o que foi encontrado, até as peças sem LED", copyAll));
         cards.Controls.Add(versionCard = new SettingCard("", "Versão " + AppVersion.ToString(3), "Software livre (GPL-2.0-or-later), feito com base no OpenRGB", null));
         if (Installer.IsInstalledCopy)
         {
@@ -468,7 +468,7 @@ class MainForm : Form
         preview.Device = device;
         title.Text = device == null ? "Nenhum aparelho com LED" : device.Label;
         subtitle.Text = device == null ? "" : device.Note + (device.Id == null ? "" : "  |  " + device.Id);
-        advice.Title = device == null ? "Nada para ajustar por enquanto" : "Este aparelho ainda não pode ser ajustado aqui";
+        advice.Title = device == null ? "Não há nada para ajustar" : "O app ainda não controla este aparelho";
         advice.Text = device != null ? device.Advice
             : devices.Count > 0 ? "A busca encontrou " + devices.Count + (devices.Count == 1 ? " peça" : " peças") + ", mas nenhuma com LED que o app conheça.\n\nSe alguma delas acende, clique em Pedir suporte."
             : "Clique em Buscar aparelhos. Se a lista continuar vazia, o serviço Instrumentação de Gerenciamento do Windows pode estar desativado.";
@@ -521,7 +521,7 @@ class MainForm : Form
     string DefaultStatus()
     {
         if (current == null || current.Look == null) return "";
-        if (current.Target == "memoria" && !PawnIo.Installed) return "Só prévia: falta o driver PawnIO para controlar as memórias.";
+        if (current.Target == "memoria" && !PawnIo.Installed) return "Falta o driver PawnIO. Sem ele, as mudanças só aparecem na prévia.";
         return current.Pending ? "Alterações ainda não aplicadas" : "";
     }
 
@@ -690,7 +690,7 @@ class MainForm : Form
         if (device.Target == "teclado") { await ApplyKeyboard(device); return; }
         if (!PawnIo.Installed)
         {
-            status.Text = "Escolha salva, mas as memórias não mudaram: falta instalar o driver PawnIO.";
+            status.Text = "Sua escolha foi salva, mas falta instalar o driver PawnIO para mudar as memórias.";
             return;
         }
         SetBusy(true);
@@ -700,7 +700,7 @@ class MainForm : Form
         try { result = await Elevated("--apply " + device.Target + " " + sent); }
         catch (Win32Exception)
         {
-            status.Text = "Cancelado: o Windows exige permissão de administrador para acessar as memórias.";
+            status.Text = "Cancelado. Para mexer nas memórias, é preciso aceitar a permissão de administrador.";
             return;
         }
         finally { SetBusy(false); }
@@ -732,8 +732,8 @@ class MainForm : Form
         }
         if (IsDisposed) return;
         DescribeRows();
-        status.Text = result > 0 ? "Aplicado no teclado." : result == 0 ? "O teclado foi desconectado ou não usa o formato do PKB92. Nada foi alterado."
-            : "Falha ao falar com o teclado. Feche o programa da Philco e tente de novo.";
+        status.Text = result > 0 ? "Aplicado no teclado." : result == 0 ? "O teclado foi desconectado ou não é compatível. Nada foi alterado."
+            : "O teclado não respondeu. Feche o programa da Philco e tente de novo.";
     }
 
     async void VerifyClicked(object sender, EventArgs e)
@@ -745,7 +745,7 @@ class MainForm : Form
         try { result = await Elevated("--scan"); }
         catch (Win32Exception)
         {
-            status.Text = "Cancelado: a verificação exige permissão de administrador.";
+            status.Text = "Cancelado. Para verificar, é preciso aceitar a permissão de administrador.";
             return;
         }
         finally { SetBusy(false); }
@@ -777,11 +777,11 @@ class MainForm : Form
         if (result > 0) return "Aplicado em " + result + (result == 1 ? " memória." : " memórias.");
         switch (result)
         {
-            case 0: return "Nenhuma memória com LED compatível respondeu.";
+            case 0: return "Nenhuma memória com LED compatível foi encontrada.";
             case PawnIo.NoDriver: return "Falta o driver PawnIO.";
-            case PawnIo.NoModule: return "Este exe foi compilado sem o módulo SmbusPIIX4.bin.";
+            case PawnIo.NoModule: return "Esta cópia do app foi compilada sem o módulo SmbusPIIX4.bin.";
             case PawnIo.NoAccess: return "O driver PawnIO recusou o acesso.";
-            default: return "Falha ao falar com as memórias. Feche outros programas de RGB ou monitoramento e tente de novo.";
+            default: return "As memórias não responderam. Feche outros programas de RGB ou de monitoramento e tente de novo.";
         }
     }
 

@@ -6,10 +6,10 @@
 | Lista de modelos com LED | Códigos e nomes extraídos do OpenRGB | GPL-2.0-or-later | `devices.txt` |
 | Módulo `SmbusPIIX4.bin` | [PawnIO.Modules 0.2.12](https://github.com/namazso/PawnIO.Modules/tree/0.2.12), de Steve-Tech e colaboradores. Código-fonte em `SmbusPIIX4.p` | LGPL-2.1-or-later | `SmbusPIIX4.bin`, sem alteração. Texto da licença em `LICENSES/` |
 
-O driver [PawnIO](https://pawnio.eu/) é instalado à parte e não vem neste repositório.
+O driver [PawnIO](https://pawnio.eu/) não vem neste repositório. Quem for usar instala por conta própria.
 
-O protocolo do teclado Philco PKB92 não veio do OpenRGB. Ele foi entendido pela análise do programa do fabricante, só
-para o app conseguir conversar com o teclado. Nenhum arquivo ou código desse programa está aqui.
+O controle do teclado Philco PKB92 não tem relação com o OpenRGB. Para descobrir os comandos, foi analisado o programa do
+fabricante, e nenhum arquivo ou código dele está aqui.
 
-As marcas citadas são dos seus donos. Este projeto não tem vínculo com OpenRGB, PawnIO, Philco, GeIL, ASUS ou qualquer
-outro fabricante.
+As marcas citadas pertencem aos seus donos. O LED Controller não tem vínculo com o OpenRGB, o PawnIO, a Philco, a GeIL, a
+ASUS nem com outro fabricante.

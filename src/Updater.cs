@@ -52,9 +52,9 @@ static class Updater
                 string url = "https://github.com/" + Repo + "/releases/download/v" + latest + "/LedController.exe";
                 string sha256 = web.DownloadString(url + ".sha256").Trim();
                 byte[] data = web.DownloadData(url);
-                if (!HashMatches(data, sha256)) return "Atualização recusada: arquivo corrompido";
+                if (!HashMatches(data, sha256)) return "O arquivo baixado veio com erro e não foi instalado";
                 Swap(exe, data);
-                return "Versão " + latest + " pronta: reabra o app";
+                return "Versão " + latest + " baixada. Reabra o app para usar";
             }
         }
         catch (Exception) { return "Não foi possível buscar atualização"; }

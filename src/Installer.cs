@@ -67,8 +67,8 @@ static class Installer
     // Pergunta antes. Chamar Remove só depois de fechar a janela principal, que salva as configurações ao sair.
     public static bool ConfirmRemove(IWin32Window owner)
     {
-        using (var ask = new Ask("Remover o LED Controller?", "O app fecha e sai do computador, junto com o atalho e as suas configurações.\n\n"
-            + "A luz que já está nos aparelhos não muda. O driver PawnIO, se estiver instalado, continua: remova à parte em Aplicativos instalados.", 226, "Remover", "Cancelar"))
+        using (var ask = new Ask("Remover o LED Controller?", "O app será fechado e apagado, junto com o atalho e as suas configurações.\n\n"
+            + "Os LEDs ficam como estão. Se você instalou o driver PawnIO, ele continua no computador e pode ser removido em Aplicativos instalados.", 226, "Remover", "Cancelar"))
             return ask.ShowDialog(owner) == DialogResult.OK;
     }
 
