@@ -1,0 +1,38 @@
+name: Pedir suporte a um aparelho
+description: Para um teclado, mouse, memória, fita ou outra peça com LED que o app ainda não controla.
+title: "Suporte: "
+labels: ["aparelho"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O jeito mais fácil é abrir este formulário pelo app, em **Opções > Pedir suporte a um aparelho**: o relatório já vem preenchido.
+        O pedido é público. Confira o texto antes de enviar.
+  - type: input
+    id: modelo
+    attributes:
+      label: Marca e modelo
+      description: Como está na etiqueta, na caixa ou na nota fiscal. O nome que o Windows mostra costuma ser genérico.
+      placeholder: "Exemplo: Philco PKB92"
+    validations:
+      required: true
+  - type: input
+    id: programa
+    attributes:
+      label: Programa do fabricante
+      description: Link da página de download do programa que muda a luz desse aparelho. Se não existir, escreva "não tem".
+    validations:
+      required: true
+  - type: textarea
+    id: luz
+    attributes:
+      label: Como a luz funciona hoje
+      description: Quais cores e efeitos ele tem, e como você troca (programa, tecla Fn, botão ou controle remoto).
+  - type: textarea
+    id: relatorio
+    attributes:
+      label: Relatório do app
+      description: Preenchido pelo app. Se estiver vazio, use Opções > Relatório da busca > Copiar e cole aqui.
+      render: text
+    validations:
+      required: true

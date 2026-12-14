@@ -1,0 +1,2086 @@
+# Modelos com LED conhecidos. Codigos e nomes extraidos do OpenRGB (GPL-2.0-or-later), https://openrgb.org
+00590001 HID LampArray Device
+03EBFF01 Wooting One (Legacy)
+03EBFF02 Wooting Two (Legacy)
+03F0028C HyperX Quadcast S
+03F00294 HyperX Quadcast S
+03F002B5 HyperX QuadCast 2 S
+03F0038F HyperX Alloy Origins 65 (HP)
+03F0048C HyperX Quadcast S
+03F00490 HyperX Pulsefire Surge (HP)
+03F0058F HyperX Alloy Elite 2 (HP)
+03F00591 HyperX Alloy Origins (HP)
+03F0068C HyperX Quadcast S
+03F0068E HyperX Pulsefire Dart (Wireless)
+03F0088E HyperX Pulsefire Dart (Wired)
+03F008C2 HyperX Eve 1800 (HP)
+03F0098C HyperX DuoCast
+03F0098F HyperX Alloy Origins Core (HP)
+03F00C8E HyperX Alloy Origins 60 (HP)
+03F00CC2 HyperX Origins 2 65 (HP)
+03F00D8B HyperX Quadcast S
+03F00D8F HyperX Pulsefire Core (HP)
+03F00F8B HyperX Quadcast S
+03F00F8D HyperX Pulsefire Mat
+03F00F8F HyperX Pulsefire Haste
+04147A3F Gigabyte Aorus 17X Keyboard
+04147A42 Gigabyte Aorus 17X Backlight
+04147A43 Gigabyte Aorus 15BKF Keyboard
+04147A44 Gigabyte Aorus 15BKF Backlight
+04147A5E Gigabyte Aorus Waterforce X II 360
+04148005 Gigabyte Aorus 16X Keyboard
+04148012 Gigabyte Aorus 16X Backlight
+04165020 ViewSonic Monitor XG270QG
+04167371 Lian Li GA II Trinity Performance
+04167373 Lian Li GA II Trinity
+0416A125 JGINYUE Internal USB Controller
+0416B23C Winbond Gaming Keyboard
+0416C345 Witmod Keyboard
+041E3256 Creative SoundBlasterX G6
+043E9A8A LG 27GN950-B Monitor
+046A0077 Cherry Keyboard MX BOARD 3.0S FL NBL
+046A0079 Cherry Keyboard MX BOARD 3.0S FL RGB
+046A0083 Cherry Keyboard MX BOARD 3.0S FL RGB KOREAN
+046A00AB Cherry Keyboard MX 1.0 FL BL
+046A00AC Cherry Keyboard MX BOARD 1.0 TKL RGB
+046A00B7 Cherry Keyboard MX BOARD 8.0 TKL RGB
+046A00BB Cherry Keyboard MX BOARD 10.0 FL RGB
+046A00C3 Cherry Keyboard G80-3000 TKL NBL
+046A00C4 Cherry Keyboard MX BOARD 2.0S FL RGB (US)
+046A00C5 Cherry Keyboard G80-3000 TKL RGB
+046A00C7 Cherry Keyboard MV BOARD 3.0 FL RGB
+046A00C9 Cherry Keyboard CCF MX 8.0 TKL BL
+046A00CA Cherry Keyboard CCF MX 1.0 TKL BL
+046A00CB Cherry Keyboard CCF MX 1.0 TKL NBL
+046A00CD Cherry Keyboard G80-3000 TKL NBL KOREAN
+046A00CE Cherry Keyboard MX BOARD 2.0S FL NBL
+046A00D2 Cherry Keyboard MX 1.0 FL NBL
+046A00D3 Cherry Keyboard MX 1.0 FL RGB
+046A00DD Cherry Keyboard G80-3000N TKL RGB (EU)
+046A00DE Cherry Keyboard G80-3000N FL RGB (EU)
+046A00DF Cherry Keyboard MX BOARD 10.0N FL RGB (EU)
+046A00E0 Cherry Keyboard G80-3000N TKL RGB (US)
+046A00E1 Cherry Keyboard G80-3000N FL RGB (US)
+046A00E2 Cherry Keyboard MX BOARD 10.0N FL RGB (US)
+046A01A6 Cherry Keyboard MX BOARD 2.0S FL RGB (EU)
+046D0A5B Logitech G933 Lightsync Headset
+046D0A5C Logitech G633 Gaming Headset
+046D0A87 Logitech G935 Gaming Headset
+046D0A89 Logitech G635 Gaming Headset
+046D0AB5 Logitech G733 Gaming Headset
+046D0AFE Logitech G733 Gaming Headset
+046D0B1F Logitech G733 Gaming Headset
+046D4053 Logitech G900 Wireless Gaming Mouse
+046D405D Logitech G403 Wireless Gaming Mouse
+046D405F Logitech Powerplay Mat
+046D4067 Logitech G903 Wireless Gaming Mouse
+046D4070 Logitech G703 Wireless Gaming Mouse
+046D4079 Logitech G Pro Wireless Gaming Mouse
+046D407F Logitech G502 Wireless Gaming Mouse
+046D4086 Logitech G703 HERO Wireless Gaming Mouse
+046D4087 Logitech G903 HERO Wireless Gaming Mouse
+046DC080 Logitech G303 Daedalus Apex
+046DC081 Logitech G900 Wireless Gaming Mouse (wired)
+046DC082 Logitech G403 Wireless Gaming Mouse (wired)
+046DC083 Logitech G403 Prodigy Gaming Mouse
+046DC084 Logitech G203 Prodigy
+046DC085 Logitech G Pro Gaming Mouse
+046DC086 Logitech G903 Wireless Gaming Mouse (wired)
+046DC087 Logitech G703 Wireless Gaming Mouse (wired)
+046DC088 Logitech G Pro Wireless Gaming Mouse (wired)
+046DC08B Logitech G502 HERO Gaming Mouse
+046DC08C Logitech G Pro HERO Gaming Mouse
+046DC08D Logitech G502 Wireless Gaming Mouse (wired)
+046DC08F Logitech G403 HERO
+046DC090 Logitech G703 HERO Wireless Gaming Mouse (wired)
+046DC091 Logitech G903 HERO Wireless Gaming Mouse (wired)
+046DC092 Logitech G203 Lightsync
+046DC09D Logitech G203 Lightsync
+046DC232 Logitech G813 RGB Mechanical Gaming Keyboard
+046DC24A Logitech G600 Gaming Mouse
+046DC332 Logitech G502 Proteus Spectrum Gaming Mouse
+046DC336 Logitech G213
+046DC33E Logitech G915 Wireless RGB Mechanical Gaming Keyboard (Wired)
+046DC33F Logitech G815 RGB Mechanical Gaming Keyboard
+046DC343 Logitech G915TKL Wireless RGB Mechanical Gaming Keyboard (Wired)
+046DC539 Logitech Lightspeed Receiver
+046DC53A Logitech G Powerplay Mousepad
+046DC541 Logitech G915 Wireless RGB Mechanical Gaming Keyboard
+046DC545 Logitech G915TKL Wireless RGB Mechanical Gaming Keyboard
+046DC547 Logitech G915 Wireless RGB Mechanical Gaming Keyboard (Receiver 2)
+04835750 EK Loop Connect
+048D6005 Ionico Light Bar
+048D600B Clevo Keyboard (ITE 8291)
+048D7001 CLEVO Lightbar
+048D8910 Clevo Keyboard (ITE 829x)
+048DC195 Lenovo Legion 5 Gen 10
+048DC197 Lenovo Legion 7 Gen 10
+048DC935 Lenovo Legion Y740
+048DC955 Lenovo 5 2020
+048DC956 Lenovo Legion 7 Gen 5
+048DC957 Lenovo Legion 7S Gen 5
+048DC963 Lenovo Ideapad 3-15ach6
+048DC965 Lenovo 5 2021
+048DC967 Lenovo Legion 7S Gen 6
+048DC968 Lenovo Legion 7 Gen 6
+048DC973 Lenovo 5 2022 Ideapad
+048DC975 Lenovo 5 2022
+048DC977 Lenovo Legion 7S Gen 7
+048DC978 Lenovo Legion 7 Gen 7
+048DC984 Lenovo 5 2023 Ideapad
+048DC985 Lenovo 5 2023
+048DC987 Lenovo Legion 7S Gen 8
+048DC988 Lenovo Legion 7 Gen 8
+048DC997 Lenovo Legion 7 Gen 9
+048DC998 Lenovo Legion 7 Gen 9
+048DCE00 Ionico Keyboard
+04D8F372 Luxafor Flag
+04D8FD0A Np93 ALPHA - Gaming Mouse
+04D90245 Ducky One Series RGB
+04D90348 Ducky Shine 7/Ducky One 2 RGB
+04D90356 Ducky One 2 RGB TKL
+04D98008 Anne Pro 2
+04D98009 Anne Pro 2
+04D9A070 Holtek USB Gaming Mouse
+04D9A1FA Holtek Mousemat
+04D9A292 Anne Pro 2
+04D9A293 Anne Pro 2
+04D9FA7E Redragon M810 Taipan
+04D9FC05 Tecknet M008
+04D9FC30 Redragon M711 Cobra
+04D9FC38 Redragon M602 Griffin
+04D9FC39 Redragon M715 Dagger
+04D9FC3A Redragon M716 Inquisitor
+04D9FC40 Redragon M921 Azzinoth
+04D9FC4D Redragon M908 Impact
+04D9FC58 Redragon M801 Sniper
+04D9FC5E Redragon M901-K-2 Perdition
+04D9FC5F Redragon M808 Storm
+04D9FC62 Redragon M711-FPS-1 Cobra FPS
+04D9FC69 Redragon M987 Reaping
+04F21830 Alienware AW510K
+04F21968 Alienware AW410K
+0543A002 ViewSonic Monitor XG270QC
+0543A004 ViewSonic Monitor XG271QG
+054C05C4 Sony DualShock 4
+054C09CC Sony DualShock 4
+054C0BA0 Sony DualShock 4
+054C0CE6 Sony DualSense
+054C0DF2 Sony DualSense Edge
+05AC024F Keychron Gaming Keyboard 1
+05AC0256 VSG Mintaka
+060B7010 Cougar 700K EVO Gaming Keyboard
+06A30DC5 MadCatz Cyborg Gaming Light
+07382221 Logitech X56 Rhino Hotas Joystick
+0738A221 Logitech X56 Rhino Hotas Throttle
+095116BE HyperX Alloy Elite RGB
+095116D3 HyperX Pulsefire Surge
+095116D7 HyperX Pulsefire FPS Pro
+095116DC HyperX Alloy FPS RGB
+095116DE HyperX Pulsefire Core
+095116E1 HyperX Pulsefire Dart (Wireless)
+095116E2 HyperX Pulsefire Dart (Wired)
+095116E4 HyperX Pulsefire Raid
+095116E5 HyperX Alloy Origins
+095116E6 HyperX Alloy Origins Core
+09511705 HyperX Fury Ultra
+09511711 HyperX Alloy Elite 2
+0951171F HyperX Quadcast S
+09511727 HyperX Pulsefire Haste
+09511734 HyperX Alloy Origins 60
+09511741 HyperX Pulsefire Mat RGB Mouse Pad XL
+0955000A Nvidia ESA - Dell XPS 730x
+09DA3666 Bloody W90 Max
+09DA37EA Bloody W60 Pro
+09DA39B6 Bloody W90 Pro
+09DA79EF Bloody W70 Max
+09DAFA10 Bloody B820R
+09DAFA60 Bloody MP 50RS
+0B05181C ASUS ROG Spatha Wired
+0B051824 ASUS ROG Spatha Wireless
+0B051835 ASUS Sagaris GK1100
+0B051845 ASUS ROG Gladius II
+0B051846 ASUS ROG Pugio
+0B051847 ASUS ROG Strix Impact
+0B05184D ASUS ROG Claymore
+0B051854 ASUS Aura Core
+0B05185B ASUS ROG Strix Evolve
+0B051866 ASUS Aura Core
+0B051867 ASUS Aura Addressable
+0B051869 ASUS Aura Core
+0B05186E ASUS ROG Strix XG32VQ
+0B051872 ASUS Aura Addressable
+0B051875 ASUS ROG Strix Flare
+0B051877 ASUS ROG Gladius II Origin
+0B051887 ASUS ROG Ryuo AIO
+0B051889 ASUS ROG AURA Terminal
+0B051890 ASUS ROG Balteus Qi
+0B051891 ASUS ROG Balteus
+0B051898 ASUS TUF Gaming M5
+0B051899 ASUS TUF Gaming K5
+0B05189E ASUS ROG Gladius II Wireless
+0B0518A0 ASUS ROG Gladius II Wireless
+0B0518A3 ASUS Aura Addressable
+0B0518A5 ASUS Aura Addressable
+0B0518AA ASUS TUF Gaming K7
+0B0518AE ASUS ROG Ryujin AIO
+0B0518AF ASUS ROG Strix Flare CoD Black Ops 4 Edition
+0B0518B1 ASUS ROG Gladius II Origin COD
+0B0518C5 ASUS ROG Throne QI
+0B0518CD ASUS ROG Gladius II Origin PNK LTD
+0B0518CF ASUS ROG Strix Flare PNK LTD
+0B0518D9 ASUS ROG Throne
+0B0518DD ASUS ROG Gladius II Core
+0B0518E1 ASUS ROG Strix Impact II
+0B0518E3 ASUS ROG Chakram (Wired)
+0B0518E5 ASUS ROG Chakram (Wireless)
+0B0518F3 ASUS Aura Motherboard
+0B0518F8 ASUS ROG Strix Scope
+0B051906 ASUS ROG Pugio II (Wired)
+0B051908 ASUS ROG Pugio II (Wireless)
+0B05190C ASUS ROG Strix Scope TKL
+0B051910 ASUS TUF Gaming M3
+0B051919 ASUS ROG Strix XG279Q
+0B051933 ASUS ROG Strix XG27W
+0B051939 ASUS Aura Motherboard
+0B05193C ASUS ROG Falchion (Wired)
+0B05193E ASUS ROG Falchion (Wireless)
+0B051945 ASUS TUF Gaming K1
+0B051947 ASUS ROG Strix Impact II Wireless USB
+0B051949 ASUS ROG Strix Impact II Wireless 2.4 Ghz
+0B051951 ASUS ROG Strix Scope RX
+0B051954 ASUS ROG Strix Scope TKL PNK LTD
+0B051956 ASUS ROG Strix Impact II Electro Punk
+0B051958 ASUS ROG Chakram Core
+0B05195C ASUS ROG Keris
+0B05195E ASUS ROG Keris Wireless USB
+0B051960 ASUS ROG Keris Wireless 2.4Ghz
+0B051962 ASUS ROG Keris Wireless Bluetooth
+0B051968 ASUS ROG Strix XG32VC
+0B051977 Asus ROG Spatha X USB
+0B051979 Asus ROG Spatha X 2.4GHz
+0B05197B ASUS ROG Gladius III
+0B05197D ASUS ROG Gladius III Wireless USB
+0B05197F ASUS ROG Gladius III Wireless 2.4Ghz
+0B051981 ASUS ROG Gladius III Wireless Bluetooth
+0B05198C ASUS ROG Strix XG27AQ
+0B051994 ASUS ROG Throne QI GUNDAM
+0B0519AF ASUS Aura Motherboard
+0B0519B6 ASUS ROG Strix SCAR 15
+0B0519B9 ASUS ROG PG32UQ
+0B0519BB ASUS ROG Strix XG27AQM
+0B0519D0 ASUS ROG Strix Scope NX TKL Moonlight White
+0B0519D2 ASUS ROG Strix Impact II Moonlight White
+0B0519F6 ASUS ROG Strix Scope NX Wireless Deluxe USB
+0B0519F8 ASUS ROG Strix Scope NX Wireless Deluxe 2.4GHz
+0B0519FC ASUS ROG Strix Flare II Animate
+0B0519FE ASUS ROG Strix Flare II
+0B051A05 ASUS ROG Strix Scope RX TKL Wireless Deluxe
+0B051A18 ASUS ROG Chakram X USB
+0B051A1A ASUS ROG Chakram X 2.4GHz
+0B051A66 ASUS ROG Keris Wireless AimPoint USB
+0B051A68 ASUS ROG Keris Wireless AimPoint 2.4Ghz
+0B051A70 ASUS ROG Gladius III Wireless AimPoint USB
+0B051A72 ASUS ROG Gladius III Wireless AimPoint 2.4Ghz
+0B051A83 ASUS ROG Azoth USB
+0B051A85 ASUS ROG Azoth 2.4GHz
+0B051A9B ASUS TUF Gaming M3 Gen II
+0B051AA6 ASUS Aura Motherboard
+0B051AAE ASUS ROG Strix Scope II 96 Wireless USB
+0B051AB3 ASUS ROG Strix Scope II
+0B051AB5 ASUS ROG Strix Scope II RX
+0B051ABE ASUS ROG Ally
+0B051AC8 Asus ROG Aura Monitor Light Bar
+0B051B12 ASUS ROG Strix Scope RX EVA-02 Edition
+0B051B29 ASUS ROG Strix LC III
+0B051B2B Asus ROG SWIFT PG32UCDM
+0B051B30 ASUS TUF Gaming K3 GEN II
+0B051B4C ASUS ROG Ally X
+0B051B78 ASUS ROG Strix Scope II 96 RX Wireless USB
+0B051BA3 Asus ROG STRIX XG27AQDMG
+0B051BB4 Asus ROG STRIX XG27UCG
+0B051BC9 Asus ROG STRIX XG27ACDNG
+0B051BCA Asus ROG SWIFT PG32UCDP
+0B051BED ASUS Aura Motherboard
+0B051C5E ASUS TUF Gaming K3 GEN II MIKU EDITION
+0B051C8D ASUS ROG Gladius III Core
+0B051C9B Asus ROG SWIFT PG32UCDMR
+0B05879E ASUS ROG Strix LC
+0BDA9201 RTL9201
+0BDA9209 RTL9209
+0BDA9210 RTL9210
+0BDA9220 RTL9220
+0C455004 EVision Keyboard 0C45:5004
+0C455104 EVision Keyboard 0C45:5104
+0C455204 EVision Keyboard 0C45:5204
+0C45652F EVision Keyboard 0C45:652F
+0C457672 EVision Keyboard 0C45:7672
+0C457698 EVision Keyboard 0C45:7698
+0C457E18 Patriot Viper V550
+0C458513 EVision Keyboard 0C45:8513
+0C458520 EVision Keyboard 0C45:8520
+0CF25130 AcerNitroHidKeyboardController
+0CF2A100 Lian Li Uni Hub - SL
+0CF2A101 Lian Li Uni Hub - AL
+0CF2A102 Lian Li Uni Hub - SL Infinity
+0CF2A103 Lian Li Uni Hub - SL V2
+0CF2A104 Lian Li Uni Hub - AL V2
+0CF2A105 Lian Li Uni Hub - SL V2 v0.5
+0CF2A200 Lian Li Strimer L Connect
+0DB00076 MSI Mystic Light Common
+0DB00B30 MSI Vigor GK30 controller
+0DB00D11 MSI Clutch GM11 controller
+0E6F0241 Lego Dimensions Toypad Base
+0FD90080 Elgato Stream Deck MK.2
+10380616 SteelSeries Apex M750
+10381122 MSI Laptop Keyboard
+1038113A MSI GE68HX Keyboard
+1038114B MSI GE68HX Lightbar
+10381161 MSI Laptop Lightbar
+10381202 SteelSeries Apex (OG)/Apex Fnatic
+10381206 SteelSeries Apex 350
+10381229 SteelSeries Siberia 350
+10381250 SteelSeries Arctis 5
+103812AA SteelSeries Arctis 5
+103812EC SteelSeries Arctis Nova 3
+10381392 SteelSeries Rival 300 Dota 2 Edition
+10381394 SteelSeries Rival 300 CS:GO Fade Edition
+1038150A SteelSeries QCK Prism Cloth Medium
+1038150D SteelSeries QCK Prism Cloth XL
+10381514 SteelSeries QCK Prism Cloth XL CS:GO Neon Rider Ed.
+10381516 SteelSeries QCK Prism Cloth 3XL
+10381518 SteelSeries QCK Prism Cloth 4XL
+1038151A SteelSeries QCK Prism Cloth 5XL
+1038151C SteelSeries QCK Prism Cloth XL CS:GO Neo Noir Ed.
+1038151E SteelSeries QCK Prism Cloth XL Destiny Ed.
+10381520 SteelSeries QCK Prism Cloth XL Destiny 2 Lightfall Ed.
+10381610 SteelSeries Apex Pro
+10381612 SteelSeries Apex 7
+10381614 SteelSeries Apex Pro TKL
+10381618 SteelSeries Apex 7 TKL
+1038161A SteelSeries Apex 3
+1038161C SteelSeries Apex 5
+10381620 SteelSeries Apex 9 Mini
+10381622 SteelSeries Apex 3 TKL
+10381628 SteelSeries Apex Pro TKL 2023 Wired
+10381630 SteelSeries Apex Pro TKL 2023 Wireless
+10381632 SteelSeries Apex Pro TKL 2023 Wireless
+10381634 SteelSeries Apex 9 TKL
+10381640 SteelSeries Apex Pro 3
+10381642 SteelSeries Apex Pro TKL Gen 3 Wired
+10381644 SteelSeries Apex Pro TKL Gen 3 Wireless
+10381646 SteelSeries Apex Pro TKL Gen 3 Wireless
+10381700 SteelSeries Rival 700
+10381702 SteelSeries Rival 100
+1038170C SteelSeries Rival 100 DotA 2 Edition
+10381710 SteelSeries Rival 300
+10381714 Acer Predator Gaming Mouse (Rival 300)
+10381716 SteelSeries Rival 300 CS:GO Fade Edition (stm32)
+10381718 SteelSeries Rival 300 HP Omen Edition
+1038171A SteelSeries Rival 300 CS:GO Hyperbeast Edition
+1038171E SteelSeries Rival 310 CS:GO Howl Edition
+10381720 SteelSeries Rival 310
+10381722 SteelSeries Sensei 310
+10381724 SteelSeries Rival 600
+10381726 SteelSeries Rival 650 Wireless
+10381729 SteelSeries Rival 110
+1038172B SteelSeries Rival 650
+1038172E SteelSeries Rival 600 Dota 2 Edition
+10381730 SteelSeries Rival 710
+10381736 SteelSeries Rival 310 PUBG Edition
+10381814 SteelSeries Rival 105
+10381816 SteelSeries Rival 106
+10381824 SteelSeries Rival 3 (Old Firmware)
+10381830 SteelSeries Rival 3 Wireless
+10381832 SteelSeries Sensei TEN
+10381834 SteelSeries Sensei TEN CS:GO Neon Rider Edition
+10381836 SteelSeries Aerox 3 Wired
+10381838 SteelSeries Aerox 3 Wireless
+1038183A SteelSeries Aerox 3 Wireless Wired
+1038183C SteelSeries Rival 5
+1038184C SteelSeries Rival 3
+10381850 SteelSeries Aerox 5 Wired
+10381852 SteelSeries Aerox 5 Wireless
+10381854 SteelSeries Aerox 5 Wireless Wired
+10381858 SteelSeries Aerox 9 Wireless
+1038185A SteelSeries Aerox 9 Wireless Wired
+1038185C SteelSeries Aerox 5 Destiny 2 Edition Wireless
+1038185E SteelSeries Aerox 5 Destiny 2 Edition Wireless Wired
+10381860 SteelSeries Aerox 5 Diablo IV Edition Wireless
+10381862 SteelSeries Aerox 5 Diablo IV Edition Wireless Wired
+10381878 SteelSeries Aerox 3 CS2 Dragon Lore Edition Wireless
+1038187A SteelSeries Aerox 3 CS2 Dragon Lore Edition Wireless Wired
+10381890 SteelSeries Aerox 3 Wireless Gen 2
+103C84FD HP Omen 30L
+10447A30 Gigabyte AORUS C300 GLASS
+10447A40 Gigabyte Aorus M2
+10447A42 Gigabyte AORUS ATC800
+10F55001 Turtle Beach Vulcan II TKL Pro
+10F5501B Turtle Beach Vulcan II
+10F55023 Turtle Beach Vulcan II TKL
+10F5503A Turtle Beach Command Series KP7
+12096D02 MNT Reform Keyboard
+12096D06 MNT Pocket Reform Keyboard
+125F9418 XPG Summoner Gaming Keyboard
+12CF0412 Cougar Revenger ST
+13686077 YICO 8 ELITE
+13686078 YICO 08 ELITE
+13686079 YICO 08 ELITE
+145F0248 Trust GXT 180
+145F026D Trust GXT 114
+14621562 MSI Mystic Light MS_1562
+14621563 MSI Mystic Light MS_1563
+14621564 MSI Mystic Light MS_1564
+14621601 MSI Keyboard MS_1565
+14621720 MSI Mystic Light MS_1720
+14623EA4 MSI Mystic Light MS_3EA4
+14623FA4 MSI Monitor (Gaming Controller)
+14624459 MSI Mystic Light MS_4459
+14627B10 MSI Mystic Light MS_7B10
+14627B12 MSI Mystic Light MS_7B12
+14627B16 MSI Mystic Light MS_7B16
+14627B17 MSI Mystic Light MS_7B17
+14627B18 MSI Mystic Light MS_7B18
+14627B50 MSI Mystic Light MS_7B50
+14627B85 MSI Mystic Light MS_7B85
+14627B92 MSI Mystic Light MS_7B92
+14627B93 MSI Mystic Light MS_7B93
+14627B94 MSI Mystic Light MS_7B94
+14627B96 MSI Mystic Light MS_7B96
+14627C02 MSI Mystic Light MS_7C02
+14627C34 MSI Mystic Light MS_7C34
+14627C35 MSI Mystic Light MS_7C35
+14627C36 MSI Mystic Light MS_7C36
+14627C37 MSI Mystic Light MS_7C37
+14627C42 MSI Mystic Light MS_7C42
+14627C56 MSI Mystic Light MS_7C56
+14627C59 MSI Mystic Light MS_7C59
+14627C60 MSI Mystic Light MS_7C60
+14627C67 MSI Mystic Light MS_7C67
+14627C70 MSI Mystic Light MS_7C70
+14627C71 MSI Mystic Light MS_7C71
+14627C73 MSI Mystic Light MS_7C73
+14627C75 MSI Mystic Light MS_7C75
+14627C76 MSI Mystic Light MS_7C76
+14627C77 MSI Mystic Light MS_7C77
+14627C79 MSI Mystic Light MS_7C79
+14627C80 MSI Mystic Light MS_7C80
+14627C81 MSI Mystic Light MS_7C81
+14627C82 MSI Mystic Light MS_7C82
+14627C83 MSI Mystic Light MS_7C83
+14627C84 MSI Mystic Light MS_7C84
+14627C85 MSI Mystic Light MS_7C85
+14627C86 MSI Mystic Light MS_7C86
+14627C87 MSI Mystic Light MS_7C87
+14627C88 MSI Mystic Light MS_7C88
+14627C89 MSI Mystic Light MS_7C89
+14627C90 MSI Mystic Light MS_7C90
+14627C91 MSI Mystic Light MS_7C91
+14627C92 MSI Mystic Light MS_7C92
+14627C94 MSI Mystic Light MS_7C94
+14627C95 MSI Mystic Light MS_7C95
+14627C96 MSI Mystic Light MS_7C96
+14627C98 MSI Mystic Light MS_7C98
+14627C99 MSI Mystic Light MS_7C99
+14627D03 MSI Mystic Light MS_7D03
+14627D04 MSI Mystic Light MS_7D04
+14627D06 MSI Mystic Light MS_7D06
+14627D07 MSI Mystic Light MS_7D07
+14627D08 MSI Mystic Light MS_7D08
+14627D09 MSI Mystic Light MS_7D09
+14627D13 MSI Mystic Light MS_7D13
+14627D14 MSI Mystic Light MS_7D14
+14627D15 MSI Mystic Light MS_7D15
+14627D17 MSI Mystic Light MS_7D17
+14627D18 MSI Mystic Light MS_7D18
+14627D19 MSI Mystic Light MS_7D19
+14627D20 MSI Mystic Light MS_7D20
+14627D25 MSI Mystic Light MS_7D25
+14627D27 MSI Mystic Light MS_7D27
+14627D28 MSI Mystic Light MS_7D28
+14627D29 MSI Mystic Light MS_7D29
+14627D30 MSI Mystic Light MS_7D30
+14627D31 MSI Mystic Light MS_7D31
+14627D32 MSI Mystic Light MS_7D32
+14627D33 MSI Mystic Light MS_7D33
+14627D36 MSI Mystic Light MS_7D36
+14627D37 MSI Mystic Light MS_7D37
+14627D38 MSI Mystic Light MS_7D38
+14627D40 MSI Mystic Light MS_7D40
+14627D41 MSI Mystic Light MS_7D41
+14627D42 MSI Mystic Light MS_7D42
+14627D43 MSI Mystic Light MS_7D43
+14627D46 MSI Mystic Light MS_7D46
+14627D50 MSI Mystic Light MS_7D50
+14627D51 MSI Mystic Light MS_7D51
+14627D52 MSI Mystic Light MS_7D52
+14627D53 MSI Mystic Light MS_7D53
+14627D54 MSI Mystic Light MS_7D54
+14627D59 MSI Mystic Light MS_7D59
+14627D67 MSI Mystic Light MS_7D67
+14627D69 MSI Mystic Light MS_7D69
+14627D70 MSI Mystic Light MS_7D70
+14627D73 MSI Mystic Light MS_7D73
+14627D74 MSI Mystic Light MS_7D74
+14627D75 MSI Mystic Light MS_7D75
+14627D76 MSI Mystic Light MS_7D76
+14627D77 MSI Mystic Light MS_7D77
+14627D78 MSI Mystic Light MS_7D78
+14627D86 MSI Mystic Light MS_7D86
+14627D88 MSI Mystic Light MS_7D88
+14627D89 MSI Mystic Light MS_7D89
+14627D90 MSI Mystic Light MS_7D90
+14627D91 MSI Mystic Light MS_7D91
+14627D93 MSI Mystic Light MS_7D93
+14627D96 MSI Mystic Light MS_7D96
+14627D97 MSI Mystic Light MS_7D97
+14627D98 MSI Mystic Light MS_7D98
+14627D99 MSI Mystic Light MS_7D99
+14627E01 MSI Mystic Light MS_7E01
+14627E03 MSI Mystic Light MS_7E03
+14627E06 MSI Mystic Light MS_7E06
+14627E07 MSI Mystic Light MS_7E07
+14627E09 MSI Mystic Light MS_7E09
+14627E10 MSI Mystic Light MS_7E10
+14627E20 MSI Mystic Light MS_7E20
+14627E30 MSI Mystic Light MS_7E30
+14627E32 MSI Mystic Light MS_7E32
+14627E34 MSI Mystic Light MS_7E34
+14627E59 MSI Mystic Light MS_7E59
+14627E66 MSI Mystic Light MS_7E66
+14627E70 MSI Mystic Light MS_7E70
+14627E76 MSI Mystic Light MS_7E76
+14627E80 MSI Mystic Light MS_7E80
+14627E81 MSI Mystic Light MS_7E81
+14627E86 MSI Mystic Light MS_7E86
+1462905D MSI Mystic Light MS_905D
+1462B926 MSI Mystic Light MS_B926
+15320024 Razer Mamba 2012 (Wired)
+15320025 Razer Mamba 2012 (Wireless)
+1532003E Razer Naga Epic Chroma
+15320043 Razer Deathadder Chroma
+15320044 Razer Mamba 2015 (Wired)
+15320045 Razer Mamba 2015 (Wireless)
+15320046 Razer Mamba Tournament Edition
+1532004C Razer Diamondback
+15320050 Razer Naga Hex V2
+15320053 Razer Naga Chroma
+15320059 Razer Lancehead 2017 (Wired)
+1532005A Razer Lancehead 2017 (Wireless)
+1532005C Razer Deathadder Elite
+15320060 Razer Lancehead Tournament Edition
+15320064 Razer Basilisk
+15320065 Razer Basilisk Essential
+15320067 Razer Naga Trinity
+15320068 Razer Firefly Hyperflux
+15320069 Razer Mamba Hyperflux (Wired)
+1532006A Razer Abyssus Elite D.Va Edition
+1532006B Razer Abyssus Essential
+1532006C Razer Mamba Elite
+1532006E Razer Deathadder Essential
+1532006F Razer Lancehead 2019 (Wireless)
+15320070 Razer Lancehead 2019 (Wired)
+15320071 Razer Deathadder Essential White Edition
+15320072 Razer Mamba 2018 (Wireless)
+15320073 Razer Mamba 2018 (Wired)
+15320078 Razer Viper
+1532007A Razer Viper Ultimate (Wired)
+1532007B Razer Viper Ultimate (Wireless)
+1532007C Razer Deathadder V2 Pro (Wired)
+1532007D Razer Deathadder V2 Pro (Wireless)
+1532007E Razer Mouse Dock Chroma
+15320084 Razer Deathadder V2
+15320085 Razer Basilisk V2
+15320086 Razer Basilisk Ultimate (Wired)
+15320088 Razer Basilisk Ultimate (Wireless)
+1532008A Razer Viper Mini
+1532008C Razer Deathadder V2 Mini
+1532008D Razer Naga Left Handed
+1532008F Razer Naga Pro (Wired)
+15320090 Razer Naga Pro (Wireless)
+15320091 Razer Viper 8kHz
+15320093 Razer Naga Classic
+15320098 Razer Deathadder Essential V2
+15320099 Razer Basilisk V3
+153200A3 Razer Cobra
+153200A4 Razer Mouse Dock Pro
+153200A7 Razer Naga Pro V2 (Wired)
+153200A8 Razer Naga Pro V2 (Wireless)
+153200AA Razer Basilisk V3 Pro (Wired)
+153200AB Razer Basilisk V3 Pro (Wireless)
+153200AF Razer Cobra Pro (Wired)
+153200B0 Razer Cobra Pro (Wireless)
+153200B9 Razer Basilisk V3 X HyperSpeed
+153200CB Razer Basilisk V3 35K
+153200CC Razer Basilisk V3 Pro 35K (Wired)
+153200CD Razer Basilisk V3 Pro 35K (Wireless)
+153200D6 Razer Basilisk V3 Pro 35K Phantom Green (Wired)
+153200D7 Razer Basilisk V3 Pro 35K Phantom Green (Wireless)
+153200E2 Razer Basilisk V4 Pro (Wired)
+153200E3 Razer Basilisk V4 Pro (Wireless)
+153200E7 Razer Naga Pro V3 (Wired)
+153200E8 Razer Naga Pro V3 (Wireless)
+153200F1 Razer Mouse Dock V2 Pro
+15320203 Razer Blackwidow Chroma
+15320204 Razer Deathstalker Chroma
+15320205 Razer Blade Stealth (2016)
+15320207 Razer Orbweaver Chroma
+15320208 Razer Tartarus Chroma
+15320209 Razer Blackwidow Chroma Tournament Edition
+1532020F Razer Blade (2016)
+15320210 Razer Blade Pro (2016)
+15320211 Razer Blackwidow Overwatch
+15320215 Razer Core
+15320216 Razer Blackwidow X Chroma
+1532021A Razer Blackwidow X Chroma Tournament Edition
+1532021E Razer Ornata Chroma
+15320220 Razer Blade Stealth (Late 2016)
+15320221 Razer Blackwidow Chroma V2
+15320224 Razer Blade (Late 2016)
+15320225 Razer Blade Pro (2017)
+15320226 Razer Huntsman Elite
+15320227 Razer Huntsman
+15320228 Razer Blackwidow Elite
+1532022A Razer Cynosa Chroma
+1532022B Razer Tartarus V2
+1532022D Razer Blade Stealth (2017)
+1532022F Razer Blade Pro (2017 FullHD)
+15320232 Razer Blade Stealth (Late 2017)
+15320233 Razer Blade 15 (2018 Advanced)
+15320234 Razer Blade Pro (2019)
+15320239 Razer Blade Stealth (2019)
+1532023A Razer Blade 15 (2019 Advanced)
+1532023B Razer Blade 15 (2018 Base)
+1532023F Razer Cynosa Lite
+15320240 Razer Blade 15 (2018 Mercury)
+15320241 Razer Blackwidow 2019
+15320243 Razer Huntsman Tournament Edition
+15320244 Razer Tartarus Pro
+15320245 Razer Blade 15 (2019 Mercury)
+15320246 Razer Blade 15 (2019 Base)
+1532024A Razer Blade Stealth (Late 2019)
+1532024C Razer Blade Pro (Late 2019)
+1532024D Razer Blade 15 (2019 Studio)
+1532024E Razer Blackwidow V3
+15320252 Razer Blade Stealth (2020)
+15320253 Razer Blade 15 (2020 Advanced)
+15320255 Razer Blade 15 (2020 Base)
+15320256 Razer Blade Pro 17 (2020)
+15320257 Razer Huntsman Mini
+15320258 Razer Blackwidow V3 Mini (Wired)
+15320259 Razer Blade Stealth (Late 2020)
+1532025A Razer Blackwidow V3 Pro (Wired)
+1532025C Razer Blackwidow V3 Pro (Wireless)
+1532025D Razer Ornata Chroma V2
+1532025E Razer Cynosa Chroma V2
+15320266 Razer Huntsman V2 Analog
+15320268 Razer Blade 15 (Late 2020)
+1532026A Razer Book 13 (2020)
+1532026B Razer Huntsman V2 TKL
+1532026C Razer Huntsman V2
+1532026D Razer Blade 15 (2021 Advanced)
+1532026F Razer Blade 15 (2021 Base)
+15320270 Razer Blade 14 (2021)
+15320271 Razer Blackwidow V3 Mini (Wireless)
+15320276 Razer Blade 15 (Late 2021 Advanced)
+15320279 Razer Blade Pro 17 (2021)
+1532027A Razer Blade 15 (2021 Base)
+15320282 Razer Huntsman Mini Analog
+15320287 Razer Blackwidow V4
+1532028A Razer Blade 15 (2022)
+1532028C Razer Blade 14 (2022)
+1532028D Razer Blackwidow V4 Pro
+1532028F Razer Ornata V3
+15320290 Razer Deathstalker V2 Pro (Wireless)
+15320292 Razer Deathstalker V2 Pro (Wired)
+15320293 Razer Blackwidow V4 X
+15320294 Razer Ornata V3 X
+15320295 Razer Deathstalker V2
+15320296 Razer Deathstalker V2 Pro TKL (Wireless)
+15320298 Razer Deathstalker V2 Pro TKL (Wired)
+1532029D Razer Blade 14 (2023)
+153202A1 Razer Ornata V3 Rev2
+153202A2 Razer Ornata V3 X Rev2
+153202A3 Razer Ornata V3 TKL
+153202A5 Razer Blackwidow V4 75% (Wired)
+153202A6 Razer Huntsman V3 Pro
+153202A7 Razer Huntsman V3 Pro TKL White
+153202B3 Razer Blackwidow V4 Pro 75% (Wired)
+153202B4 Razer Blackwidow V4 Pro 75% (Wireless)
+153202D2 Razer Blackwidow V4 Low Profile TKL (Wireless)
+153202D4 Razer Blackwidow V4 Low Profile TKL (Wired)
+153202D5 Razer Blackwidow V4 TKL (Wireless)
+153202D7 Razer Blackwidow V4 TKL (Wired)
+153202E4 Razer Huntsman V3 HE Magnetic Mini
+15320501 Razer Kraken 7.1
+15320504 Razer Kraken 7.1 Chroma
+15320506 Razer Kraken 7.1
+15320510 Razer Kraken 7.1 V2
+15320517 Razer Nommo Chroma
+15320518 Razer Nommo Pro
+15320527 Razer Kraken Ultimate
+15320532 Razer Leviathan V2
+15320533 Razer Kraken V3 HyperSense
+15320537 Razer Kraken V3 X
+15320549 Razer Kraken V3
+1532054A Razer Leviathan V2 X
+15320554 Razer Kraken Kitty V2 Pro
+15320560 Razer Kraken Kitty Black Edition V2
+1532056B Razer Kraken V4 (Wired)
+1532056C Razer Kraken V4 (Wireless)
+15320587 Razer Kraken Kitty V3 Pro (Wired)
+15320588 Razer Kraken Kitty V3 Pro (Wireless)
+15320A24 Razer Blackwidow V3 TKL
+15320C00 Razer Firefly
+15320C01 Razer Goliathus
+15320C02 Razer Goliathus Extended
+15320C04 Razer Firefly V2
+15320C05 Razer Strider Chroma
+15320C06 Razer Goliathus Chroma 3XL
+15320C08 Razer Firefly V2 Pro
+15320F03 Razer Tiamat 7.1 V2
+15320F07 Razer Chroma Mug Holder
+15320F08 Razer Base Station Chroma
+15320F09 Razer Chroma HDK
+15320F0D Razer Laptop Stand Chroma
+15320F0E Razer Chroma PC Case Lighting Kit
+15320F13 Lian Li O11 Dynamic - Razer Edition
+15320F19 Razer Kraken Kitty Edition
+15320F1A Razer Core X
+15320F1B Razer Seiren Emote
+15320F1D Razer Mouse Bungee V3 Chroma
+15320F1F Razer Chroma Addressable RGB Controller
+15320F20 Razer Base Station V2 Chroma
+15320F21 Razer Kraken Kitty Black Edition
+15320F26 Razer Charging Pad Chroma
+15320F28 Razer Raptor 27 (165 Hz)
+15320F2B Razer Laptop Stand Chroma V2
+15320F35 Razer Hanbo Chroma
+15320F52 Razer Thunderbolt 5 Dock Chroma
+16D01123 SRGBmods Pico LED Controller
+16D01205 SRGBMods LED Controller v1
+16D21616 Nollie 28 12
+16D21617 Nollie 28 L1
+16D21618 Nollie 28 L2
+16D21F01 Nollie 8CH
+16D21F11 Nollie 1CH
+16D51F01 Nollie 8_OS2
+16D51F11 Nollie 1_OS2
+16D52A01 Nollie 1_OS2_1
+16D52A08 Nollie 8_OS2_1
+16D52A16 Nollie 16_OS2_1
+16D52A32 Nollie 32_OS2_1
+16D52C08 Prism8 8_OS2_1
+16D54714 Nollie 32_OS2
+16D54716 Nollie 16_OS2
+1770FF00 MSI 3-Zone Laptop
+17EF60D5 Lenovo Legion K500
+17EF60E4 Lenovo Legion M300
+17EF619A Lenovo Legion K510 Mini Pro
+17EFC955 Lenovo
+187C0550 Dell G Series LED Controller
+187C0551 Dell G Series LED Controller
+187C100E Alienware AW3423DWF
+187C1013 Alienware AW3225QF
+187C1020 Alienware AW3226Q
+18B50070 Klipsch ProMedia Lumina
+195D1016 ASUS ROG Strix Claw
+195D2047 ASUS Cerberus Mech
+195D2061 Dark Project KD3B V2
+1A2C1511 Red Square Keyrox TKL
+1A2C2511 Red Square Keyrox TKL V2
+1A86E30B JGINYUE Internal USB ControllerV2
+1A86E316 Skydimo SK0902
+1A86FE07 Robobloq Monitor Light Strip
+1B1C0A14 Corsair Void Pro Wireless
+1B1C0A17 Corsair Void Pro USB
+1B1C0A1A Corsair Void Pro Wireless
+1B1C0A1D Corsair Void Pro USB
+1B1C0A34 Corsair ST100 RGB
+1B1C0C0B Corsair Lighting Node Pro
+1B1C0C10 Corsair Commander Pro
+1B1C0C17 Corsair Hydro H115i Platinum
+1B1C0C18 Corsair Hydro H100i Platinum
+1B1C0C19 Corsair Hydro H100i Platinum SE
+1B1C0C1A Corsair Lighting Node Core
+1B1C0C1C Corsair Commander Core
+1B1C0C1D Corsair Commander Core
+1B1C0C1E Corsair LS100 Lighting Kit
+1B1C0C20 Corsair Hydro H100i Pro XT
+1B1C0C21 Corsair Hydro H115i Pro XT
+1B1C0C22 Corsair Hydro H150i Pro XT
+1B1C0C23 Corsair LT100
+1B1C0C29 Corsair Hydro H60i Pro XT
+1B1C0C2A Corsair Commander Core XT
+1B1C0C2D Corsair Hydro H100i Pro XT v2
+1B1C0C32 Corsair Commander Core
+1B1C0C35 Corsair Hydro H100i Elite
+1B1C0C36 Corsair Hydro H115i Elite
+1B1C0C37 Corsair Hydro H150i Elite
+1B1C0C3C Corsair Commander Core
+1B1C0C3D Corsair Commander Core
+1B1C0C3E Corsair Commander Core
+1B1C0C3F Corsair iCUE Link System Hub
+1B1C0C40 Corsair Hydro H100i Elite White
+1B1C0C41 Corsair Hydro H150i Elite White
+1B1C1B11 Corsair K95 RGB
+1B1C1B12 Corsair M65
+1B1C1B13 Corsair K70 RGB
+1B1C1B17 Corsair K65 RGB
+1B1C1B1E Corsair Scimitar RGB
+1B1C1B20 Corsair Strafe
+1B1C1B2D Corsair K95 RGB PLATINUM
+1B1C1B2E Corsair M65 PRO
+1B1C1B2F Corsair Sabre RGB
+1B1C1B32 Corsair Sabre RGB Optical
+1B1C1B33 Corsair K70 LUX RGB
+1B1C1B34 Corsair Glaive RGB
+1B1C1B36 Corsair K70 LUX
+1B1C1B37 Corsair K65 LUX RGB
+1B1C1B38 Corsair K70 RGB RAPIDFIRE
+1B1C1B39 Corsair K65 RGB RAPIDFIRE
+1B1C1B3B Corsair MM800 RGB Polaris
+1B1C1B3C Corsair Harpoon RGB
+1B1C1B3D Corsair K55 RGB
+1B1C1B3E Corsair Scimitar PRO RGB
+1B1C1B3F Corsair K68 RED
+1B1C1B44 Corsair Strafe Red
+1B1C1B48 Corsair Strafe MK.2
+1B1C1B4B Corsair Dark Core RGB SE (Wired)
+1B1C1B4C Corsair Ironclaw Wireless (Wired)
+1B1C1B4F Corsair K68 RGB
+1B1C1B55 Corsair K70 RGB MK.2 Low Profile
+1B1C1B5A Corsair M65 RGB Elite
+1B1C1B5C Corsair Nightsword
+1B1C1B5D Corsair Ironclaw RGB
+1B1C1B5E Corsair Harpoon Wireless (Wired)
+1B1C1B65 Corsair Slipstream Wireless Receiver SW
+1B1C1B66 Corsair Slipstream Wireless Receiver HW
+1B1C1B6B Corsair K70 RGB MK.2 SE
+1B1C1B6E Corsair K57 RGB (Wired)
+1B1C1B70 Corsair M55 RGB PRO
+1B1C1B73 Corsair K70 RGB TKL
+1B1C1B74 Corsair Glaive RGB PRO
+1B1C1B75 Corsair Harpoon RGB PRO
+1B1C1B7C Corsair K100 RGB Optical
+1B1C1B7D Corsair K100 MX Red
+1B1C1B7E Corsair Dark Core RGB Pro SE (Wired)
+1B1C1B82 Corsair K95 RGB PLATINUM SE
+1B1C1B89 Corsair K95 RGB PLATINUM XT
+1B1C1B8B Corsair Scimitar Elite RGB
+1B1C1B8D Corsair K60 RGB PRO SE
+1B1C1B93 Corsair Katar Pro
+1B1C1B9B Corsair MM700
+1B1C1B9E Corsair M65 RGB Ultra Wired
+1B1C1BA0 Corsair K60 RGB PRO
+1B1C1BA1 Corsair K55 RGB PRO XT
+1B1C1BA4 Corsair K55 RGB PRO
+1B1C1BA5 Corsair K68 RED SHADOW
+1B1C1BA6 Corsair Slipstream Wireless Receiver HW
+1B1C1BAC Corsair Katar Pro XT
+1B1C1BAD Corsair K60 RGB PRO Low Profile
+1B1C1BAF Corsair K65 Mini
+1B1C1BB3 Corsair K70 RGB PRO V2
+1B1C1BB5 Corsair M65 RGB Ultra Wireless (Wired)
+1B1C1BB6 Corsair K70 PRO MINI WIRELESS Black
+1B1C1BB9 Corsair K70 RGB TKL Champion Series
+1B1C1BBA Corsair Katar Pro V2
+1B1C1BC4 Corsair K70 RGB PRO
+1B1C1BC5 Corsair K100 RGB Optical
+1B1C1BC6 Corsair K70 RGB PRO Optomechanical
+1B1C1BC7 Corsair K60 RGB PRO TKL Black
+1B1C1BC9 Corsair MM700 3XL
+1B1C1BD3 Corsair K70 PRO MINI WIRELESS White
+1B1C1BD4 Corsair K70 PRO OPX White
+1B1C1BDC Corsair M75 Wireless
+1B1C1BE3 Corsair Scimitar Elite RGB
+1B1C1BED Corsair K60 RGB PRO TKL White
+1B1C1BF0 Corsair M75 Gaming Mouse
+1B1C1BF1 Corsair M75 Wireless (Wired)
+1B1C1BFD Corsair K70 Core RGB
+1B1C1D00 Corsair 1000D Obsidian
+1B1C1D04 Corsair SPEC OMEGA RGB
+1B1C2B00 Corsair Ironclaw Wireless SE
+1B1C2B01 Corsair K70 Core RGB TKL
+1B1C2B32 Corsair Ironclaw Wireless SE (Wired)
+1C4FEE88 OKS Optical Axis RGB
+1C577ED0 Zalman Z Sync
+1D340004 Dream Cheeky Webmail Notifier
+1E71170E NZXT Kraken X2
+1E711712 CRYORIG H7 Quad Lumi
+1E711714 NZXT Smart Device V1
+1E711715 NZXT Kraken M2
+1E712001 NZXT Hue 2
+1E712002 NZXT Hue 2 Ambient
+1E712005 NZXT Hue 2 Motherboard
+1E712006 NZXT Smart Device V2
+1E712007 NZXT Kraken X3 Series
+1E712009 NZXT RGB & Fan Controller
+1E71200B NZXT Hue 2 Motherboard
+1E71200D NZXT Smart Device V2
+1E71200E NZXT RGB & Fan Controller
+1E71200F NZXT Smart Device V2
+1E712010 NZXT RGB & Fan Controller
+1E712011 NZXT RGB & Fan Controller
+1E712012 NZXT RGB Controller
+1E712014 NZXT Kraken X3 Series RGB
+1E712019 NZXT RGB & Fan Controller
+1E71201B NZXT B650E Motherboard
+1E71201F NZXT RGB & Fan Controller
+1E712020 NZXT RGB & Fan Controller
+1E712021 NZXT RGB Controller
+1E712022 NZXT RGB & Fan Controller 2024
+1E712100 NZXT Lift
+1E713012 NZXT Kraken 2024 ELITE Series RGB
+1E713014 NZXT Kraken 2024 Plus
+1E7D2C88 Roccat Kone Pro
+1E7D2C8B Roccat Kone XP
+1E7D2C8E Roccat Kone Pro Air
+1E7D2C92 Roccat Kone Pro Air (Wired)
+1E7D2CA6 Roccat Burst Pro Air
+1E7D2CEE Roccat Kova
+1E7D2CEF Roccat Kova White
+1E7D2DE1 Roccat Burst Pro
+1E7D2DE6 Roccat Burst Core
+1E7D2E22 Roccat Kone XTD
+1E7D2E27 Roccat Kone Aimo
+1E7D2E2C Roccat Kone Aimo 16K
+1E7D2EE2 Roccat Vulcan II Max
+1E7D2F09 Roccat Vulcan II Mini
+1E7D2F4E Roccat Vulcan II
+1E7D2FEE Roccat Vulcan TKL
+1E7D303E Roccat Horde Aimo
+1E7D307A Roccat Vulcan 100 Aimo
+1E7D3098 Roccat Vulcan 120-Series Aimo
+1E7D30F7 Roccat Vulcan Pro
+1E7D311A Roccat Vulcan TKL Pro
+1E7D3124 Roccat Magma
+1E7D314C Roccat Pyro
+1E7D343A Roccat Sense Aimo Mid
+1E7D343B Roccat Sense Aimo XXL
+1E7D3A34 Roccat Elo 7.1
+1E7D69A0 Roccat Magma Mini
+1EA70907 Skyloong GK104 Pro
+20231208 DeepRGB LED Controller
+20231209 DeepRGB LED
+20231210 DeepRGB SIG AB
+20231211 DeepRGB SIG CD
+20231215 DeepRGB Strimer Controller
+20231220 DeepRGB ULTRA
+20231221 DeepRGB Ultra V3
+20231226 DeepRGB CORE V3
+20231407 DeepRGB E8
+20231408 DeepRGB E8 F
+20231410 NEEDMAX 10 ELITE
+20231412 JPU ELITE
+20231416 DeepRGB E16
+20231614 YICO 14 LCD
+20A0422D YMDK 84
+22D41503 Glorious Model I
+24861616 YICO 16 ELITE
+24863204 Airgoo AG-DRGB04
+24863208 DeepRGB L8 V5
+24863215 DeepRGB U16 V5
+24863216 Airgoo AG-DRGB16
+24863217 DeepRGB U16 V5F
+24863228 DeepRGB C16 V5
+24863229 DeepRGB C16 V5F
+24863232 DeepRGB S16 V5F
+24863608 DeepRGB LED V4
+24863616 DeepRGB ULTRA V4F
+24863628 DeepRGB CORE V4F
+24863636 DeepRGB SIG V4F
+24863F08 Airgoo AG-DRGB08
+24863F16 Airgoo AG-F8-DRGB08
+24863F28 Airgoo AG-F12-DRGB16
+24F02020 Das Keyboard 5Q RGB
+24F02037 Das Keyboard 4Q RGB
+24F0209A Das Keyboard 5QS RGB
+2516003B Cooler Master MasterKeys Pro L
+2516003C Cooler Master MasterKeys Pro S
+25160047 Cooler Master MasterKeys Pro L White
+2516004F Cooler Master RGB
+25160051 AMD Wraith Prism
+25160065 Cooler Master MM530
+25160067 Cooler Master MK750
+25160069 Cooler Master MK850
+2516007F Cooler Master CK550 V1 / CK552
+25160089 Cooler Master SK630
+2516008D Cooler Master SK650
+2516008F Cooler Master MK730
+2516009F Cooler Master CK530
+25160101 Cooler Master MM711
+25160105 Cooler Master MP750 Medium
+25160107 Cooler Master MP750 Large
+25160109 Cooler Master MP750 XL
+25160141 Cooler Master MM720
+25160145 Cooler Master CK550 V2
+25160147 Cooler Master CK530 V2
+25160149 Cooler Master SK622 Black
+2516014B Cooler Master SK622 White
+2516014D Cooler Master Radeon RX 6000 GPU
+2516014F Cooler Master CK351
+25160157 Cooler Master SK620 Black
+25160159 Cooler Master SK620 White
+2516015B Cooler Master Radeon RX 6900 GPU
+2516015D Cooler Master SK652
+25160165 Cooler Master MM730
+25160169 Cooler Master MM712
+2516016D Cooler Master CK721
+2516016F Cooler Master MK721
+25160173 Cooler Master ARGB Gen 2 A1
+25160183 Cooler Master CK721
+251601A9 Cooler Master GD160 ARGB Gaming Desk
+251601AB Cooler Master SK653
+251601B5 Intel Arc A770 Limited Edition
+251601BB Cooler Master GM27-FQS ARGB Monitor
+251601BF Cooler Master GM34-CWQ ARGB Monitor
+251601C3 Cooler Master MK721
+251601C9 Cooler Master ARGB Gen 2 A1 V2
+251601CB Cooler Master ARGB Gen 2 A1 Mini
+251601EE Cooler Master CK721 LINE
+251601F2 Cooler Master CK721 LINE
+25161000 Cooler Master Small ARGB
+25161011 Cooler Master ARGB
+258A0029 Everest GT-100 RGB
+258A0033 Glorious Model D / D-
+258A0036 Glorious Model O / O-
+258A0090 Genesis Thor 300
+258A010C Sinowealth Keyboard
+258A1007 ZET Fury Pro
+258A2011 Glorious Model O / O- Wireless
+258A2012 Glorious Model D / D- Wireless
+258A2022 Glorious Model O / O- Wireless
+258A2023 Glorious Model D / D- Wireless
+25A7FA07 Redragon M901P-KS (Wireless)
+25A7FA08 Redragon M901P-KS
+25A7FA3F ZET GAMING Edge Air Pro (Wireless)
+25A7FA40 ZET GAMING Edge Air Pro
+25A7FA48 ZET GAMING Edge Air Elit (Wireless)
+25A7FA49 ZET GAMING Edge Air Elit
+25A7FA7B Redragon M914 NIX
+25A7FA7C Redragon M914 NIX (Wireless)
+264A1FA5 Thermaltake Riing (PID 0x1FA5)
+264A1FA6 Thermaltake Riing (PID 0x1FA6)
+264A1FA7 Thermaltake Riing (PID 0x1FA7)
+264A1FA8 Thermaltake Riing (PID 0x1FA8)
+264A1FA9 Thermaltake Riing (PID 0x1FA9)
+264A1FAA Thermaltake Riing (PID 0x1FAA)
+264A1FAB Thermaltake Riing (PID 0x1FAB)
+264A1FAC Thermaltake Riing (PID 0x1FAC)
+264A1FAD Thermaltake Riing (PID 0x1FAD)
+264A1FAE Thermaltake Riing (PID 0x1FAE)
+264A1FAF Thermaltake Riing (PID 0x1FAF)
+264A1FB0 Thermaltake Riing (PID 0x1FB0)
+264A1FB1 Thermaltake Riing (PID 0x1FB1)
+264A1FB2 Thermaltake Riing (PID 0x1FB2)
+264A1FB3 Thermaltake Riing (PID 0x1FB3)
+264A1FB4 Thermaltake Riing (PID 0x1FB4)
+264A1FB5 Thermaltake Riing (PID 0x1FB5)
+264A2135 Thermaltake Riing Trio (PID 0x2135)
+264A2136 Thermaltake Riing Trio (PID 0x2136)
+264A2137 Thermaltake Riing Trio (PID 0x2137)
+264A2138 Thermaltake Riing Trio (PID 0x2138)
+264A2139 Thermaltake Riing Trio (PID 0x2139)
+264A213A Thermaltake Riing Trio (PID 0x213A)
+264A213B Thermaltake Riing Trio (PID 0x213B)
+264A213C Thermaltake Riing Trio (PID 0x213C)
+264A213D Thermaltake Riing Trio (PID 0x213D)
+264A213E Thermaltake Riing Trio (PID 0x213E)
+264A213F Thermaltake Riing Trio (PID 0x213F)
+264A2141 Thermaltake Riing Trio (PID 0x2141)
+264A2142 Thermaltake Riing Trio (PID 0x2142)
+264A2143 Thermaltake Riing Trio (PID 0x2143)
+264A2144 Thermaltake Riing Trio (PID 0x2144)
+264A2145 Thermaltake Riing Trio (PID 0x2145)
+264A2260 Thermaltake Riing Quad (PID 0x2260)
+264A2261 Thermaltake Riing Quad (PID 0x2261)
+264A2262 Thermaltake Riing Quad (PID 0x2262)
+264A2263 Thermaltake Riing Quad (PID 0x2263)
+264A2264 Thermaltake Riing Quad (PID 0x2264)
+264A2265 Thermaltake Riing Quad (PID 0x2265)
+264A2266 Thermaltake Riing Quad (PID 0x2266)
+264A2267 Thermaltake Riing Quad (PID 0x2267)
+264A2268 Thermaltake Riing Quad (PID 0x2268)
+264A2269 Thermaltake Riing Quad (PID 0x2269)
+264A226A Thermaltake Riing Quad (PID 0x226A)
+264A226B Thermaltake Riing Quad (PID 0x226B)
+264A226C Thermaltake Riing Quad (PID 0x226C)
+264A226D Thermaltake Riing Quad (PID 0x226D)
+264A226E Thermaltake Riing Quad (PID 0x226E)
+264A226F Thermaltake Riing Quad (PID 0x226F)
+264A2270 Thermaltake Riing Quad (PID 0x2270)
+264A232B Thermaltake Riing Quad (PID 0x232B)
+264A3006 Thermaltake Poseidon Z RGB
+26CE01A2 ASRock Polychrome USB
+26CE01A6 ASRock Deskmini Addressable LED Strip
+27B801ED ThingM blink(1) mk2
+2D99A106 Edifier Halo Pixelbar
+2E8A0011 Raspberry Pi 500+
+2EA82125 ZET Blade Optical
+2F0E0101 Fnatic Streak
+2F0E0102 Fnatic miniStreak
+2F0E0105 Fnatic Streak65
+30614700 GaiZhongGai 68+4 PRO
+30614701 GaiZhongGai 42 PRO
+30614710 GaiZhongGai LightBoard
+30614711 GaiZhongGai RGB HUB Green
+30614712 GaiZhongGai RGB HUB Blue
+30614714 Nollie 32CH
+30614716 Nollie 16CH
+30614720 GaiZhongGai Dial
+30614770 GaiZhongGai 17+4+Touch PRO
+30614771 GaiZhongGai 17 PRO
+30614772 GaiZhongGai 20 PRO
+306F1234 JSAUX RGB Docking Station
+30FA1030 Advanced GTA 250 USB Gaming Mouse
+30FA1040 AntEsports GM600 USB Gaming Mouse
+30FA1440 Anko KM43243952 USB Gaming Mouse
+30FA1540 Anko KM43277483 USB Gaming Mouse
+31514003 Akko 3068B Plus / PC75B Plus
+31514010 Epomaker TH80 Pro (USB Cable)
+31514011 Epomaker TH80 Pro (USB Dongle)
+31514015 Attack Shark K86 (USB Cable)
+31515029 Skyloong GK68HE Pro
+320F5000 EVision Keyboard 320F:5000
+320F502A EVision Keyboard 320F:502A
+320F5041 EVision Keyboard 320F:5041
+320F5055 EVision Keyboard 320F:5055
+320F505B EVision Keyboard 320F:505B
+320F5064 EVision Keyboard 320F:5064
+320F5078 EVision Keyboard 320F:5078
+320F5084 EVision Keyboard 320F:5084
+320F50F6 KeebMonkey WK870
+32820001 Mountain Everest
+32820005 Mountain Everest 60
+32820006 Mountain Everest 60
+32990012 Endorfy Omnis
+3311A297 Anne Pro 2
+34020300 HYTE Keeb TKL
+3537100F GameSir Nova 2 Lite
+35371098 GameSir Nova 2 Lite (Wireless)
+36BC0001 Fractal Design Scape
+36BC2001 Fractal Design Scape (Wired)
+38422402 EVGA X20 USB Receiver
+38422420 EVGA X20 Gaming Mouse
+38422422 EVGA X12 Gaming Mouse
+38422608 EVGA Z15 Keyboard
+3842260A EVGA Z20 Keyboard
+3842260E EVGA Z15 Keyboard
+38422610 EVGA Z20 Keyboard
+39381162 AOC AGON AMM700
+39381178 AOC GK500
+39381179 AOC GM500
+39381229 AOC GK500
+4E535406 N5312A USB Optical Mouse
+80890007 SayoDevice E1
+100267DF104304B0 ASUS ROG STRIX Radeon RX 470 Gaming OC
+100267DF104304C2 ASUS ROG STRIX Radeon RX 570 Gaming OC
+100267DF104304FB ASUS ROG STRIX Radeon RX 480 Gaming OC
+100267DF104304FD ASUS ROG STRIX Radeon RX 480 Gaming
+100267DF10430517 ASUS ROG STRIX Radeon RX 580 Gaming OC
+100267DF10430519 ASUS ROG STRIX Radeon RX 580 Gaming TOP
+100267DF1043056A ASUS ROG STRIX Radeon RX 590 Gaming
+100267DF10430588 ASUS ROG STRIX Radeon RX 570 Gaming OC
+100267DF174BE347 Sapphire Radeon RX 470/480 Nitro+
+100267DF1DA2E366 Sapphire Radeon RX 570/580/590 Nitro+
+100267DF1DA2E399 Sapphire Radeon RX 570/580/590 Nitro+
+100267FF104304BC ASUS ROG STRIX Radeon RX 560 Gaming
+100267FF104304BE ASUS ROG STRIX Radeon RX 560 Gaming
+1002687F104304C4 ASUS ROG STRIX Radeon Vega 64
+1002687F10430555 ASUS AREZ STRIX Radeon RX Vega 56 Gaming OC
+1002687F1DA2E37F Sapphire Radeon RX Vega 56/64 Nitro+
+10026FDF1DA2E366 Sapphire Radeon RX 580 Nitro+ (2048SP)
+1002731F104304E2 ASUS ROG STRIX Radeon RX 5700 XT Gaming OC
+1002731F104304E4 ASUS ROG STRIX Radeon RX 5700 Gaming OC
+1002731F104304EC ASUS ROG STRIX Radeon RX 5600 XT Gaming OC
+1002731F104305C1 ASUS ROG STRIX Radeon RX 5700 XT Gaming OC
+1002731F104305C3 ASUS ROG STRIX Radeon RX 5700 XT Gaming OC
+1002731F1462C810 MSI Radeon RX 5600 XT Gaming X
+1002731F148C2398 PowerColor Red Devil RX5700XT
+1002731F148C2399 PowerColor Red Devil RX5700
+1002731F1DA2426E Sapphire Radeon RX 5700 XT Nitro+
+1002731F1DA2E409 Sapphire Radeon RX 5700 XT Nitro+
+1002731F1DA2E410 Sapphire Radeon RX 5700 XT Nitro+
+100273401DA2E423 Sapphire Radeon RX 5500 XT Nitro+
+100273A510430504 ASUS TUF Radeon RX 6950 XT Gaming OC
+100273A5104305E9 ASUS ROG STRIX LC Radeon RX 6950 XT Gaming OC
+100273A514623955 MSI Radeon RX 6950 XT Gaming X Trio
+100273A51DA2440D Sapphire Radeon RX 6950 XT Nitro+ Pure
+100273A51DA2441D Sapphire Radeon RX 6950 XT Nitro+
+100273A51DA2D440 Sapphire Radeon RX 6950 XT Toxic
+100273AF104304FC ASUS ROG STRIX LC Radeon RX 6900 XT Gaming OC TOP
+100273AF104304FE ASUS TUF Radeon RX 6900 XT T16G Gaming
+100273AF14582332 Gigabyte AORUS RX 6900 XT MASTER rev 2.0
+100273AF14582333 Gigabyte AORUS RX 6900 XT EXTREME WATERFORCE WB
+100273AF14623955 MSI Radeon RX 6900 XT Gaming Z Trio
+100273AF148C2408 PowerColor Red Devil RX6900XT
+100273AF148C2414 PowerColor Red Devil RX6900XT Ultimate
+100273AF1DA2F440 Sapphire Radeon RX 6900 XT Toxic
+100273BF104304F0 ASUS ROG STRIX LC Radeon RX 6800 XT Gaming OC
+100273BF104304F2 ASUS TUF Radeon RX 6800 XT Gaming OC
+100273BF104304F4 ASUS ROG STRIX Radeon RX 6800 Gaming OC
+100273BF104304F6 ASUS TUF Radeon RX 6800 Gaming OC
+100273BF104304F8 ASUS ROG STRIX LC Radeon RX 6900 XT Gaming OC
+100273BF104304FA ASUS TUF Radeon RX 6900 XT Gaming OC
+100273BF14582327 Gigabyte Radeon RX 6800 GAMING OC
+100273BF14582328 Gigabyte Radeon RX 6800 XT GAMING OC
+100273BF1458232C Gigabyte Radeon RX 6900 XT GAMING OC
+100273BF14623951 MSI Radeon RX 6800 XT Gaming X Trio
+100273BF14623952 MSI Radeon RX 6900 XT Gaming X Trio
+100273BF14623953 MSI Radeon RX 6800 XT Gaming Z Trio
+100273BF14623955 MSI Radeon RX 6950 XT Gaming X Trio
+100273BF14623956 MSI Radeon RX 6800 Gaming Z Trio v1
+100273BF14623961 MSI Radeon RX 6800 Gaming X Trio
+100273BF148C2406 PowerColor Red Devil RX6800XT
+100273BF148C2408 PowerColor Red Devil RX6900XT
+100273BF1DA2438E Sapphire Radeon RX 6800 XT Nitro+ SE
+100273BF1DA2440E Sapphire Radeon RX 6900 XT Nitro+ SE
+100273BF1DA2440F Sapphire Radeon RX 6900 XT Toxic
+100273BF1DA2E438 Sapphire Radeon RX 6800 XT/6900 XT Nitro+
+100273BF1DA2E439 Sapphire Radeon RX 6800 Nitro+
+100273BF1DA2F441 Sapphire Radeon RX 6900 XT Toxic Limited Edition
+100273DF104305C7 ASUS ROG STRIX Radeon RX 6700 XT Gaming OC
+100273DF104305C9 ASUS TUF Radeon RX 6700 XT Gaming OC
+100273DF104305E5 ASUS ROG STRIX Radeon RX 6750 XT Gaming OC
+100273DF1458232D Gigabyte Radeon RX 6700 XT GAMING OC 12G
+100273DF14582331 Gigabyte Radeon RX 6700 XT EAGLE 12G
+100273DF14582407 Gigabyte AORUS RX 6750 XT ELITE 12G
+100273DF14582408 Gigabyte Radeon RX 6750 XT GAMING OC 12G
+100273DF14623981 MSI Radeon RX 6700 XT Gaming X
+100273DF14623990 MSI Radeon RX 6750 XT Gaming X Trio
+100273DF148C2409 PowerColor Red Devil RX6700XT
+100273DF148C2419 PowerColor Red Devil RX6750XT
+100273DF1DA2E445 Sapphire Radeon RX 6700 XT Nitro+
+100273DF1DA2E465 Sapphire Radeon RX 6750 XT Nitro+
+100273EF104305E1 ASUS ROG STRIX Radeon RX 6650 XT Gaming
+100273EF14625026 MSI Radeon RX 6650 XT Gaming X
+100273EF1DA2E448 Sapphire Radeon RX 6650 XT Nitro+
+100273FF104305D1 ASUS ROG STRIX Radeon RX 6600 XT Gaming OC
+100273FF14625020 MSI Radeon RX 6600 XT Gaming X
+100273FF1DA2E448 Sapphire Radeon RX 6600 XT Nitro+
+1002744C10430506 ASUS TUF Radeon RX 7900 XTX Gaming OC
+1002744C1043050C ASUS TUF Radeon RX 7900 GRE Gaming OC
+1002744C104305ED ASUS TUF Radeon RX 7900 XT Gaming OC
+1002744C1458240C Gigabyte Radeon RX 7900 XT GAMING OC
+1002744C1458240D Gigabyte AORUS Radeon RX 7900 XTX ELITE 24G
+1002744C1458240E Gigabyte Radeon RX 7900 XTX GAMING OC
+1002744C14582410 Gigabyte Radeon RX 7900 GRE GAMING OC
+1002744C14625200 MSI Radeon RX 7900 XTX Gaming X Trio
+1002744C14625201 MSI Radeon RX 7900 XT Gaming Trio Classic
+1002744C148C2422 PowerColor Red Devil RX7900XTX
+1002744C18495302 ASRock Radeon RX 7900 XTX Taichi White 24GB OC
+1002744C18495304 ASRock Radeon RX 7900 XTX Phantom Gaming
+1002744C18495305 ASRock Radeon RX 7900 XTX Taichi 24GB OC
+1002744C18495308 ASRock Radeon RX 7900 XT Phantom Gaming 20GB OC
+1002744C1DA2E471 Sapphire Radeon RX 7900 XTX Nitro+
+1002744C1DA2E475 Sapphire Radeon RX 7900 GRE Nitro+
+1002747E10430512 ASUS TUF Radeon RX 7700 XT Gaming OC
+1002747E104305FD ASUS TUF Radeon RX 7800 XT Gaming OC
+1002747E10430601 ASUS TUF Radeon RX 7800 XT Gaming White OC
+1002747E10430606 ASUS TUF Radeon RX 7800 XT Gaming OC
+1002747E14582413 Gigabyte Radeon RX 7800 XT GAMING OC
+1002747E14582414 Gigabyte Radeon RX 7700 XT GAMING OC
+1002747E148C2427 PowerColor Red Devil RX7800XT
+1002747E1DA2C475 Sapphire PURE RX 7700 XT Frostpunk 2
+1002747E1DA2D475 Sapphire Radeon RX 7800 XT Nitro+
+1002747E1DA2F475 Sapphire Radeon RX 7700 XT Nitro+
+1002748010430607 ASUS TUF Radeon RX 7600 XT O16G Gaming
+100274801458240B Gigabyte Radeon RX 7600 GAMING OC 8G
+1002748014582418 Gigabyte Radeon RX 7600 XT GAMING OC 16G
+100274801458242B Gigabyte Radeon RX 7600 GAMING OC 8G
+1002755010430613 ASUS TUF Radeon RX 9070 XT Gaming OC
+1002755010430614 ASUS TUF Radeon RX 9070 Gaming OC
+1002755014582424 Gigabyte Radeon RX 9070 XT GAMING OC
+1002755014582425 Gigabyte Radeon RX 9070 GAMING OC
+1002755014582426 Gigabyte AORUS Radeon RX 9070 XT Elite
+100275501458242E Gigabyte Radeon RX 9070 GRE GAMING OC 12G
+1002755014582431 Gigabyte Radeon RX 9070 XT GAMING
+1002755014582437 Gigabyte Radeon RX 9070 XT GAMING OC ICE
+10027550148C2435 PowerColor Red Devil RX9070XT
+10027550148C2436 PowerColor Red Devil RX9070
+1002755018495401 ASRock Radeon RX 9070 XT Taichi 16GB OC
+1002755018495403 ASRock Radeon RX 9070 XT Steel Legend
+1002755018495414 ASRock Radeon RX 9070 XT Steel Legend Dark
+100275501DA23490 Sapphire Radeon RX 9070 XT Pure
+100275501DA24499 Sapphire Radeon RX 9070 Pure
+100275501DA24892 Sapphire Radeon RX 9070 XT Nitro+
+100275501DA2E489 Sapphire Radeon RX 9070 XT Nitro+
+1002759010430620 ASUS TUF Radeon RX 9060 XT Gaming OC
+1002759014582429 Gigabyte Radeon RX 9060 XT GAMING OC
+1002759014582430 Gigabyte Radeon RX 9060 GAMING OC 8G
+1002759014582434 Gigabyte Radeon RX 9060 XT GAMING
+1002759014582438 Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G
+1002759018495407 ASRock Radeon RX 9060 XT Steel Legend
+100275901DA2493E Sapphire Radeon RX 9060 XT Pure
+100275901DA2E493 Sapphire Radeon RX 9060 XT Nitro+
+10DE1B06104385E4 ASUS ROG STRIX GeForce GTX 1080 Ti Gaming OC
+10DE1B06104385EA ASUS ROG STRIX GeForce GTX 1080 Ti Gaming OC
+10DE1B06104385EB ASUS ROG STRIX GeForce GTX 1080 Ti Gaming
+10DE1B06104385EC ASUS ROG Poseidon GeForce GTX 1080 Ti
+10DE1B06104385F1 ASUS ROG STRIX GeForce GTX 1080 Ti Gaming
+10DE1B0610B01B06 Gainward GeForce GTX 1080 Ti Phoenix
+10DE1B0610DE1B06 Palit GeForce GTX 1080 Ti
+10DE1B061458374C Gigabyte GeForce GTX 1080 Ti Gaming OC
+10DE1B061458374E Gigabyte GeForce GTX 1080 Ti Xtreme Edition
+10DE1B0614583751 Gigabyte GeForce GTX 1080 Ti Xtreme Edition
+10DE1B0614583752 Gigabyte GeForce GTX 1080 Ti Gaming
+10DE1B0614583761 Gigabyte GeForce GTX 1080 Ti Xtreme Waterforce Edition
+10DE1B0614583762 Gigabyte GeForce GTX 1080 Ti Xtreme Waterforce Edition
+10DE1B061458377A Gigabyte GeForce GTX 1080 Ti Gaming OC BLACK
+10DE1B0638426593 EVGA GeForce GTX 1080 Ti SC2 Gaming
+10DE1B0638426696 EVGA GeForce GTX 1080 Ti FTW3
+10DE1B0638426698 EVGA GeForce GTX 1080 Ti FTW3 Hybrid
+10DE1B0638426798 EVGA GeForce GTX 1080 Ti K|NGP|N
+10DE1B8010438592 ASUS ROG STRIX GeForce GTX 1080 Gaming OC
+10DE1B80104385AA ASUS ROG STRIX GeForce GTX 1080 A8G Gaming
+10DE1B80104385E8 ASUS ROG STRIX GeForce GTX 1080 Gaming OC 11Gbps
+10DE1B80104385F9 ASUS ROG STRIX GeForce GTX 1080 Gaming OC
+10DE1B8010B01B80 Gainward GeForce GTX 1080 Phoenix
+10DE1B8010DE1B80 Palit GeForce GTX 1080
+10DE1B8014583702 Gigabyte GeForce GTX 1080 G1 Gaming
+10DE1B8038426286 EVGA GeForce GTX 1080 FTW
+10DE1B8038426684 EVGA GeForce GTX 1080 FTW2 DT
+10DE1B8038426686 EVGA GeForce GTX 1080 FTW2 Gaming
+10DE1B8038426687 EVGA GeForce GTX 1080 FTW2 11G
+10DE1B8110438598 ASUS ROG STRIX GeForce GTX 1070 Gaming
+10DE1B8110438599 ASUS ROG STRIX GeForce GTX 1070 Gaming OC
+10DE1B81104385A2 ASUS ROG STRIX GeForce GTX 1070 OC
+10DE1B8110DE1B81 Palit GeForce GTX 1070
+10DE1B8114583772 Gigabyte GeForce GTX 1070 G1 Gaming V1
+10DE1B8114583778 Gigabyte GeForce GTX 1070 Xtreme Gaming
+10DE1B8114583779 Gigabyte GeForce GTX 1070 Xtreme Gaming
+10DE1B8114623306 MSI GeForce GTX 1070 Gaming X
+10DE1B8138426274 EVGA GeForce GTX 1070 FTW DT Gaming
+10DE1B8138426276 EVGA GeForce GTX 1070 FTW
+10DE1B8138426278 EVGA GeForce GTX 1070 FTW HYBRID
+10DE1B8138426676 EVGA GeForce GTX 1070 FTW2 Gaming
+10DE1B821043861D ASUS ROG STRIX GeForce GTX 1070 Ti Gaming
+10DE1B821043861E ASUS ROG STRIX GeForce GTX 1070 A8G Ti Gaming
+10DE1B8210DE1B82 Palit GeForce GTX 1070 Ti
+10DE1B8214583794 Gigabyte GeForce GTX 1070 Ti Gaming
+10DE1B8238426775 EVGA GeForce GTX 1070 Ti FTW2
+10DE1C03104385A4 ASUS ROG STRIX GeForce GTX 1060 Gaming
+10DE1C03104385AC ASUS ROG STRIX GeForce GTX 1060 Gaming
+10DE1C031043865B ASUS ROG STRIX GeForce GTX 1060 Gaming
+10DE1C0310DE1C03 Palit GeForce GTX 1060
+10DE1C0314583716 Gigabyte GeForce GTX 1060 G1 Gaming
+10DE1C0314583739 Gigabyte GeForce GTX 1060 G1 Gaming OC
+10DE1C0314583757 Gigabyte GeForce GTX 1060 Xtreme Gaming V1
+10DE1C0314583758 Gigabyte GeForce GTX 1060 Xtreme Gaming V1
+10DE1C0314583776 Gigabyte GeForce GTX 1060 Xtreme Gaming V2
+10DE1C0314583777 Gigabyte GeForce GTX 1060 Xtreme Gaming V2
+10DE1C81104385D8 ASUS ROG STRIX GeForce GTX 1050 Gaming OC
+10DE1C811458372B Gigabyte GTX 1050 G1 Gaming
+10DE1C82104385D1 ASUS ROG STRIX GeForce GTX 1050 Ti Gaming OC
+10DE1C8210438611 ASUS ROG STRIX GeForce GTX 1050 Ti Gaming
+10DE1C821458372A Gigabyte GeForce GTX 1050 Ti G1 Gaming Rev A1
+10DE1E0410438687 ASUS ROG STRIX GeForce RTX 2080 Ti Gaming
+10DE1E0410DE1323 KFA2 GeForce RTX 2080 Ti EX OC
+10DE1E0438422281 EVGA GeForce RTX 2080 Ti Black
+10DE1E0438422389 EVGA GeForce RTX 2080 Ti XC HYDRO COPPER
+10DE1E071043866A ASUS ROG STRIX GeForce RTX 2080 Ti Gaming OC
+10DE1E071043866B ASUS ROG STRIX GeForce RTX 2080 Ti A11G Gaming
+10DE1E071043866C ASUS ROG STRIX GeForce RTX 2080 Ti Gaming
+10DE1E07145837A9 Gigabyte GeForce RTX 2080 Ti GAMING OC
+10DE1E07145837BC Gigabyte AORUS GeForce RTX 2080 Ti XTREME
+10DE1E07145837BD Gigabyte AORUS GeForce RTX 2080 Ti XTREME
+10DE1E07145837BF Gigabyte AORUS GeForce RTX 2080 Ti 11G
+10DE1E0714623715 MSI GeForce RTX 2080 Ti Gaming X Trio
+10DE1E0714623716 MSI GeForce RTX 2080 Ti Gaming X Trio
+10DE1E0714623717 MSI GeForce RTX 2080 Ti Sea Hawk EK X
+10DE1E071462371E MSI GeForce RTX 2080 Ti Gaming Z Trio
+10DE1E0719DA1503 ZOTAC GAMING GeForce RTX 2080 Ti AMP
+10DE1E0738422383 EVGA GeForce RTX 2080 Ti XC Ultra
+10DE1E0738422384 EVGA GeForce RTX 2080 Ti XC HYBRID GAMING
+10DE1E0738422487 EVGA GeForce RTX 2080 Ti FTW3 Ultra
+10DE1E0738422489 EVGA GeForce RTX 2080 Ti FTW3 Ultra Hydro Copper
+10DE1E8110438711 ASUS ROG STRIX GeForce RTX 2080 SUPER Gaming OC
+10DE1E8110438712 ASUS ROG STRIX GeForce RTX 2080 SUPER A8G Gaming
+10DE1E811043876B ASUS ROG STRIX GeForce RTX 2080 SUPER White OC
+10DE1E8110DE13A1 KFA2 GeForce RTX 2080 SUPER EX OC
+10DE1E8110DE1E81 NVIDIA GeForce RTX 2080 SUPER
+10DE1E8114583FE9 Gigabyte GeForce RTX 2080 SUPER Gaming OC
+10DE1E8114583FF3 Gigabyte AORUS GeForce RTX 2080 SUPER
+10DE1E8114583FF4 Gigabyte AORUS GeForce RTX 2080 SUPER
+10DE1E8114584002 Gigabyte AORUS GeForce RTX 2080 SUPER Waterforce WB
+10DE1E8114584003 Gigabyte AORUS GeForce RTX 2080 SUPER Waterforce WB
+10DE1E8114584004 Gigabyte AORUS GeForce RTX 2080 SUPER Waterforce
+10DE1E8114584005 Gigabyte AORUS GeForce RTX 2080 SUPER Waterforce
+10DE1E811462C724 MSI GeForce RTX 2080 SUPER Gaming X Trio
+10DE1E8119DA9500 ZOTAC GAMING GeForce RTX 2080 SUPER Twin Fan
+10DE1E8138423182 EVGA GeForce RTX 2080 SUPER XC Gaming
+10DE1E8138423183 EVGA GeForce RTX 2080 SUPER XC Ultra
+10DE1E8138423188 EVGA GeForce RTX 2080 SUPER XC Hybrid Gaming
+10DE1E8138423287 EVGA GeForce RTX 2080 SUPER FTW3 Ultra
+10DE1E8138423288 EVGA GeForce RTX 2080 SUPER FTW3 Hybrid OC
+10DE1E8138423289 EVGA GeForce RTX 2080 SUPER FTW3 Ultra Hydro Copper
+10DE1E821043867F ASUS ROG STRIX GeForce RTX 2080 Gaming
+10DE1E8210B01E87 Gainward GeForce RTX 2080 Phoenix GS
+10DE1E8210DE12B0 KFA2 GeForce RTX 2080 EX OC
+10DE1E82145837C1 Gigabyte GeForce RTX 2080 Windforce
+10DE1E82145837D6 Gigabyte GeForce RTX 2080 Gaming OC
+10DE1E821462372E MSI GeForce RTX 2080 Gaming Trio
+10DE1E8238422081 EVGA GeForce RTX 2080 Black
+10DE1E8410438706 ASUS ROG STRIX GeForce RTX 2070 SUPER A8G Gaming
+10DE1E8410438707 ASUS ROG STRIX GeForce RTX 2070 SUPER Gaming
+10DE1E8410438727 ASUS ROG STRIX GeForce RTX 2070 SUPER Gaming OC
+10DE1E8410438728 ASUS ROG STRIX GeForce RTX 2070 SUPER A8G Gaming
+10DE1E8410438729 ASUS ROG STRIX GeForce RTX 2070 SUPER Gaming OC
+10DE1E8410B01E84 Gainward GeForce RTX 2070 SUPER Phantom
+10DE1E8410DE139F GALAX GeForce RTX 2070 SUPER EX Gamer Black
+10DE1E8410DE1E84 Palit GeForce RTX 2070 SUPER Jetstream
+10DE1E8414583FEB Gigabyte GeForce RTX 2070 SUPER Gaming OC
+10DE1E8414583FF5 Gigabyte AORUS GeForce RTX 2070 SUPER
+10DE1E8414583FF6 Gigabyte AORUS GeForce RTX 2070 SUPER
+10DE1E8414584008 Gigabyte GeForce RTX 2070 SUPER Gaming OC 3X
+10DE1E841458400D Gigabyte GeForce RTX 2070 SUPER Gaming OC 3X White
+10DE1E841462373E MSI GeForce RTX 2070 SUPER Gaming X
+10DE1E841462373F MSI GeForce RTX 2070 SUPER Gaming
+10DE1E84146237B6 MSI GeForce RTX 2070 SUPER Gaming Z Trio
+10DE1E841462C726 MSI GeForce RTX 2070 SUPER Gaming X Trio
+10DE1E841462C727 MSI GeForce RTX 2070 SUPER Gaming Trio
+10DE1E841462C730 MSI GeForce RTX 2070 SUPER ARMOR OC
+10DE1E8419DA7500 ZOTAC GAMING GeForce RTX 2070 SUPER Twin Fan
+10DE1E8438423172 EVGA GeForce RTX 2070 SUPER XC Gaming
+10DE1E8438423173 EVGA GeForce RTX 2070 SUPER XC Ultra
+10DE1E8438423175 EVGA GeForce RTX 2070 SUPER XC Ultra+
+10DE1E8438423277 EVGA GeForce RTX 2070 SUPER FTW3 Ultra
+10DE1E8438423377 EVGA GeForce RTX 2070 SUPER FTW3 Ultra+
+10DE1E8473771401 iGame GeForce RTX 2070 SUPER Advanced OC-V
+10DE1E847377140A iGame GeForce RTX 2070 SUPER Advanced OC-V
+10DE1E871043865F ASUS ROG STRIX GeForce RTX 2080 Gaming OC
+10DE1E8710438660 ASUS ROG STRIX GeForce RTX 2080 A8G Gaming
+10DE1E8710438661 ASUS ROG STRIX GeForce RTX 2080 V2 Gaming OC
+10DE1E87145837A2 Gigabyte AORUS GeForce RTX 2080 XTREME
+10DE1E87145837A7 Gigabyte GeForce RTX 2080 Gaming OC
+10DE1E87145837B1 Gigabyte AORUS GeForce RTX 2080 XTREME
+10DE1E87145837B2 Gigabyte AORUS GeForce RTX 2080
+10DE1E87145837B3 Gigabyte AORUS GeForce RTX 2080
+10DE1E8714623721 MSI GeForce RTX 2080 Duke OC
+10DE1E8714623726 MSI GeForce RTX 2080 Gaming X Trio
+10DE1E8714623727 MSI GeForce RTX 2080 Gaming X Trio
+10DE1E8714623728 MSI GeForce RTX 2080 Sea Hawk EK X
+10DE1E8719DA3500 ZOTAC GAMING GeForce RTX 2080 AMP
+10DE1E8738422082 EVGA GeForce RTX 2080 XC Black
+10DE1E8738422182 EVGA GeForce RTX 2080 XC Gaming
+10DE1E8738422183 EVGA GeForce RTX 2080 XC Ultra Gaming
+10DE1E8738422184 EVGA GeForce RTX 2080 XC Hybrid Gaming
+10DE1E8910438775 ASUS ROG STRIX GeForce RTX 2060 EVO Gaming OC
+10DE1E8914583FC9 Gigabyte GeForce RTX 2060 Gaming OC PRO V2
+10DE1E8914623752 MSI GeForce RTX 2060 Gaming Z
+10DE1E89196E1363 PNY GeForce RTX 2060 XLR8 OC EDITION
+10DE1EC7104386FF ASUS ROG STRIX GeForce RTX 2070 SUPER A8G Gaming
+10DE1F0210438796 ASUS ROG STRIX GeForce RTX 2070 Gaming
+10DE1F0210DE12FE KFA2 GeForce RTX 2070 EX
+10DE1F02145837AD Gigabyte GeForce RTX 2070 Gaming OC
+10DE1F02145837C2 Gigabyte GeForce RTX 2070 Windforce
+10DE1F02145837C8 Gigabyte GeForce RTX 2070 Gaming OC 8GC
+10DE1F0214623733 MSI GeForce RTX 2070 Gaming
+10DE1F0214623734 MSI GeForce RTX 2070 ARMOR
+10DE1F0238422071 EVGA GeForce RTX 2070 XC Black
+10DE1F06104386FB ASUS ROG STRIX GeForce RTX 2060 SUPER Gaming OC
+10DE1F06104386FC ASUS ROG STRIX GeForce RTX 2060 SUPER A8G Gaming
+10DE1F06104386FD ASUS ROG STRIX GeForce RTX 2060 SUPER A8G Gaming
+10DE1F0610438730 ASUS ROG STRIX GeForce RTX 2060 SUPER Gaming
+10DE1F0614583FED Gigabyte GeForce RTX 2060 SUPER Gaming OC
+10DE1F0614583FF7 Gigabyte AORUS GeForce RTX 2060 SUPER
+10DE1F0614583FF8 Gigabyte AORUS GeForce RTX 2060 SUPER
+10DE1F0614583FFE Gigabyte GeForce RTX 2060 SUPER Gaming OC 3X White
+10DE1F0614584009 Gigabyte GeForce RTX 2060 SUPER Gaming OC 3X V2
+10DE1F061458404A Gigabyte GeForce RTX 2060 SUPER Gaming
+10DE1F061462C752 MSI GeForce RTX 2060 SUPER Gaming X
+10DE1F061462C754 MSI GeForce RTX 2060 SUPER ARMOR OC
+10DE1F0710438670 ASUS ROG STRIX GeForce RTX 2070 Gaming OC
+10DE1F0710438671 ASUS ROG STRIX GeForce RTX 2070 A8G Gaming
+10DE1F0710DE12FF KFA2 GeForce RTX 2070 OC
+10DE1F07145837AD Gigabyte GeForce RTX 2070 Gaming OC
+10DE1F07145837B4 Gigabyte AORUS GeForce RTX 2070 XTREME
+10DE1F07145837B5 Gigabyte AORUS GeForce RTX 2070 XTREME
+10DE1F07145837B7 Gigabyte AORUS GeForce RTX 2070
+10DE1F0714623732 MSI GeForce RTX 2070 Gaming Z
+10DE1F0714623734 MSI GeForce RTX 2070 ARMOR OC
+10DE1F0738422172 EVGA GeForce RTX 2070 XC Gaming
+10DE1F0738422173 EVGA GeForce RTX 2070 XC OC
+10DE1F0738422277 EVGA GeForce RTX 2070 FTW3 Ultra OC
+10DE1F081043868E ASUS ROG STRIX GeForce RTX 2060 Gaming OC
+10DE1F0810438690 ASUS ROG STRIX GeForce RTX 2060 Gaming
+10DE1F08104386D2 ASUS ROG STRIX GeForce RTX 2060 Gaming OC
+10DE1F08104386D3 ASUS ROG STRIX GeForce RTX 2060 EVO Gaming
+10DE1F081043880B ASUS ROG STRIX GeForce RTX 2060 EVO V2 Gaming
+10DE1F0810DE1F08 NVIDIA GeForce RTX 2060 SUPER
+10DE1F08145837CE Gigabyte GeForce RTX 2060 Gaming OC
+10DE1F0814583FC2 Gigabyte GeForce RTX 2060 Gaming OC PRO
+10DE1F0814583FC9 Gigabyte GeForce RTX 2060 Gaming OC PRO V3
+10DE1F0814583FD0 Gigabyte GeForce RTX 2060 Gaming OC PRO White
+10DE1F0814623752 MSI GeForce RTX 2060 Gaming Z
+10DE1F0814623754 MSI GeForce RTX 2060 Gaming Z
+10DE1F4710438702 ASUS ROG STRIX GeForce RTX 2060 SUPER Gaming
+10DE1F4710438703 ASUS ROG STRIX GeForce RTX 2060 SUPER A8G EVO Gaming
+10DE1F8214583FE4 Gigabyte GeForce GTX 1650 Gaming OC
+10DE2182104386A5 ASUS ROG STRIX GeForce GTX 1660 Ti Gaming OC
+10DE218214583FC5 Gigabyte GeForce GTX 1660 Ti Gaming OC
+10DE21821462375A MSI GeForce GTX 1660 Ti Gaming X
+10DE21821462375C MSI GeForce GTX 1660 Ti Gaming
+10DE218414583FC7 Gigabyte GeForce GTX 1660 Gaming OC 6G
+10DE218414623790 MSI GeForce GTX 1660 Gaming X
+10DE21871043874F ASUS ROG STRIX GeForce GTX 1650 SUPER Gaming OC
+10DE218710438750 ASUS ROG STRIX GeForce GTX 1650 SUPER A4G Gaming
+10DE21C410438752 ASUS ROG STRIX GeForce GTX 1660 SUPER Gaming OC
+10DE21C410438754 ASUS ROG STRIX GeForce GTX 1660 SUPER Gaming
+10DE21C410DE21C4 Gainward GeForce GTX 1660 SUPER Ghost
+10DE21C414584014 Gigabyte GeForce GTX 1660 SUPER Gaming OC
+10DE21C41462C758 MSI GeForce GTX 1660 SUPER Gaming X
+10DE21C41462C759 MSI GeForce GTX 1660 SUPER Gaming
+10DE220310438870 ASUS ROG STRIX LC GeForce RTX 3090 Ti Gaming OC
+10DE220310438874 ASUS TUF GeForce RTX 3090 Ti Gaming OC
+10DE220310438875 ASUS TUF GeForce RTX 3090 Ti Gaming
+10DE220310B0F295 Gainward GeForce RTX 3090 Ti Phantom
+10DE220314625091 MSI GeForce RTX 3090 Ti Gaming X Trio
+10DE22031569F294 Palit GeForce RTX 3090 Ti Gamerock
+10DE220338424981 EVGA GeForce RTX 3090 Ti FTW3 Black Gaming
+10DE220338424983 EVGA GeForce RTX 3090 Ti FTW3 Gaming
+10DE220338424985 EVGA GeForce RTX 3090 Ti FTW3 Ultra Gaming
+10DE220338424988 EVGA GeForce RTX 3090 Ti FTW3 Ultra Hybrid Gaming
+10DE2204104387AD ASUS ROG STRIX GeForce RTX 3090 Gaming
+10DE2204104387AF ASUS ROG STRIX GeForce RTX 3090 Gaming OC
+10DE2204104387B3 ASUS TUF GeForce RTX 3090 Gaming OC
+10DE2204104387B5 ASUS TUF GeForce RTX 3090 Gaming OC
+10DE2204104387C5 ASUS ROG STRIX GeForce RTX 3090 Gaming
+10DE2204104387CD ASUS ROG STRIX GeForce RTX 3090 GUNDAM EDITION
+10DE2204104387D9 ASUS ROG STRIX GeForce RTX 3090 Gaming White OC
+10DE220410438886 ASUS ROG STRIX GeForce RTX 3090 OC EVA EDITION
+10DE220410B02204 Gainward GeForce RTX 3090 Phoenix
+10DE220414584039 Gigabyte AORUS GeForce RTX 3090 XTREME WATERFORCE
+10DE22041458403A Gigabyte AORUS GeForce RTX 3090 XTREME WATERFORCE WB
+10DE220414584043 Gigabyte GeForce RTX 3090 Gaming OC
+10DE220414584044 Gigabyte GeForce RTX 3090 VISION OC
+10DE220414623882 MSI GeForce RTX 3090 Suprim X
+10DE220414623883 MSI GeForce RTX 3090 Suprim
+10DE220414623884 MSI GeForce RTX 3090 Gaming X Trio
+10DE220415692204 Palit GeForce RTX 3090
+10DE22041569F278 Palit GeForce RTX 3090 Gamerock
+10DE2204196E136A PNY GeForce RTX 3090 XLR8 Revel EPIC-X
+10DE220419DA1613 ZOTAC GAMING GeForce RTX 3090 Trinity
+10DE220419DA1619 ZOTAC GAMING GeForce RTX 3090 AMP Extreme Holo
+10DE220438423387 EVGA GeForce RTX 3090 FTW3 Ultra v3
+10DE220438423971 EVGA GeForce RTX 3090 XC3 Black
+10DE220438423973 EVGA GeForce RTX 3090 XC3 Gaming
+10DE220438423975 EVGA GeForce RTX 3090 XC3 Ultra
+10DE220438423978 EVGA GeForce RTX 3090 XC3 Ultra Hybrid
+10DE220438423979 EVGA GeForce RTX 3090 XC3 Ultra Hydro Copper
+10DE220438423982 EVGA GeForce RTX 3090 FTW3 Ultra v2
+10DE220438423987 EVGA GeForce RTX 3090 FTW3 Ultra
+10DE220438423988 EVGA GeForce RTX 3090 FTW3 Ultra Hybrid
+10DE220438423989 EVGA GeForce RTX 3090 FTW3 Ultra Hydro Copper
+10DE220438423998 EVGA GeForce RTX 3090 K|NGP|N Hybrid
+10DE220438423999 EVGA GeForce RTX 3090 K|NGP|N Hydro Copper
+10DE2206104387AA ASUS ROG STRIX GeForce RTX 3080 Gaming
+10DE2206104387AC ASUS ROG STRIX GeForce RTX 3080 Gaming OC
+10DE2206104387B0 ASUS TUF GeForce RTX 3080 Gaming OC
+10DE2206104387B2 ASUS TUF GeForce RTX 3080 Gaming
+10DE2206104387C4 ASUS TUF GeForce RTX 3080 Gaming
+10DE2206104387CE ASUS ROG GeForce RTX 3080 GUNDAM EDITION
+10DE2206104387D1 ASUS ROG STRIX GeForce RTX 3080 White OC
+10DE220610B02206 Gainward GeForce RTX 3080 Phoenix
+10DE220610DE1455 GALAX GeForce RTX 3080 SG
+10DE220614584038 Gigabyte AORUS GeForce RTX 3080 XTREME WATERFORCE WB
+10DE22061458403F Gigabyte GeForce RTX 3080 Gaming OC
+10DE220614584040 Gigabyte GeForce RTX 3080 EAGLE OC
+10DE22061458404B Gigabyte GeForce RTX 3080 Vision OC
+10DE220614623892 MSI GeForce RTX 3080 Gaming X Trio
+10DE220614623897 MSI GeForce RTX 3080 Suprim X
+10DE22061462389B MSI GeForce RTX 3080 Gaming Z Trio
+10DE220615692206 Palit GeForce RTX 3080
+10DE22061569F278 Palit GeForce RTX 3080 Gamerock
+10DE2206196E136B PNY GeForce RTX 3080 XLR8 Revel EPIC-X
+10DE220619DA1612 ZOTAC GAMING GeForce RTX 3080 Trinity OC
+10DE220619DA3612 ZOTAC GAMING GeForce RTX 3080 AMP Holo
+10DE220638423881 EVGA GeForce RTX 3080 XC3 Black
+10DE220638423883 EVGA GeForce RTX 3080 XC3 Gaming
+10DE220638423885 EVGA GeForce RTX 3080 XC3 Ultra
+10DE220638423888 EVGA GeForce RTX 3080 XC3 Ultra Hybrid
+10DE220638423889 EVGA GeForce RTX 3080 XC3 Ultra Hydro Copper
+10DE220638423895 EVGA GeForce RTX 3080 FTW3 Gaming
+10DE220638423897 EVGA GeForce RTX 3080 FTW3 Ultra
+10DE220638423898 EVGA GeForce RTX 3080 FTW3 Ultra Hybrid
+10DE220638423899 EVGA GeForce RTX 3080 FTW3 Ultra Hydro Copper
+10DE220673771401 iGame GeForce RTX 3080 Advanced OC 10G-V
+10DE2207104388BC ASUS TUF GeForce RTX 3070 Ti V2 Gaming OC
+10DE2207104388BD ASUS TUF GeForce RTX 3070 Ti V2 Gaming OC
+10DE220719DAC612 ZOTAC GAMING GeForce RTX 3070 Ti
+10DE220810438802 ASUS TUF GeForce RTX 3080 Ti Gaming OC
+10DE220810438803 ASUS TUF GeForce RTX 3080 Ti Gaming
+10DE220810438807 ASUS ROG GeForce RTX STRIX 3080 Ti Gaming OC
+10DE220810438809 ASUS ROG STRIX LC GeForce RTX 3080 Ti Gaming OC
+10DE220810B02208 Gainward GeForce RTX 3080 Ti Phoenix
+10DE220814584082 Gigabyte AORUS GeForce RTX 3080 Ti XTREME WATERFORCE
+10DE220814584083 Gigabyte AORUS GeForce RTX 3080 Ti XTREME WATERFORCE
+10DE220814584085 Gigabyte GeForce RTX 3080 Ti EAGLE
+10DE220814584086 Gigabyte GeForce RTX 3080 Ti EAGLE OC
+10DE220814584087 Gigabyte GeForce RTX 3080 Ti Vision OC
+10DE220814584088 Gigabyte GeForce RTX 3080 Ti Gaming OC
+10DE220814623897 MSI GeForce RTX 3080 Ti Suprim X
+10DE22081462389B MSI GeForce RTX 3080 Ti Gaming X Trio
+10DE220815692208 Palit GeForce RTX 3080 Ti
+10DE22081569F278 Palit GeForce RTX 3080 Ti Gamerock
+10DE2208196E1385 PNY GeForce RTX 3080 Ti XLR8 Revel EPIC-X
+10DE220819DA2612 ZOTAC GAMING GeForce RTX 3080 Ti AMP Holo
+10DE220838423953 EVGA GeForce RTX 3080 Ti XC3 Gaming
+10DE220838423955 EVGA GeForce RTX 3080 Ti XC3 Ultra Gaming
+10DE220838423958 EVGA GeForce RTX 3080 Ti XC3 Gaming Hybrid
+10DE220838423959 EVGA GeForce RTX 3080 Ti XC3 Gaming Hydro Copper
+10DE220838423967 EVGA GeForce RTX 3080 Ti FTW3 Ultra
+10DE220838423968 EVGA GeForce RTX 3080 Ti FTW3 Ultra Hybrid
+10DE220838423969 EVGA GeForce RTX 3080 Ti FTW3 Ultra Hydro Copper
+10DE220873771401 iGame GeForce RTX 3080 Ti Advanced OC-V
+10DE220A1043886B ASUS ROG STRIX GeForce RTX 3080 12G OC
+10DE220A1043886C ASUS ROG STRIX GeForce RTX 3080 12G
+10DE220A1043886E ASUS TUF GeForce RTX 3080 12G Gaming OC
+10DE220A1043886F ASUS TUF GeForce RTX 3080 12G Gaming
+10DE220A10438887 ASUS ROG STRIX GeForce RTX 3080 12G OC EVA EDITION
+10DE220A145840A2 Gigabyte GeForce RTX 3080 12G Gaming OC
+10DE220A145840A3 Gigabyte AORUS GeForce RTX 3080 12G XTREME WATERFORCE WB
+10DE220A14623897 MSI GeForce RTX 3080 12GB Suprim X LHR
+10DE220A1462389B MSI GeForce RTX 3080 12GB Gaming Z Trio LHR
+10DE220A1569220A Palit GeForce RTX 3080 12GB GamingPro
+10DE220A19DAB612 ZOTAC GAMING GeForce RTX 3080 12GB Trinity OC LHR
+10DE220A38424865 EVGA GeForce RTX 3080 XC3 Ultra 12G
+10DE220A38424877 EVGA GeForce RTX 3080 FTW3 Ultra 12GB
+10DE220A38424878 EVGA GeForce RTX 3080 FTW3 Ultra Hybrid Gaming LHR
+10DE220A38424879 EVGA GeForce RTX 3080 FTW3 Ultra Hydro Copper 12G
+10DE221610438822 ASUS TUF GeForce RTX 3080 V2 Gaming OC 
+10DE221610438823 ASUS TUF GeForce RTX 3080 V2 Gaming OC
+10DE22161043882B ASUS TUF GeForce RTX 3080 V2 Gaming OC
+10DE22161043882E ASUS ROG STRIX GeForce RTX 3080 V2 Gaming OC
+10DE22161043882F ASUS ROG STRIX GeForce RTX 3080 V2 Gaming
+10DE221610438830 ASUS ROG STRIX GeForce RTX 3080 V2 White OC
+10DE221614584037 Gigabyte AORUS GeForce RTX 3080 XTREME WATERFORCE V2
+10DE221614584038 Gigabyte AORUS GeForce RTX 3080 XTREME WATERFORCE WB
+10DE22161458403F Gigabyte GeForce RTX 3080 Gaming OC LHR
+10DE22161458404B Gigabyte GeForce RTX 3080 Vision OC LHR V2
+10DE221614623897 MSI GeForce RTX 3080 Suprim X LHR
+10DE22161462389B MSI GeForce RTX 3080 Gaming Z Trio LHR
+10DE221615692216 Palit GeForce RTX 3080 LHR
+10DE22161569F278 Palit GeForce RTX 3080 Gamerock LHR
+10DE221619DA1612 ZOTAC GAMING GeForce RTX 3080 Trinity LHR
+10DE221619DA3612 ZOTAC GAMING GeForce RTX 3080 AMP Holo LHR
+10DE221638424297 EVGA GeForce RTX 3080 FTW3 Ultra v2 LHR
+10DE221638424881 EVGA GeForce RTX 3080 XC3 Black LHR
+10DE221638424883 EVGA GeForce RTX 3080 XC3 Gaming LHR
+10DE221638424885 EVGA GeForce RTX 3080 XC3 Ultra LHR
+10DE221638424888 EVGA GeForce RTX 3080 XC3 Ultra Hybrid LHR
+10DE221638424897 EVGA GeForce RTX 3080 FTW3 Ultra LHR
+10DE221638424898 EVGA GeForce RTX 3080 FTW3 Ultra Hybrid LHR
+10DE221673771501 iGame GeForce RTX 3080 Ultra W OC 10G LHR-V
+10DE22167377150A iGame GeForce RTX 3080 Ultra W OC 10G LHR-V
+10DE24821043880E ASUS ROG STRIX GeForce RTX 3070 Ti Gaming OC
+10DE248210438812 ASUS TUF GeForce RTX 3070 Ti V2 Gaming OC
+10DE248210438813 ASUS TUF GeForce RTX 3070 Ti Gaming OC
+10DE248210B02482 Gainward GeForce RTX 3070 Ti Phoenix
+10DE24821458408C Gigabyte GeForce RTX 3070 Ti EAGLE
+10DE24821458408E Gigabyte AORUS GeForce RTX 3070 Ti MASTER
+10DE24821458408F Gigabyte GeForce RTX 3070 Ti Gaming OC
+10DE248214584090 Gigabyte GeForce RTX 3070 Ti Vision OC
+10DE248214625051 MSI GeForce RTX 3070 Ti Suprim X
+10DE248214625052 MSI GeForce RTX 3070 Ti Gaming X Trio
+10DE248215692482 Palit GeForce RTX 3070 Ti GamingPro
+10DE24821569F278 Palit GeForce RTX 3070 Ti
+10DE2482196E138C PNY GeForce RTX 3070 Ti XLR8 Gaming REVEL EPIC-X
+10DE248219DA1653 ZOTAC GAMING GeForce RTX 3070 Ti Trinity OC/AMP Holo
+10DE248238423485 EVGA GeForce RTX 3070 Ti XC3 Ultra v2
+10DE248238423497 EVGA GeForce RTX 3070 Ti FTW3 Ultra v2
+10DE248238423783 EVGA GeForce RTX 3070 Ti XC3 Gaming
+10DE248238423785 EVGA GeForce RTX 3070 Ti XC3 Ultra
+10DE248238423797 EVGA GeForce RTX 3070 Ti FTW3 Ultra
+10DE248273771400 iGame GeForce RTX 3070 Ti Advanced OC-V
+10DE248273771581 iGame GeForce RTX 3070 Ti Ultra W OC LHR
+10DE2484104387B8 ASUS ROG STRIX GeForce RTX 3070 OC
+10DE2484104387B9 ASUS ROG STRIX GeForce RTX 3070 Gaming OC
+10DE2484104387BE ASUS KO GeForce RTX 3070 Gaming OC
+10DE2484104387C1 ASUS TUF GeForce RTX 3070 Gaming OC
+10DE2484104387C2 ASUS TUF GeForce RTX 3070 Gaming
+10DE2484104387E0 ASUS ROG STRIX GeForce RTX 3070 White OC
+10DE248410B02484 Gainward GeForce RTX 3070 Phoenix
+10DE248410B0F279 Gainward GeForce RTX 3070 Phantom
+10DE248410DE146B GALAX GeForce RTX 3070 1-Click OC
+10DE24841458404C Gigabyte GeForce RTX 3070 Gaming OC
+10DE24841458404D Gigabyte GeForce RTX 3070 Vision
+10DE24841458404E Gigabyte GeForce RTX 3070 Eagle OC
+10DE248414584069 Gigabyte GeForce RTX 3070 MASTER
+10DE248414623901 MSI GeForce RTX 3070 Suprim X
+10DE248414623903 MSI GeForce RTX 3070 Gaming X Trio
+10DE248414623904 MSI GeForce RTX 3070 Gaming Trio Plus
+10DE24841462390C MSI GeForce RTX 3070 Suprim
+10DE248415692484 Palit GeForce RTX 3070
+10DE2484196E136E PNY GeForce RTX 3070 XLR8 Revel EPIC-X
+10DE248438423751 EVGA GeForce RTX 3070 Black Gaming
+10DE248438423753 EVGA GeForce RTX 3070 XC3 Gaming
+10DE248438423755 EVGA GeForce RTX 3070 XC3 Ultra
+10DE248438423767 EVGA GeForce RTX 3070 FTW3 Ultra
+10DE248473771401 iGame GeForce RTX 3070 Advanced OC-V
+10DE24847377140A iGame GeForce RTX 3070 Advanced OC-V
+10DE24847377150A iGame GeForce RTX 3070 Ultra W OC-V
+10DE2486104387BA ASUS ROG STRIX GeForce RTX 3060 Ti OC
+10DE2486104387C6 ASUS TUF GeForce RTX 3060 Ti Gaming OC
+10DE2486104387CA ASUS KO GeForce RTX 3060 Ti Gaming OC
+10DE2486104387CB ASUS KO GeForce RTX 3060 Ti Gaming OC
+10DE248610DE2486 Palit GeForce RTX 3060 Ti Dual
+10DE24861458405A Gigabyte GeForce RTX 3060 Ti GAMING OC
+10DE24861458405B Gigabyte GeForce RTX 3060 Ti EAGLE OC
+10DE24861458405E Gigabyte GeForce RTX 3060 Ti GAMING OC PRO
+10DE248614623903 MSI GeForce RTX 3060 Ti Gaming X Trio
+10DE248614623973 MSI GeForce RTX 3060 Ti Gaming X
+10DE248615692486 Palit GeForce RTX 3060 Ti
+10DE248638423665 EVGA GeForce RTX 3060 Ti FTW3 Gaming
+10DE248638423667 EVGA GeForce RTX 3060 Ti FTW3 Ultra
+10DE248710438865 ASUS TUF GeForce RTX 3060 V2 Gaming OC
+10DE248714584072 Gigabyte GeForce RTX 3060 EAGLE OC
+10DE248714584073 Gigabyte GeForce RTX 3060 Vision OC V3
+10DE248714584074 Gigabyte GeForce RTX 3060 Gaming OC V2
+10DE24871458407B Gigabyte AORUS GeForce RTX 3060 ELITE
+10DE248714623903 MSI GeForce RTX 3060 Gaming Z Trio
+10DE248714623976 MSI GeForce RTX 3060 Gaming X (GA104)
+10DE248810438825 ASUS TUF GeForce RTX 3070 V2 Gaming OC
+10DE24881043882C ASUS ROG STRIX GeForce RTX 3070 V2 Gaming OC
+10DE24881043882D ASUS ROG STRIX GeForce RTX 3070 V2 Gaming
+10DE248810438832 ASUS ROG STRIX GeForce RTX 3070 V2 White OC
+10DE248810438842 ASUS KO GeForce RTX 3070 V2 Gaming OC
+10DE248810438843 ASUS KO GeForce RTX 3070 V2 Gaming OC
+10DE24881458404C Gigabyte GeForce RTX 3070 Gaming OC LHR V3
+10DE24881458404D Gigabyte GeForce RTX 3070 Vision LHR V2
+10DE24881458404E Gigabyte GeForce RTX 3070 Eagle OC LHR V2
+10DE248814584069 Gigabyte GeForce RTX 3070 MASTER LHR
+10DE248814623901 MSI GeForce RTX 3070 Suprim X LHR
+10DE248814623902 MSI GeForce RTX 3070 Suprim X GODZILLA LHR
+10DE248814623904 MSI GeForce RTX 3070 Gaming Trio
+10DE24881462390C MSI GeForce RTX 3070 Suprim LHR
+10DE248815692488 Palit GeForce RTX 3070 LHR
+10DE24881569F278 Palit GeForce RTX 3070 Gamerock LHR
+10DE2488196E138A PNY GeForce RTX 3070 XLR8 Revel EPIC-X LHR
+10DE248819DA8617 ZOTAC GAMING GeForce RTX 3070 AMP Holo LHR
+10DE248838424455 EVGA GeForce RTX 3070 XC3 Ultra Gaming
+10DE248838424467 EVGA GeForce RTX 3070 FTW3 Ultra LHR
+10DE248838424755 EVGA GeForce RTX 3070 XC3 Ultra LHR
+10DE248838424767 EVGA GeForce RTX 3070 FTW3 Ultra LHR
+10DE24887377150A iGame GeForce RTX 3070 Ultra W OC LHR
+10DE2489104387C6 ASUS TUF GeForce RTX 3060 Ti Gaming OC
+10DE248910438827 ASUS TUF GeForce RTX 3060 Ti OC
+10DE248910438834 ASUS ROG STRIX GeForce RTX 3060 Ti V2 OC
+10DE248910438835 ASUS ROG STRIX GeForce RTX 3060 Ti V2 OC
+10DE24891043883E ASUS KO GeForce RTX 3060 Ti V2 Gaming OC
+10DE24891458405A Gigabyte GeForce RTX 3060 Ti GAMING OC LHR Rev 2
+10DE24891458405B Gigabyte GeForce RTX 3060 Ti EAGLE OC LHR V2
+10DE24891458405E Gigabyte GeForce RTX 3060 Ti Gaming OC PRO LHR
+10DE248914584060 Gigabyte GeForce RTX 3060 Ti EAGLE OC LHR V2
+10DE248914584076 Gigabyte AORUS GeForce RTX 3060 Ti ELITE LHR
+10DE248914584077 Gigabyte GeForce RTX 3060 Ti Vision OC
+10DE248914623903 MSI GeForce RTX 3060 Ti Gaming X Trio LHR
+10DE248914623973 MSI GeForce RTX 3060 Ti Gaming X LHR
+10DE248915692489 Palit GeForce RTX 3060 Ti LHR
+10DE248938424567 EVGA GeForce RTX 3060 Ti FTW3 Ultra Gaming LHR
+10DE248938424667 EVGA GeForce RTX 3060 Ti FTW3 Ultra LHR
+10DE248973771401 iGame GeForce RTX 3060 Ti Advanced OC-V
+10DE24897377140A iGame GeForce RTX 3060 Ti Advanced OC-V
+10DE248973771501 iGame GeForce RTX 3060 Ti Ultra W OC LHR-V
+10DE24897377150A iGame GeForce RTX 3060 Ti Ultra W OC LHR-V
+10DE24C9104388AC ASUS TUF GeForce RTX 3060 Ti OC
+10DE24C9145840CD Gigabyte GeForce RTX 3060 Ti GAMING OC
+10DE24C914625058 MSI GeForce RTX 3060 Ti Gaming X Trio
+10DE24C91462505A MSI GeForce RTX 3060 Ti SUPER 3X OC
+10DE2503104387F3 ASUS ROG STRIX GeForce RTX 3060 Gaming OC
+10DE2503104387F4 ASUS ROG STRIX GeForce RTX 3060 Gaming
+10DE2503104387F5 ASUS TUF GeForce RTX 3060 Gaming OC
+10DE2503104387FB ASUS KO GeForce RTX 3060 Gaming OC
+10DE250310DE2503 Gainward GeForce RTX 3060 Pegasus 12G
+10DE250314584072 Gigabyte GeForce RTX 3060 EAGLE OC
+10DE250314584073 Gigabyte GeForce RTX 3060 Vision OC
+10DE250314584074 Gigabyte GeForce RTX 3060 Gaming OC
+10DE25031458407B Gigabyte AORUS GeForce RTX 3060 ELITE Rev A1
+10DE250314623903 MSI GeForce RTX 3060 Gaming X Trio
+10DE250314623976 MSI GeForce RTX 3060 Gaming X
+10DE250315692503 Palit GeForce RTX 3060
+10DE2503196E138E PNY GeForce RTX 3060 XLR8 Revel EPIC-X
+10DE250373771501 iGame GeForce RTX 3060 Ultra W OC 12G L-V
+10DE25037377150A iGame GeForce RTX 3060 Ultra W OC 12G L-V
+10DE250410438816 ASUS TUF GeForce RTX 3060 V2 Gaming OC
+10DE250410438818 ASUS ROG STRIX GeForce RTX 3060 V2 Gaming OC
+10DE250410438821 ASUS KO GeForce RTX 3060 V2 Gaming OC
+10DE250414584071 Gigabyte GeForce RTX 3060 EAGLE LHR V2
+10DE250414584072 Gigabyte GeForce RTX 3060 EAGLE OC V2
+10DE250414584073 Gigabyte GeForce RTX 3060 Vision OC LHR
+10DE250414584074 Gigabyte GeForce RTX 3060 Gaming OC
+10DE25041458407B Gigabyte AORUS GeForce RTX 3060 ELITE LHR
+10DE250414623903 MSI GeForce RTX 3060 Gaming X Trio LHR
+10DE250414623976 MSI GeForce RTX 3060 Gaming X LHR
+10DE250415692504 Palit GeForce RTX 3060 LHR
+10DE25047377140A iGame GeForce RTX 3060 Advanced OC 12G L-V
+10DE250473771501 iGame GeForce RTX 3060 Ultra W OC 12G L-V
+10DE25047377150A iGame GeForce RTX 3060 Ultra W OC 12G L-V
+10DE250710438872 ASUS ROG STRIX GeForce RTX 3050 Gaming
+10DE2507145840AA Gigabyte GeForce RTX 3050 Gaming OC
+10DE25071462C979 MSI GeForce RTX 3050 Gaming X
+10DE26841043889A ASUS TUF GeForce RTX 4090 Gaming OC
+10DE26841043889B ASUS TUF GeForce RTX 4090 Gaming OC
+10DE26841043889C ASUS ROG STRIX GeForce RTX 4090 Gaming OC
+10DE26841043889D ASUS ROG STRIX GeForce RTX 4090 Gaming
+10DE2684104388C3 ASUS ROG STRIX GeForce RTX 4090 Gaming White OC
+10DE2684104388C4 ASUS ROG STRIX GeForce RTX 4090 Gaming White
+10DE2684104388E2 ASUS TUF GeForce RTX 4090 Gaming OC
+10DE2684104388E3 ASUS TUF GeForce RTX 4090 Gaming OC
+10DE2684104388E6 ASUS TUF GeForce RTX 4090 Gaming OG OC
+10DE2684104388E8 ASUS ROG STRIX LC GeForce RTX 4090 Gaming OC
+10DE2684104388EF ASUS ROG STRIX GeForce RTX 4090 Gaming OC
+10DE2684104388F0 ASUS ROG STRIX GeForce RTX 4090 Gaming
+10DE2684104388F1 ASUS ROG STRIX GeForce RTX 4090 Gaming White OC
+10DE2684104388F2 ASUS ROG STRIX GeForce RTX 4090 Gaming White
+10DE26841043890C ASUS ROG STRIX GeForce RTX 4090 OC EVA-02
+10DE268410438932 ASUS ROG STRIX GeForce RTX 4090 Gaming OC
+10DE268410438933 ASUS ROG STRIX GeForce RTX 4090 Gaming OC
+10DE268410438934 ASUS ROG MATRIX PLATINUM GeForce RTX 4090
+10DE268410B0F297 Gainward GeForce RTX 4090 Phantom
+10DE268410DE167C MANLI GeForce RTX 4090 Gallardo
+10DE2684145840BF Gigabyte GeForce RTX 4090 GAMING OC
+10DE2684145840C0 Gigabyte AORUS GeForce RTX 4090 MASTER
+10DE2684145840E4 Gigabyte GeForce RTX 4090 AERO OC
+10DE268414625102 MSI GeForce RTX 4090 Suprim X
+10DE268414625103 MSI GeForce RTX 4090 Gaming X Trio
+10DE268414625104 MSI GeForce RTX 4090 Suprim Liquid X
+10DE268414625105 MSI GeForce RTX 4090 Suprim X Classic
+10DE26841462510B MSI GeForce RTX 4090 Gaming X Slim
+10DE26841569F296 Palit GeForce RTX 4090 Gamerock
+10DE2684196E13AE PNY GeForce RTX 4090 XLR8 VERTO
+10DE2684196E13D8 PNY GeForce RTX 4090 XLR8 Verto Epic-X
+10DE2684196E13D9 PNY GeForce RTX 4090 XLR8 Verto Epic-X OC
+10DE268419DA3675 ZOTAC GAMING GeForce RTX 4090 Trinity OC
+10DE268419DA4675 ZOTAC GAMING GeForce RTX 4090 AMP Extreme AIRO
+10DE268473771301 iGame GeForce RTX 4090 Neptune OC-V
+10DE268473771400 iGame GeForce RTX 4090 Advanced OC-V
+10DE268473771401 iGame GeForce RTX 4090 Advanced OC-V
+10DE2689104389B0 ASUS TUF GeForce RTX 4070 Ti SUPER Gaming OC
+10DE268973771400 iGame GeForce RTX 4070 Ti SUPER Advanced OC-V
+10DE270210438962 ASUS TUF GeForce RTX 4080 SUPER Gaming OC
+10DE270210438963 ASUS TUF GeForce RTX 4080 SUPER Gaming
+10DE270210438964 ASUS ROG STRIX GeForce RTX 4080 SUPER OC
+10DE270210438968 ASUS ROG STRIX GeForce RTX 4080 SUPER White OC
+10DE270210438969 ASUS ROG STRIX GeForce RTX 4080 SUPER White
+10DE2702104389C9 ASUS TUF GeForce RTX 4080 SUPER Gaming OC
+10DE270214584140 Gigabyte GeForce RTX 4080 SUPER GAMING OC
+10DE270214584141 Gigabyte GeForce RTX 4080 SUPER AERO OC
+10DE270214625110 MSI GeForce RTX 4080 SUPER Suprim X
+10DE270214625111 MSI GeForce RTX 4080 SUPER Gaming X Trio
+10DE270214625117 MSI GeForce RTX 4080 SUPER Gaming X Slim
+10DE27021462511A MSI GeForce RTX 4080 SUPER Gaming X Slim White
+10DE27021569F298 Palit GeForce RTX 4080 SUPER GamingPro
+10DE2702196E1418 PNY GeForce RTX 4080 SUPER XLR8 VERTO
+10DE27041043889F ASUS ROG STRIX GeForce RTX 4080 Gaming OC
+10DE2704104388A1 ASUS TUF GeForce RTX 4080 Gaming OC
+10DE2704104388A2 ASUS TUF GeForce RTX 4080 Gaming
+10DE2704104388BF ASUS ROG STRIX GeForce RTX 4080 Gaming OC
+10DE2704104388C0 ASUS ROG STRIX GeForce RTX 4080 Gaming
+10DE2704104388C8 ASUS ROG STRIX GeForce RTX 4080 Gaming White OC
+10DE2704104388C9 ASUS ROG STRIX GeForce RTX 4080 Gaming White
+10DE2704104388CA ASUS TUF GeForce RTX 4080 Gaming OC
+10DE2704104388CB ASUS TUF GeForce RTX 4080 Gaming
+10DE270410B0F297 Gainward GeForce RTX 4080 Phantom GS
+10DE270410DE1795 KFA2 GeForce RTX 4080 SG 1-Click OC
+10DE2704145840BC Gigabyte GeForce RTX 4080 GAMING OC
+10DE2704145840BD Gigabyte AORUS GeForce RTX 4080 MASTER
+10DE2704145840BE Gigabyte GeForce RTX 4080 Eagle OC
+10DE2704145840C5 Gigabyte GeForce RTX 4080 AERO OC
+10DE270414625110 MSI GeForce RTX 4080 Suprim X
+10DE270414625111 MSI GeForce RTX 4080 Gaming X Trio
+10DE270414625115 MSI GeForce RTX 4080 Gaming X Trio White
+10DE27041462511A MSI GeForce RTX 4080 Gaming X Slim White
+10DE27041569F298 Palit GeForce RTX 4080 GamingPro
+10DE2704196E13AF PNY GeForce RTX 4080 XLR8 VERTO Epic-X RGB
+10DE2704196E13BB PNY GeForce RTX 4080 XLR8 VERTO
+10DE2704196E13BC PNY GeForce RTX 4080 XLR8 Verto Epic-X
+10DE2704196E13C2 PNY GeForce RTX 4080 XLR8 UPRISING
+10DE270419DA1688 ZOTAC GAMING GeForce RTX 4080 AMP Extreme AIRO
+10DE270419DA2688 ZOTAC GAMING GeForce RTX 4080 AMP Extreme AIRO
+10DE270473771500 iGame GeForce RTX 4080 Ultra W OC-V
+10DE270473771501 iGame GeForce RTX 4080 Ultra W OC-V
+10DE270510438957 ASUS TUF GeForce RTX 4070 Ti SUPER Gaming OC
+10DE270510438958 ASUS TUF GeForce RTX 4070 Ti SUPER Gaming OC
+10DE27051043895B ASUS TUF GeForce RTX 4070 Ti SUPER Gaming White OC
+10DE27051043896B ASUS ROG STRIX GeForce RTX 4070 Ti SUPER Gaming
+10DE27051043896D ASUS ROG STRIX GeForce RTX 4070 Ti SUPER Gaming OC
+10DE270514584136 Gigabyte GeForce RTX 4070 Ti SUPER AORUS MASTER
+10DE27051458413C Gigabyte GeForce RTX 4070 Ti SUPER GAMING OC
+10DE27051458413E Gigabyte GeForce RTX 4070 Ti SUPER EAGLE OC
+10DE27051458413F Gigabyte GeForce RTX 4070 Ti SUPER AERO OC
+10DE27051458414E Gigabyte GeForce RTX 4070 Ti SUPER Eagle OC ICE
+10DE270514625139 MSI GeForce RTX 4070 Ti SUPER Gaming X Trio White
+10DE27051462E130 MSI GeForce RTX 4070 Ti SUPER Gaming Slim
+10DE27051462E132 MSI GeForce RTX 4070 Ti SUPER Gaming White X Slim
+10DE27051462E13D MSI GeForce RTX 4070 Ti SUPER Gaming X Slim
+10DE27051462E13E MSI GeForce RTX 4070 Ti SUPER Gaming White X Slim
+10DE27051569F298 Palit GeForce RTX 4070 Ti SUPER GamingPro
+10DE2705196E141C PNY GeForce RTX 4070 Ti Super XLR8 VERTO OC
+10DE270573771500 iGame GeForce RTX 4070 Ti SUPER Ultra W
+10DE270573772000 Colorful GeForce RTX 4070 Ti SUPER NB EX
+10DE27091458412B Gigabyte GeForce RTX 4070 GAMING OC
+10DE2782104388A3 ASUS TUF GeForce RTX 4070 Ti Gaming OC
+10DE2782104388A4 ASUS TUF GeForce RTX 4070 Ti Gaming
+10DE2782104388A6 ASUS ROG STRIX GeForce RTX 4070 Ti Gaming
+10DE2782104388A7 ASUS ROG STRIX GeForce RTX 4070 Ti Gaming OC
+10DE2782104388DC ASUS TUF GeForce RTX 4070 Ti Gaming OC
+10DE2782104388DD ASUS TUF GeForce RTX 4070 Ti Gaming
+10DE2782104388E5 ASUS ROG STRIX GeForce RTX 4070 Ti Gaming OC
+10DE278210438935 ASUS TUF GeForce RTX 4070 Ti Gaming White OC
+10DE2782145840BB Gigabyte GeForce RTX 4070 Ti Master
+10DE2782145840C6 Gigabyte GeForce RTX 4070 Ti GAMING OC
+10DE2782145840C9 Gigabyte AORUS GeForce RTX 4070 Ti ELITE
+10DE2782145840CA Gigabyte GeForce RTX 4070 Ti Eagle OC
+10DE2782145840D2 Gigabyte GeForce RTX 4070 Ti Eagle
+10DE2782145840DF Gigabyte GeForce RTX 4070 Ti GAMING
+10DE2782145840EC Gigabyte GeForce RTX 4070 Ti Eagle OC Rev 2
+10DE278214584100 Gigabyte GeForce RTX 4070 Ti GAMING OC
+10DE278214625132 MSI GeForce RTX 4070 Ti Gaming X Trio
+10DE278214625133 MSI GeForce RTX 4070 Ti Suprim X Trio
+10DE278214625139 MSI GeForce RTX 4070 Ti Gaming X Trio White
+10DE27821462E132 MSI GeForce RTX 4070 Ti Gaming X Slim White
+10DE27821569F294 Palit GeForce RTX 4070 Ti Gamerock
+10DE27821569F296 Palit GeForce RTX 4070 Ti
+10DE2782196E13B1 PNY GeForce RTX 4070 Ti XLR8 VERTO REV1
+10DE2782196E13B2 PNY GeForce RTX 4070 Ti XLR8 VERTO OC
+10DE2782196E13D4 PNY GeForce RTX 4070 Ti XLR8 VERTO Epic-X
+10DE2782196E13D5 PNY GeForce RTX 4070 Ti XLR8 VERTO REV2
+10DE278219DA1696 ZOTAC GAMING GeForce RTX 4070 Ti Trinity OC
+10DE278219DA5696 ZOTAC GAMING GeForce RTX 4070 Ti Trinity OC
+10DE278273771400 iGame GeForce RTX 4070 Ti Advanced OC-V
+10DE278310438952 ASUS TUF GeForce RTX 4070 SUPER Gaming
+10DE278310438972 ASUS ROG STRIX GeForce RTX 4070 SUPER Gaming OC
+10DE278310438973 ASUS ROG STRIX GeForce RTX 4070 SUPER Gaming
+10DE278314584138 Gigabyte GeForce RTX 4070 SUPER GAMING OC
+10DE278314584139 Gigabyte GeForce RTX 4070 SUPER Aero OC
+10DE27831458413A Gigabyte GeForce RTX 4070 SUPER Eagle OC
+10DE278314584148 Gigabyte GeForce RTX 4070 SUPER Eagle OC ICE
+10DE27831462513F MSI GeForce RTX 4070 SUPER Gaming X Slim
+10DE27831462E131 MSI GeForce RTX 4070 SUPER Gaming X Slim White
+10DE27831462E134 MSI GeForce RTX 4070 SUPER Gaming X Slim MLG
+10DE278373771500 iGame GeForce RTX 4070 SUPER Ultra W OC
+10DE2786104388DE ASUS TUF GeForce RTX 4070 Gaming
+10DE2786104388DF ASUS TUF GeForce RTX 4070 Gaming OC
+10DE2786104388EB ASUS TUF GeForce RTX 4070 Gaming OC
+10DE2786104388EC ASUS TUF GeForce RTX 4070 Gaming OC
+10DE2786104388F3 ASUS ROG STRIX GeForce RTX 4070 Gaming OC
+10DE2786145840C6 Gigabyte GeForce RTX 4070 GAMING OC
+10DE2786145840E6 Gigabyte Geforce RTX 4070 Aero OC
+10DE2786145840ED Gigabyte GeForce RTX 4070 Eagle OC
+10DE27861458412B Gigabyte GeForce RTX 4070 GAMING OC
+10DE278614625136 MSI GeForce RTX 4070 Gaming X Trio
+10DE27861462513F MSI GeForce RTX 4070 Gaming X Slim
+10DE27861462E131 MSI GeForce RTX 4070 Gaming X Slim White
+10DE278673771200 iGame GeForce RTX 4070 Vulcan OC-V
+10DE278673771500 iGame GeForce RTX 4070 Ultra W OC-V
+10DE2803104388F6 ASUS TUF GeForce RTX 4060 Ti Gaming OC
+10DE2803104388FB ASUS ROG STRIX GeForce RTX 4060 Ti Gaming OC
+10DE2803145840F8 Gigabyte GeForce RTX 4060 Ti Gaming OC
+10DE280314584113 Gigabyte GeForce RTX 4060 Ti AERO OC
+10DE280314625152 MSI GeForce RTX 4060 Ti Gaming X
+10DE280373771400 iGame GeForce RTX 4060 Ti Advanced OC 16G
+10DE280514584112 Gigabyte GeForce RTX 4060 Ti Gaming OC
+10DE280514625170 MSI GeForce RTX 4060 Ti 16GB Gaming X Slim
+10DE280514625171 MSI GeForce RTX 4060 Ti 16GB Gaming X Slim White
+10DE280514625172 MSI GeForce RTX 4060 Ti 16GB Gaming X
+10DE288210438908 ASUS ROG STRIX GeForce RTX 4060 Gaming OC
+10DE288214584109 Gigabyte GeForce RTX 4060 Gaming OC
+10DE288214625160 MSI GeForce RTX 4060 Gaming X
+10DE288214625164 MSI GeForce RTX 4060 Gaming X NV Edition
+10DE2B85104389E3 ASUS ROG ASTRAL GeForce RTX 5090 OC
+10DE2B85104389E4 ASUS ROG ASTRAL GeForce RTX 5090
+10DE2B85104389EC ASUS ROG ASTRAL LC GeForce RTX 5090 OC
+10DE2B85104389ED ASUS ROG ASTRAL LC OC GeForce RTX 5090 OC
+10DE2B85104389EE ASUS TUF GeForce RTX 5090 Gaming OC
+10DE2B85104389EF ASUS TUF GeForce RTX 5090 Gaming
+10DE2B8510438A2E ASUS ROG ASTRAL GeForce RTX 5090 OC WHITE
+10DE2B8510438A3C ASUS ROG ASTRAL GeForce RTX 5090 OC BTF
+10DE2B8510438A5A ASUS ROG ASTRAL GeForce RTX 5090 OC BTF
+10DE2B8510438A61 ASUS ROG MATRIX PLATINUM GeForce RTX 5090
+10DE2B851458416E Gigabyte AORUS GeForce RTX 5090 MASTER
+10DE2B851458416F Gigabyte GeForce RTX 5090 Gaming OC
+10DE2B8514584171 Gigabyte GeForce RTX 5090 XTREME WATERFORCE
+10DE2B8514584172 Gigabyte GeForce RTX 5090 XTREME WATERFORCE WB
+10DE2B8514584199 Gigabyte AORUS GeForce RTX 5090 MASTER ICE
+10DE2B8514625300 MSI GeForce RTX 5090 SUPRIM LIQUID SOC
+10DE2B8514625301 MSI GeForce RTX 5090 SUPRIM SOC
+10DE2B8514625302 MSI GeForce RTX 5090 VANGUARD SOC
+10DE2B8514625303 MSI GeForce RTX 5090 Gaming Trio OC
+10DE2B851569F318 Palit GeForce RTX 5090 Gamerock
+10DE2B85196E1446 PNY GeForce RTX 5090 ARGB Epic-X OC
+10DE2B8519DA1761 ZOTAC GAMING GeForce RTX 5090 SOLID OC
+10DE2B871458416F Gigabyte GeForce RTX 5090 GAMING OC
+10DE2B8714584188 Gigabyte AORUS GeForce RTX 5090 D MASTER
+10DE2B8719DA2761 ZOTAC GAMING GeForce RTX 5090 D SOLID OC
+10DE2B8C145841CA Gigabyte AORUS GeForce RTX 5090 D V2 MASTER ICE
+10DE2C02104389D7 ASUS TUF GeForce RTX 5080 Gaming OC
+10DE2C02104389DE ASUS ROG ASTRAL GeForce RTX 5080 OC
+10DE2C02104389DF ASUS ROG ASTRAL GeForce RTX 5080
+10DE2C0210438A2B ASUS ROG ASTRAL GeForce RTX 5080 OC WHITE
+10DE2C0210438A2C ASUS ROG ASTRAL GeForce RTX 5080 WHITE
+10DE2C0210B0F323 Gainward GeForce RTX 5080 Phoenix
+10DE2C0210DE2096 GALAX GeForce RTX 5080 1-Click OC
+10DE2C0214584176 Gigabyte GeForce RTX 5080 Gaming OC
+10DE2C0214584178 Gigabyte AORUS GeForce RTX 5080 MASTER
+10DE2C0214584179 Gigabyte GeForce RTX 5080 Aero OC
+10DE2C021458418A Gigabyte AORUS GeForce RTX 5080 XTREME WATERFORCE
+10DE2C021458418B Gigabyte GeForce RTX 5080 XTREME WATERFORCE
+10DE2C021458418C Gigabyte AORUS GeForce RTX 5080 MASTER ICE
+10DE2C0214625312 MSI GeForce RTX 5080 SUPRIM LIQUID SOC
+10DE2C0214625313 MSI GeForce RTX 5080 SUPRIM SOC
+10DE2C0214625314 MSI GeForce RTX 5080 VANGUARD OC SOC
+10DE2C0214625315 MSI GeForce RTX 5080 Gaming Trio OC
+10DE2C021569F320 Palit GeForce RTX 5080 GameRock
+10DE2C021569F322 Palit GeForce RTX 5080 GamingPro
+10DE2C02196E1435 PNY GeForce RTX 5080 ARGB Epic-X OC
+10DE2C0219DA1762 ZOTAC GAMING GeForce RTX 5080 AMP Extreme INFINITY
+10DE2C0273771501 iGame GeForce RTX 5080 Ultra W OC
+10DE2C05104389F4 ASUS TUF GeForce RTX 5070 Ti Gaming OC
+10DE2C0510438A0C ASUS TUF GeForce RTX 5070 Ti Gaming White OC
+10DE2C0510438A0D ASUS ROG STRIX GeForce RTX 5070 Ti Gaming OC
+10DE2C0510438A37 ASUS TUF GeForce RTX 5070 Ti Gaming BTF White OC
+10DE2C0510438A53 ASUS ProArt GeForce RTX 5070 Ti OC
+10DE2C0510B0F323 Gainward GeForce RTX 5070 Ti Phoenix
+10DE2C0510B0F333 Gainward GeForce RTX 5070 Ti Phoenix-S
+10DE2C0510DE205C GALAX GeForce RTX 5070 Ti EX Gamer 1-Click OC
+10DE2C051458417F Gigabyte GeForce RTX 5070 Ti Aero OC
+10DE2C0514584180 Gigabyte GeForce RTX 5070 Ti Eagle OC
+10DE2C0514584181 Gigabyte GeForce RTX 5070 Ti Gaming OC
+10DE2C0514584182 Gigabyte GeForce RTX 5070 Ti Eagle OC ICE
+10DE2C0514625315 MSI GeForce RTX 5070 Ti Gaming Trio OC Plus
+10DE2C051569F320 Palit GeForce RTX 5070 Ti GameRock
+10DE2C051569F322 Palit GeForce RTX 5070 Ti GamingPro
+10DE2C051569F332 Palit GeForce RTX 5070 Ti GamingPro-S
+10DE2C05196E143A PNY GeForce RTX 5070Ti ARGB Epic-X OC
+10DE2C05196E143B PNY GeForce RTX 5070Ti ARGB Epic-X
+10DE2C05196E144A PNY GeForce RTX 5070Ti ARGB Epic-X OC
+10DE2C0573771500 iGame GeForce RTX 5070 Ti Ultra W OC
+10DE2C0573771501 iGame GeForce RTX 5070 Ti Ultra W OC
+10DE2D0410438A08 ASUS TUF GeForce RTX 5060 Ti Gaming OC
+10DE2D0414584191 Gigabyte GeForce RTX 5060 Ti Gaming OC
+10DE2D0414584192 Gigabyte GeForce RTX 5060 Ti Aero OC
+10DE2D0414625353 MSI GeForce RTX 5060 Ti 16G Gaming Trio OC
+10DE2D0414625354 MSI GeForce RTX 5060 Ti Gaming OC
+10DE2D0414625360 MSI GeForce RTX 5060 Ti 8G Gaming Trio OC
+10DE2D041569F330 Palit GeForce RTX 5060 Ti White OC 16GB
+10DE2D04196E143E PNY GeForce RTX 5060Ti ARGB Epic-X OC
+10DE2D0473771530 iGame GeForce RTX 5060 Ti Ultra W DUO OC
+10DE2D0473771531 iGame GeForce RTX 5060 Ti Ultra W DUO OC
+10DE2D0510438A1A ASUS TUF GeForce RTX 5060 Gaming OC
+10DE2D0514625372 MSI GeForce RTX 5060 8G Gaming Trio OC
+10DE2D0573771500 iGame GeForce RTX 5060 Ultra W OC
+10DE2D0573771531 iGame GeForce RTX 5060 Ultra W DUO OC
+10DE2F04104389F2 ASUS TUF GeForce RTX 5070 Gaming OC
+10DE2F0410438A18 ASUS ROG STRIX GeForce RTX 5070 Gaming OC
+10DE2F0414584174 Gigabyte GeForce RTX 5070 Gaming OC
+10DE2F041458417D Gigabyte GeForce RTX 5070 Eagle OC
+10DE2F0414584184 Gigabyte GeForce RTX 5070 Aero OC
+10DE2F0414584185 Gigabyte GeForce RTX 5070 Eagle OC ICE
+10DE2F0414625322 MSI GeForce RTX 5070 Gaming Trio
+10DE2F041569F324 Palit GeForce RTX 5070 GamingPro
+10DE2F04196E1439 PNY GeForce RTX 5070 ARGB Epic-X OC
+10DE2F0473771500 iGame GeForce RTX 5070 Ultra W OC-V
+10DE2F0473771501 iGame GeForce RTX 5070 Ultra W OC-V
+8086E20B18496020 ASRock Intel Arc B580 Steel Legend 12GB OC

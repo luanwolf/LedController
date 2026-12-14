@@ -1,0 +1,306 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+
+// Uma transação SMBus. Retorna o valor lido (0 em escritas) ou negativo se não houve resposta.
+delegate int SmbusXfer(int addr, bool read, int cmd, int protocol, int data);
+
+class Effect
+{
+    public int Mode, Shape; // Shape: qual animação a prévia usa
+    public string Name;
+    public bool HasColor, HasSpeed, HasDirection;
+
+    Effect(int mode, string name, bool color, bool speed, bool direction, int shape = -1)
+    {
+        Mode = mode; Shape = shape < 0 ? mode : shape; Name = name; HasColor = color; HasSpeed = speed; HasDirection = direction;
+    }
+
+    public static readonly Effect[] All =
+    {
+        new Effect(1, "Cor fixa", true, false, false),
+        new Effect(2, "Respiração", true, true, false),
+        new Effect(3, "Piscar", true, true, false),
+        new Effect(7, "Cometa", true, true, true),
+        new Effect(5, "Arco-íris", false, true, true),
+        new Effect(4, "Ciclo de cores", false, true, false),
+        new Effect(6, "Respiração RGB", false, true, false),
+        new Effect(8, "Cometa RGB", false, true, true),
+        new Effect(13, "Cintilar", false, true, false),
+        new Effect(0, "Desligado", false, false, false),
+    };
+
+    // Efeitos do teclado PKB92: número do chip + KeyboardBase, para não confundir com os das memórias.
+    public const int KeyboardBase = 100;
+    public static readonly Effect[] Keyboard =
+    {
+        new Effect(105, "Cor fixa", true, false, false, 1),
+        new Effect(106, "Respiração", true, true, false, 2),
+        new Effect(107, "Arco-íris", false, true, false, 5),
+        new Effect(102, "Neon", false, true, false, 4),
+        new Effect(110, "Roda", false, true, false, 5),
+        new Effect(104, "Onda", true, true, false, 7),
+        new Effect(101, "Cobrinha", true, true, false, 7),
+        new Effect(103, "Reação", true, true, false, 14),
+        new Effect(111, "Ondulação", true, true, false, 14),
+        new Effect(108, "Rastro", true, true, false, 14),
+        new Effect(113, "Sombra", true, true, false, 14),
+        new Effect(109, "Gotas", true, true, false, 14),
+        new Effect(112, "Estrelas", false, true, false, 13),
+        new Effect(100, "Desligado", false, false, false, 0),
+    };
+
+    public static Effect ByMode(int mode)
+    {
+        return Array.Find(All, e => e.Mode == mode) ?? Array.Find(Keyboard, e => e.Mode == mode);
+    }
+}
+
+// A luz de um aparelho. O mesmo texto serve para as configurações e para o processo elevado: "modo velocidade sentido #RRGGBB".
+class Look
+{
+    public Effect Effect = Effect.ByMode(5);
+    public int Speed = 2; // 0 lento, 4 rápido
+    public bool Reverse;
+    public Color Color = Color.FromArgb(0, 0xD0, 0xFF);
+
+    public static string Hex(Color c) { return "#" + (c.ToArgb() & 0xFFFFFF).ToString("X6"); }
+
+    public static bool TryHex(string text, out Color color)
+    {
+        int rgb;
+        text = text.Trim().TrimStart('#');
+        bool ok = int.TryParse(text, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out rgb) && text.Length == 6;
+        color = Color.FromArgb(255, Color.FromArgb(ok ? rgb : 0));
+        return ok;
+    }
+
+    static string Join(int mode, int speed, bool reverse, Color color) { return mode + " " + speed + " " + (reverse ? 1 : 0) + " " + Hex(color); }
+
+    public override string ToString() { return Join(Effect.Mode, Speed, Reverse, Color); }
+
+    // Só o que o efeito usa: mudar a velocidade de uma cor fixa não muda a luz.
+    public string Visible()
+    {
+        return Join(Effect.Mode, Effect.HasSpeed ? Speed : 0, Effect.HasDirection && Reverse, Effect.HasColor ? Color : Color.Black);
+    }
+
+    // null se o texto não é válido.
+    public static Look Parse(string text)
+    {
+        string[] p = (text ?? "").Split(' ');
+        int mode, speed;
+        Color color;
+        if (p.Length != 4 || !int.TryParse(p[0], out mode) || Effect.ByMode(mode) == null
+            || !int.TryParse(p[1], out speed) || speed < 0 || speed > 4
+            || (p[2] != "0" && p[2] != "1") || !TryHex(p[3], out color)) return null;
+        return new Look { Effect = Effect.ByMode(mode), Speed = speed, Reverse = p[2] == "1", Color = color };
+    }
+}
+
+// Controlador ENE ("Aura") das memórias.
+// Adaptado para C# em dezembro de 2026 a partir do ENESMBusController do OpenRGB, de Adam Honse (CalcProgrammer1), GPL-2.0-or-later.
+static class Ene
+{
+    const int Shared = 0x77;
+    // Resultados especiais de Scan
+    public const int Unmapped = 100, Strange = -10;
+    // Só endereços de controladores ENE. Nunca incluir 0x30-0x37 nem 0x50-0x57: é o SPD, e escrever lá inutiliza o pente.
+    static readonly int[] Addresses = { 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x66, 0x67 };
+
+    const int Byte = 1, ByteData = 2, WordData = 3;
+
+    static void Select(SmbusXfer bus, int addr, int reg)
+    {
+        if (bus(addr, false, 0x00, WordData, (reg << 8 & 0xFF00) | (reg >> 8)) < 0)
+            throw new IOException("SMBus");
+    }
+
+    static int Read(SmbusXfer bus, int addr, int reg)
+    {
+        Select(bus, addr, reg);
+        int value = bus(addr, true, 0x81, ByteData, 0);
+        if (value < 0) throw new IOException("SMBus");
+        return value & 0xFF;
+    }
+
+    static void Write(SmbusXfer bus, int addr, int reg, int value)
+    {
+        Select(bus, addr, reg);
+        if (bus(addr, false, 0x01, ByteData, value) < 0) throw new IOException("SMBus");
+    }
+
+    static bool Present(SmbusXfer bus, int addr)
+    {
+        return bus(addr, true, 0, Byte, 0) >= 0;
+    }
+
+    // Só leitura: os registros A0-AF de um ENE devolvem 0 a 15.
+    static bool IsEne(SmbusXfer bus, int addr)
+    {
+        if (!Present(bus, addr)) return false;
+        for (int i = 0; i < 16; i++)
+            if (bus(addr, true, 0xA0 + i, ByteData, 0) != i) return false;
+        return true;
+    }
+
+    // Ao ligar o PC todos os pentes respondem em 0x77; cada um precisa ganhar um endereço próprio.
+    static void Remap(SmbusXfer bus)
+    {
+        int next = 0;
+        for (int slot = 0; slot < 8 && IsEne(bus, Shared); slot++)
+        {
+            while (next < Addresses.Length && Present(bus, Addresses[next])) next++;
+            if (next == Addresses.Length) return;
+            Write(bus, Shared, 0x80F8, slot);
+            Select(bus, Shared, 0x80F9);
+            // O pente muda de endereço aqui, então a falta de resposta é normal.
+            bus(Shared, false, 0x01, ByteData, Addresses[next] << 1);
+        }
+    }
+
+    // null se a versão do chip não é suportada.
+    static bool? IsV2(SmbusXfer bus, int addr)
+    {
+        var version = new StringBuilder();
+        for (int i = 0; i < 15; i++) version.Append((char)Read(bus, addr, 0x1000 + i));
+        if (version.ToString() == "AUDA0-E6K5-0101") return true;
+        return version.ToString().StartsWith("DIMM_LED-010") ? false : (bool?)null;
+    }
+
+    // Só identifica: não muda LED nem endereço. Retorna a quantidade de chips, Unmapped se ainda
+    // respondem todos juntos (PC recém-ligado), Strange se a versão é desconhecida, ou 0.
+    public static int Scan(SmbusXfer bus)
+    {
+        int count = 0;
+        bool strange = false;
+        foreach (int addr in Addresses)
+            if (IsEne(bus, addr)) { if (IsV2(bus, addr) != null) count++; else strange = true; }
+        if (count == 0 && IsEne(bus, Shared)) { if (IsV2(bus, Shared) != null) return Unmapped; strange = true; }
+        return count > 0 ? count : strange ? Strange : 0;
+    }
+
+    // Retorna quantos pentes foram atualizados.
+    public static int Apply(SmbusXfer bus, int mode, int speed, bool reverse, Color color)
+    {
+        Remap(bus);
+        int done = 0;
+        foreach (int addr in Addresses)
+        {
+            if (!IsEne(bus, addr)) continue;
+
+            bool? version = IsV2(bus, addr);
+            if (version == null) continue;
+            bool v2 = version.Value;
+
+            int leds = Math.Min(Read(bus, addr, 0x1C02), v2 ? 32 : 5);
+            int colors = v2 ? 0x8160 : 0x8010;
+            for (int i = 0; i < leds; i++)
+            {
+                Write(bus, addr, colors + i * 3, color.R);
+                Write(bus, addr, colors + i * 3 + 1, color.B); // a ordem do chip é R, B, G
+                Write(bus, addr, colors + i * 3 + 2, color.G);
+            }
+            Write(bus, addr, 0x8020, 0);
+            Write(bus, addr, 0x8021, mode);
+            Write(bus, addr, 0x8022, speed);
+            Write(bus, addr, 0x8023, reverse ? 1 : 0);
+            Write(bus, addr, 0x80A0, 0x01);
+            if (Read(bus, addr, 0x8021) != mode) throw new IOException("Verificação");
+            Write(bus, addr, 0x80A0, 0xAA); // grava no chip: sobrevive a desligar o PC
+            done++;
+        }
+        return done;
+    }
+}
+
+// Acesso ao SMBus pelo driver assinado PawnIO. Exige administrador.
+static class PawnIo
+{
+    public const int NoDriver = -1, NoModule = -2, NoAccess = -3, BusError = -4;
+
+    static readonly string Dll = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"PawnIO\PawnIOLib.dll");
+
+    public static bool Installed { get { return File.Exists(Dll); } }
+
+    [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern IntPtr LoadLibrary(string path);
+    [DllImport("PawnIOLib")] static extern int pawnio_open(out IntPtr handle);
+    [DllImport("PawnIOLib")] static extern int pawnio_load(IntPtr handle, byte[] blob, UIntPtr size);
+    [DllImport("PawnIOLib")] static extern int pawnio_close(IntPtr handle);
+    [DllImport("PawnIOLib", CharSet = CharSet.Ansi)]
+    static extern int pawnio_execute(IntPtr handle, string name, ulong[] input, UIntPtr inSize,
+        ulong[] output, UIntPtr outSize, out UIntPtr returned);
+
+    static int Execute(IntPtr handle, string name, ulong[] input, ulong[] output)
+    {
+        UIntPtr returned;
+        return pawnio_execute(handle, name, input, (UIntPtr)input.Length, output, (UIntPtr)output.Length, out returned);
+    }
+
+    static byte[] Module()
+    {
+        using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("SmbusPIIX4.bin"))
+        {
+            if (s == null) return null;
+            var blob = new byte[s.Length];
+            s.Read(blob, 0, blob.Length);
+            return blob;
+        }
+    }
+
+    // Retorna o número de pentes atualizados (0 = nenhum compatível) ou um dos códigos negativos acima.
+    public static int Apply(Look look)
+    {
+        if (Array.IndexOf(Effect.All, look.Effect) < 0) return BusError; // efeito de outro aparelho
+        // No chip, 0 é o mais rápido.
+        return Use(bus => Ene.Apply(bus, look.Effect.Mode, 4 - look.Speed, look.Reverse && look.Effect.HasDirection, look.Color));
+    }
+
+    // Abre o barramento, executa e devolve tudo como estava.
+    public static int Use(Func<SmbusXfer, int> work)
+    {
+        if (!Installed || LoadLibrary(Dll) == IntPtr.Zero) return NoDriver;
+        byte[] module = Module();
+        if (module == null) return NoModule;
+
+        IntPtr handle;
+        if (pawnio_open(out handle) != 0) return NoAccess;
+        try
+        {
+            if (pawnio_load(handle, module, (UIntPtr)module.Length) != 0) return NoAccess;
+
+            // Mutex combinado entre HWiNFO, AIDA64, OpenRGB etc. para ninguém atropelar o barramento.
+            using (var mutex = new Mutex(false, @"Global\Access_SMBUS.HTP.Method"))
+            {
+                try { if (!mutex.WaitOne(5000)) return BusError; }
+                catch (AbandonedMutexException) { }
+                try
+                {
+                    var oldPort = new ulong[1];
+                    if (Execute(handle, "ioctl_piix4_port_sel", new ulong[] { 0 }, oldPort) != 0) return BusError;
+                    try
+                    {
+                        return work((addr, read, cmd, protocol, data) =>
+                        {
+                            var output = new ulong[5];
+                            var input = new ulong[] { (ulong)addr, read ? 1UL : 0UL, (ulong)cmd, (ulong)protocol, (ulong)data, 0, 0, 0, 0 };
+                            return Execute(handle, "ioctl_smbus_xfer", input, output) != 0 ? -1 : (int)(output[0] & 0xFFFF);
+                        });
+                    }
+                    finally { Execute(handle, "ioctl_piix4_port_sel", oldPort, new ulong[1]); }
+                }
+                catch (IOException) { return BusError; }
+                finally { mutex.ReleaseMutex(); }
+            }
+        }
+        finally { pawnio_close(handle); }
+    }
+}
