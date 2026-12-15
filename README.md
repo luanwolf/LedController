@@ -2,7 +2,7 @@
   <img src="assets/banner.png" alt="LED Controller" width="520" />
 
   <p>
-    <a href="https://github.com/luanwolf/LedController/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/luanwolf/LedController?label=versão&color=00A5CC&style=flat-square" /></a>
+    <a href="https://github.com/luanwolf/LedController/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/luanwolf/LedController?label=vers%C3%A3o&color=00A5CC&style=flat-square" /></a>
     <img alt="Plataforma" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows&logoColor=white" />
     <img alt="C#" src="https://img.shields.io/badge/C%23-WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
     <img alt="Tamanho" src="https://img.shields.io/badge/tamanho-~370%20KB-2b3140?style=flat-square" />
