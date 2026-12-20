@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("LED Controller")]
 [assembly: AssemblyCompany(Installer.Publisher)]
 [assembly: AssemblyCopyright("© 2026 Heyash Softwares. GPL-2.0-or-later")]
-[assembly: AssemblyVersion("0.3.2")]
+[assembly: AssemblyVersion("0.3.3")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 static class Program
