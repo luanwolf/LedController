@@ -148,7 +148,14 @@ static class Ene
         if (!Present(bus, addr)) return false;
         for (int i = 0; i < 16; i++)
             if (bus(addr, true, 0xA0 + i, ByteData, 0) != i) return false;
-        return true;
+        return Text(bus, addr, 0x1030, 16) != "Micron"; // pentes Micron respondem igual, mas não são ENE
+    }
+
+    static string Text(SmbusXfer bus, int addr, int reg, int length)
+    {
+        var text = new StringBuilder();
+        for (int i = 0; i < length; i++) text.Append((char)Read(bus, addr, reg + i));
+        return text.ToString().Split('\0')[0];
     }
 
     // Ao ligar o PC todos os pentes respondem em 0x77; cada um precisa ganhar um endereço próprio.
@@ -166,13 +173,32 @@ static class Ene
         }
     }
 
-    // null se a versão do chip não é suportada.
-    static bool? IsV2(SmbusXfer bus, int addr)
+    // Versões conhecidas (tabela do OpenRGB): registro das cores dos efeitos e registro da quantidade de LEDs.
+    // V1 usa 0x8010; V2 usa 0x8160. Algumas V2 guardam a quantidade em 0x1C03 em vez de 0x1C02.
+    static readonly Dictionary<string, int[]> Versions = new Dictionary<string, int[]>
     {
-        var version = new StringBuilder();
-        for (int i = 0; i < 15; i++) version.Append((char)Read(bus, addr, 0x1000 + i));
-        if (version.ToString() == "AUDA0-E6K5-0101") return true;
-        return version.ToString().StartsWith("DIMM_LED-010") ? false : (bool?)null;
+        { "LED-0116", new[] { 0x8010, 0x1C02 } },
+        { "DIMM_LED-0102", new[] { 0x8010, 0x1C02 } },
+        { "DIMM_LED-0103", new[] { 0x8010, 0x1C02 } },
+        { "AUMA0-E8K4-0101", new[] { 0x8010, 0x1C02 } },
+        { "AUDA0-E6K5-0101", new[] { 0x8160, 0x1C02 } },
+        { "AUMA0-E6K5-0104", new[] { 0x8160, 0x1C02 } },
+        { "AUMA0-E6K5-0105", new[] { 0x8160, 0x1C02 } },
+        { "AUMA0-E6K5-0106", new[] { 0x8160, 0x1C02 } },
+        { "AUMA0-E6K5-0107", new[] { 0x8160, 0x1C03 } },
+        { "AUMA0-E6K5-0008", new[] { 0x8160, 0x1C03 } },
+        { "AUMA0-E6K5-1107", new[] { 0x8160, 0x1C03 } },
+        { "AUMA0-E6K5-1110", new[] { 0x8160, 0x1C03 } },
+        { "AUMA0-E6K5-1111", new[] { 0x8160, 0x1C03 } },
+        { "AUMA0-E6K5-1113", new[] { 0x8160, 0x1C03 } },
+        { "AUMA0-E6K5-1114", new[] { 0x8160, 0x1C03 } },
+    };
+
+    // null se a versão do chip não é suportada.
+    static int[] Layout(SmbusXfer bus, int addr)
+    {
+        int[] layout;
+        return Versions.TryGetValue(Text(bus, addr, 0x1000, 15), out layout) ? layout : null;
     }
 
     // Só identifica: não muda LED nem endereço. Retorna a quantidade de chips, Unmapped se ainda
@@ -182,8 +208,8 @@ static class Ene
         int count = 0;
         bool strange = false;
         foreach (int addr in Addresses)
-            if (IsEne(bus, addr)) { if (IsV2(bus, addr) != null) count++; else strange = true; }
-        if (count == 0 && IsEne(bus, Shared)) { if (IsV2(bus, Shared) != null) return Unmapped; strange = true; }
+            if (IsEne(bus, addr)) { if (Layout(bus, addr) != null) count++; else strange = true; }
+        if (count == 0 && IsEne(bus, Shared)) { if (Layout(bus, Shared) != null) return Unmapped; strange = true; }
         return count > 0 ? count : strange ? Strange : 0;
     }
 
@@ -196,12 +222,11 @@ static class Ene
         {
             if (!IsEne(bus, addr)) continue;
 
-            bool? version = IsV2(bus, addr);
-            if (version == null) continue;
-            bool v2 = version.Value;
+            int[] layout = Layout(bus, addr);
+            if (layout == null) continue;
+            int colors = layout[0];
 
-            int leds = Math.Min(Read(bus, addr, 0x1C02), v2 ? 32 : 5);
-            int colors = v2 ? 0x8160 : 0x8010;
+            int leds = Math.Min(Read(bus, addr, layout[1]), colors == 0x8160 ? 32 : 5);
             for (int i = 0; i < leds; i++)
             {
                 Write(bus, addr, colors + i * 3, color.R);

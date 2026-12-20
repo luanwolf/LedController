@@ -95,12 +95,14 @@ static class SelfTest
 
     static void Main()
     {
-        foreach (string version in new[] { "AUDA0-E6K5-0101", "DIMM_LED-0103" })
+        foreach (string version in new[] { "AUDA0-E6K5-0101", "DIMM_LED-0103", "AUMA0-E6K5-0106", "AUMA0-E6K5-0107" })
         {
             bool v2 = version[0] == 'A';
             int leds = v2 ? 8 : 5, colors = v2 ? 0x8160 : 0x8010;
             var sticks = new List<FakeStick>();
             for (int i = 0; i < 4; i++) sticks.Add(new FakeStick(i, version, leds));
+            // A 0107 guarda a quantidade em 0x1C03; 0x1C02 tem outro valor, que não pode ser usado.
+            if (version.EndsWith("0107")) sticks.ForEach(s => { s.Mem[0x1C03] = leds; s.Mem[0x1C02] = 20; });
             var written = new List<int>();
             var bus = Bus(sticks, written);
 
@@ -121,6 +123,9 @@ static class SelfTest
         var strange = new List<FakeStick> { new FakeStick(0, "OUTRO-CHIP-0001", 5) };
         Check(Ene.Apply(Bus(strange, new List<int>()), 1, 2, false, Color.Red) == 0 && !strange[0].Mem.ContainsKey(0x8021), "chip desconhecido é ignorado");
         Check(Ene.Apply((a, r, c, p, d) => -1, 1, 2, false, Color.Red) == 0, "barramento vazio");
+        var micron = new FakeStick(0, "AUDA0-E6K5-0101", 5) { Addr = 0x70 };
+        foreach (char ch in "Micron") micron.Mem[0x1030 + "Micron".IndexOf(ch)] = ch;
+        Check(Ene.Apply(Bus(new List<FakeStick> { micron }, new List<int>()), 1, 2, false, Color.Red) == 0 && !micron.Mem.ContainsKey(0x8021), "pente Micron é ignorado");
 
         // A busca só identifica: sem endereço novo e sem tocar em registro de LED.
         var cold = new List<FakeStick> { new FakeStick(0, "AUDA0-E6K5-0101", 5), new FakeStick(1, "AUDA0-E6K5-0101", 5) };
