@@ -27,9 +27,9 @@ class Device
     // Cada aparelho tem a própria luz: a que está em edição e a última que ele confirmou. Look é null se não há controle.
     public Look Look, Applied;
 
-    // shortcut: só as memórias, o SSD SPECTRIX S40G e o teclado PKB92 têm protocolo. Para outro tipo, incluir aqui, em Program.ApplyFromArgs e no Scanner.
-    public string Target { get { return Support > Support.Unverified ? null : Kind == "Memória" ? "memoria" : Kind == "Teclado" ? "teclado" : Kind == "Disco" ? "ssd" : null; } }
-    public Effect[] Effects { get { return Target == "teclado" ? Effect.Keyboard : Effect.All; } }
+    // shortcut: só as memórias, o SSD SPECTRIX S40G, o teclado PKB92 e o mouse Pulsefire Core têm protocolo. Para outro tipo, incluir aqui, em Program.ApplyFromArgs e no Scanner.
+    public string Target { get { return Support > Support.Unverified ? null : Kind == "Memória" ? "memoria" : Kind == "Teclado" ? "teclado" : Kind == "Disco" ? "ssd" : Kind == "Mouse" ? "mouse" : null; } }
+    public Effect[] Effects { get { return Target == "teclado" ? Effect.Keyboard : Target == "mouse" ? Effect.Mouse : Effect.All; } }
     public int MaxSpeed { get { return Target == "teclado" ? 3 : 4; } }
 
     // Peça sem sinal de LED não entra na lista, só no relatório.
@@ -43,7 +43,7 @@ class Device
 // Identifica aparelhos lendo só o que o Windows já sabe deles: nenhum comando é enviado.
 static class Scanner
 {
-    public class Usb { public string Id, Name; public bool Lamp, Pkb92; }
+    public class Usb { public string Id, Name; public bool Lamp, Pkb92, Pulsefire; }
 
     static readonly Regex UsbId = new Regex(@"VID_([0-9A-F]{4})&PID_([0-9A-F]{4})", RegexOptions.IgnoreCase);
     static readonly Regex PciId = new Regex(@"VEN_([0-9A-F]{4})&DEV_([0-9A-F]{4})&SUBSYS_([0-9A-F]{4})([0-9A-F]{4})", RegexOptions.IgnoreCase);
@@ -83,6 +83,13 @@ static class Scanner
         }
         else if (id == Keyboard.UsbId)
             device.Note = "Vários teclados usam este mesmo código, e este não parece ser o PKB92";
+        else if (Array.IndexOf(Mouse.UsbIds, id) >= 0 && usb.Pulsefire)
+        {
+            device.Support = Support.Controllable;
+            device.Note = "Mouse HyperX Pulsefire Core: só cor fixa";
+            device.Kind = "Mouse";
+            return device;
+        }
         else if (models.TryGetValue(id.Replace(":", ""), out model))
         {
             device.Support = Support.Known;
@@ -295,7 +302,8 @@ static class Scanner
             if (!UsbId.IsMatch(id) || id.Contains("&MI_") || get(Service).IndexOf("hub", StringComparison.OrdinalIgnoreCase) >= 0) continue;
             string name = new[] { get(ReportedName), get(FriendlyName), get(Description) }.FirstOrDefault(n => n != "");
             found.Add(new Usb { Id = id, Name = name ?? "Aparelho USB", Lamp = lamps.Contains(UsbId.Match(id).Value.ToUpperInvariant()),
-                Pkb92 = id.IndexOf("VID_258A&PID_0016", StringComparison.OrdinalIgnoreCase) >= 0 && Keyboard.Present() });
+                Pkb92 = id.IndexOf("VID_258A&PID_0016", StringComparison.OrdinalIgnoreCase) >= 0 && Keyboard.Present(),
+                Pulsefire = Array.Exists(Mouse.UsbIds, m => UsbId.Match(id).Value.ToUpperInvariant() == "VID_" + m.Replace(":", "&PID_")) && Mouse.Present() });
         }
         return found;
     }

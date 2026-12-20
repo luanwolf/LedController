@@ -10,7 +10,7 @@
   </p>
 </div>
 
-Troque a cor e o efeito dos LEDs das memórias RAM, do SSD XPG SPECTRIX S40G e do teclado Philco PKB92 pelo mesmo app, sem instalar o programa do
+Troque a cor e o efeito dos LEDs das memórias RAM, do SSD XPG SPECTRIX S40G, do teclado Philco PKB92 e do mouse HyperX Pulsefire Core pelo mesmo app, sem instalar o programa do
 fabricante.
 
 **Por enquanto ele funciona com poucos aparelhos.** Confira a lista antes de baixar.
@@ -28,6 +28,8 @@ Feito por **Heyash**.
 | Memórias RAM com chip de LED ENE ("Aura") | Placa-mãe **AMD** e o driver [PawnIO](https://pawnio.eu/) | 4 pentes GeIL DDR4 numa ASUS PRIME X370-A. Outras marcas usam o mesmo chip e podem funcionar, mas ainda não foram testadas |
 | SSD XPG SPECTRIX S40G | Permissão de administrador ao aplicar | Ainda não foi testado num SSD de verdade. Usa os mesmos comandos do OpenRGB |
 | Teclado Philco PKB92 | Só o cabo USB | Um teclado. Os efeitos funcionam, mas ainda falta conferir se todas as cores saem certas |
+| Mouse HyperX Pulsefire Core (`03F0:0D8F`, da época HP) | Só o cabo USB e o app aberto, nem que seja na bandeja. Fechado, o mouse volta à luz salva nele | Um mouse. Tem só cor fixa e desligado |
+| Mouse HyperX Pulsefire Core (`0951:16DE`, da época Kingston) e Pulsefire FPS Pro | Igual ao de cima | Ainda não foram testados. Usam os mesmos comandos do OpenRGB |
 
 ### NÃO funciona
 
@@ -36,7 +38,7 @@ Feito por **Heyash**.
 | Memórias em placa-mãe **Intel** | O app só consegue acessar as memórias em placas AMD |
 | Memórias com outro chip, como as da Corsair | Cada chip usa comandos diferentes |
 | Qualquer teclado que não seja o PKB92 | Outras marcas usam o mesmo código USB (`258A:0016`), mas com comandos diferentes. O app confere antes e bloqueia os que não são compatíveis |
-| Mouse, headset e mousepad | Nenhum modelo tem suporte |
+| Outros mouses, headsets e mousepads | Nenhum outro modelo tem suporte, nem os outros Pulsefire, como o Surge e o Dart |
 | LEDs da placa-mãe e fitas ligadas nela | Sem suporte, inclusive em placas com Aura, Mystic Light ou RGB Fusion |
 | Placa de vídeo | Sem suporte |
 | Outros SSDs e HDs com LED | Sem suporte |
@@ -61,6 +63,7 @@ Se o seu ficou de fora, você pode [pedir suporte pelo próprio app](#pedir-supo
 > [!TIP]
 > O app procura versão nova aqui no GitHub sempre que abre. Quando encontra, ele baixa, confere o arquivo (SHA-256) e
 > passa a usar a versão nova na próxima vez que você abrir. Se preferir, desligue em _Opções > Atualizar sozinho_.
+> Para não esperar, clique em **Procurar** no cartão da versão, em _Opções_: o app pergunta antes, atualiza e abre de novo sozinho.
 
 ## O que dá pra fazer
 
@@ -68,7 +71,7 @@ Se o seu ficou de fora, você pode [pedir suporte pelo próprio app](#pedir-supo
 
 | Ajuste | Detalhe |
 | --- | --- |
-| Efeito | São 10 nas memórias e 14 no teclado, como cor fixa, respiração e arco-íris. Também dá para desligar a luz |
+| Efeito | São 10 nas memórias e 14 no teclado, como cor fixa, respiração e arco-íris. No mouse, só cor fixa. Também dá para desligar a luz |
 | Cor | Escolha no seletor, use uma das 8 cores prontas ou digite o código hexadecimal |
 | Velocidade | 5 níveis nas memórias e 4 no teclado |
 | Inverter direção | Só nas memórias, e só nos efeitos que se movem |
@@ -87,6 +90,7 @@ Se o seu ficou de fora, você pode [pedir suporte pelo próprio app](#pedir-supo
 | Atualizar sozinho | Procura versão nova sempre que o app abre |
 | Pedir suporte a um aparelho | Abre um pedido aqui no GitHub, já preenchido |
 | Relatório da busca | Copia a lista de peças que o app encontrou |
+| Versão | Mostra a versão. **Procurar** busca uma versão nova e, se você aceitar, atualiza e reabre o app |
 | Remover o app | Apaga o app, o atalho e as configurações |
 
 ### Pedir suporte a um aparelho
@@ -186,6 +190,7 @@ src/
   Scanner.cs       # busca de aparelhos e relatório
   Leds.cs          # efeitos, protocolo ENE das memórias e acesso ao PawnIO
   Keyboard.cs      # protocolo do Philco PKB92
+  Mouse.cs         # protocolo do HyperX Pulsefire Core
   Updater.cs       # atualização pela última release do GitHub
 tests/SelfTest.cs  # testes, rodados pelo build.ps1
 devices.txt        # modelos com LED conhecidos, extraídos do OpenRGB

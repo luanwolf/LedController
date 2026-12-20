@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Security.Cryptography;
@@ -39,23 +40,43 @@ static class Updater
         catch { File.Move(exe + ".old", exe); throw; }
     }
 
-    // Retorna a mensagem a exibir.
-    public static string Run(string exe, Version current)
+    // A versão publicada, se for mais nova que current; senão null. Lança exceção se não deu para consultar.
+    public static Version Newer(Version current)
+    {
+        ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+        Version latest = Latest();
+        return latest > current ? latest : null;
+    }
+
+    // Troca o exe pela versão latest. Retorna null se deu certo, ou a mensagem a exibir.
+    public static string Install(string exe, Version latest)
     {
         try
         {
+            // A atualização automática pode já ter trocado o exe: aí só falta reabrir.
+            if (new Version(FileVersionInfo.GetVersionInfo(exe).FileVersion) >= latest) return null;
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             using (var web = new WebClient())
             {
-                Version latest = Latest();
-                if (latest <= current) return "Você tem a versão mais recente";
                 string url = "https://github.com/" + Repo + "/releases/download/v" + latest + "/LedController.exe";
                 string sha256 = web.DownloadString(url + ".sha256").Trim();
                 byte[] data = web.DownloadData(url);
                 if (!HashMatches(data, sha256)) return "O arquivo baixado veio com erro e não foi instalado";
                 Swap(exe, data);
-                return "Versão " + latest + " baixada. Reabra o app para usar";
+                return null;
             }
+        }
+        catch (Exception) { return "Não foi possível baixar a atualização"; }
+    }
+
+    // Atualização automática, ao abrir. Retorna a mensagem a exibir.
+    public static string Run(string exe, Version current)
+    {
+        try
+        {
+            Version latest = Newer(current);
+            if (latest == null) return "Você tem a versão mais recente";
+            return Install(exe, latest) ?? "Versão " + latest + " baixada. Clique em Procurar para reabrir com ela";
         }
         catch (Exception) { return "Não foi possível buscar atualização"; }
     }

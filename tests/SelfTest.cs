@@ -158,6 +158,10 @@ static class SelfTest
         Check(usb(@"USB\VID_258A&PID_0016\1", false).Support == Support.Unknown, "código ambíguo não é dado como reconhecido");
         Device pkb92 = Scanner.ClassifyUsb(new Scanner.Usb { Id = @"USB\VID_258A&PID_0016\1", Name = "Usb Gaming Keyboard", Pkb92 = true }, models);
         Check(pkb92.Target == "teclado" && pkb92.Effects == Effect.Keyboard && pkb92.Support == Support.Controllable, "teclado PKB92 controlável");
+        Device pulsefire = Scanner.ClassifyUsb(new Scanner.Usb { Id = @"USB\VID_03F0&PID_0D8F\1", Name = "HyperX Pulsefire Core", Pulsefire = true }, models);
+        Check(pulsefire.Target == "mouse" && pulsefire.Effects == Effect.Mouse && usb(@"USB\VID_03F0&PID_0D8F\1", false).Target == null, "mouse Pulsefire Core controlável só com a interface certa");
+        byte[] red = Mouse.Packet(Look.Parse("1 0 0 #FF8000")), off = Mouse.Packet(Look.Parse("0 0 0 #FF8000"));
+        Check(red.Length == 264 && red[0] == 7 && red[1] == 0x0A && red[2] == 0xFF && red[3] == 0x80 && red[4] == 0 && red[8] == 0xA0 && off[2] == 0 && off[3] == 0, "pacote do mouse");
         Check(usb(@"USB\VID_FFFF&PID_FFFF\1", false).Support == Support.Unknown && usb(@"USB\VID_FFFF&PID_FFFF\1", true).Support == Support.Known, "desconhecido e Iluminação Dinâmica");
         Check(Scanner.ClassifyGpu("x", @"PCI\VEN_10DE&DEV_1B82&SUBSYS_243519DA&REV_A1\4", models).Id == "10DE:1B82 19DA:2435" && Scanner.ClassifyGpu("x", @"ROOT\DISPLAY\0", models) == null, "placa de vídeo real e virtual");
         Check(Scanner.ClassifyDisk("XPG SPECTRIX S40G").Target == "ssd" && Scanner.ClassifyDisk("XPG SPECTRIX S20G").Support == Support.Known

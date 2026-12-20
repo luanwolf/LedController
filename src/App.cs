@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("LED Controller")]
 [assembly: AssemblyCompany(Installer.Publisher)]
 [assembly: AssemblyCopyright("© 2026 Heyash Softwares. GPL-2.0-or-later")]
-[assembly: AssemblyVersion("0.3.4")]
+[assembly: AssemblyVersion("0.3.5")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 static class Program
@@ -36,7 +36,8 @@ static class Program
         bool first, remove = Array.IndexOf(args, "--uninstall") >= 0;
         using (var mutex = new Mutex(false, "LedController"))
         {
-            try { first = mutex.WaitOne(0); }
+            // --updated: a versão anterior ainda está fechando depois de se atualizar.
+            try { first = mutex.WaitOne(Array.IndexOf(args, "--updated") >= 0 ? 10000 : 0); }
             catch (AbandonedMutexException) { first = true; }
             if (!first)
             {
@@ -75,6 +76,7 @@ static class Program
             case "memoria": return PawnIo.Apply(look);
             case "ssd": return Spectrix.Apply(look);
             case "teclado": return Array.IndexOf(Effect.Keyboard, look.Effect) < 0 ? PawnIo.BusError : Keyboard.Apply(look);
+            case "mouse": return Array.IndexOf(Effect.Mouse, look.Effect) < 0 ? PawnIo.BusError : Mouse.Apply(look);
             default: return PawnIo.BusError;
         }
     }
@@ -121,6 +123,7 @@ class MainForm : Form
     readonly Toggle dark = new Toggle(), motion = new Toggle(), startup = new Toggle(), toTray = new Toggle(), closeToTray = new Toggle(), autoUpdate = new Toggle();
     readonly FluentButton copyAll = new FluentButton { Text = "Copiar", AccessibleName = "Copiar relatório da busca" }, requestAny = new FluentButton { Text = "Pedir" };
     readonly FluentButton removeApp = new FluentButton { Text = "Remover", AccessibleName = "Remover o app" };
+    readonly FluentButton checkNow = new FluentButton { Text = "Procurar", AccessibleName = "Procurar atualização" };
     readonly SettingCard reportCard, versionCard;
 
     readonly NotifyIcon tray = new NotifyIcon();
@@ -217,7 +220,9 @@ class MainForm : Form
         copyAll.Size = requestAny.Size;
         copyAll.Click += (s, e) => reportCard.Value = CopyReport();
         cards.Controls.Add(reportCard = new SettingCard("", "Relatório da busca", "Copia tudo o que foi encontrado, até as peças sem LED", copyAll));
-        cards.Controls.Add(versionCard = new SettingCard("", "Versão " + AppVersion.ToString(3), "Software livre (GPL-2.0-or-later), feito com base no OpenRGB", null));
+        checkNow.Size = requestAny.Size;
+        checkNow.Click += (s, e) => CheckNow();
+        cards.Controls.Add(versionCard = new SettingCard("", "Versão " + AppVersion.ToString(3), "Software livre (GPL-2.0-or-later), feito com base no OpenRGB", checkNow));
         if (Installer.IsInstalledCopy)
         {
             removeApp.Size = requestAny.Size;
@@ -420,8 +425,9 @@ class MainForm : Form
         {
             d.Alias = Registry.GetValue(DeviceKey(d), "Alias", null) as string;
             if (d.Target == null || d.Look != null) continue;
-            d.Look = SavedLook(d, "Look") ?? (d.Target == "teclado" ? new Look { Effect = Effect.Keyboard[0] } : OldLook());
+            d.Look = SavedLook(d, "Look") ?? (d.Target == "teclado" ? new Look { Effect = Effect.Keyboard[0] } : d.Target == "mouse" ? new Look { Effect = Effect.Mouse[0] } : OldLook());
             d.Applied = SavedLook(d, "Applied");
+            if (d.Target == "mouse" && d.Applied != null) Mouse.Hold(d.Applied);
         }
 
         list.SuspendLayout();
@@ -682,13 +688,48 @@ class MainForm : Form
         versionCard.Value = await Task.Run(() => Updater.Run(exe, new Version(AppVersion.ToString(3))));
     }
 
+    // Pelo botão: pergunta antes e reabre o app já atualizado.
+    async void CheckNow()
+    {
+        checkNow.Enabled = false;
+        versionCard.Value = "Buscando atualização…";
+        Version current = new Version(AppVersion.ToString(3)), latest;
+        try { latest = await Task.Run(() => Updater.Newer(current)); }
+        catch (Exception) { latest = current; }
+        if (latest == null || latest == current)
+        {
+            versionCard.Value = latest == null ? "Você tem a versão mais recente" : "Não foi possível buscar atualização";
+            checkNow.Enabled = true;
+            return;
+        }
+        using (var ask = new Ask("Atualizar o LED Controller?", "A versão " + latest + " está disponível. Você está usando a " + current + ".\n\n"
+            + "O app baixa a versão nova, fecha e abre de novo sozinho. As suas configurações e as cores aplicadas continuam.", 210, "Atualizar", "Agora não"))
+            if (ask.ShowDialog(this) != DialogResult.OK)
+            {
+                versionCard.Value = "Versão " + latest + " disponível";
+                checkNow.Enabled = true;
+                return;
+            }
+        versionCard.Value = "Baixando a versão " + latest + "…";
+        string exe = Application.ExecutablePath, error = await Task.Run(() => Updater.Install(exe, latest));
+        if (error != null)
+        {
+            versionCard.Value = error;
+            checkNow.Enabled = true;
+            return;
+        }
+        using (Process.Start(new ProcessStartInfo(exe, "--updated") { UseShellExecute = false })) { }
+        leaving = true;
+        Close();
+    }
+
     // ---- hardware ----
 
     async void ApplyClicked(object sender, EventArgs e)
     {
         SaveSettings();
         Device device = current; // a seleção pode mudar enquanto o Windows pede permissão
-        if (device.Target == "teclado") { await ApplyKeyboard(device); return; }
+        if (device.Target == "teclado" || device.Target == "mouse") { await ApplyKeyboard(device); return; }
         if (device.Target == "memoria" && !PawnIo.Installed)
         {
             status.Text = "Sua escolha foi salva, mas falta instalar o driver PawnIO para mudar as memórias.";
@@ -717,23 +758,26 @@ class MainForm : Form
         status.Text = device.Target == "ssd" ? (result > 0 ? "Aplicado no SSD." : result == 0 ? "O SSD XPG SPECTRIX S40G não foi encontrado." : Describe(result)) : Describe(result);
     }
 
-    // O teclado fala por HID comum: sem driver e sem permissão de administrador.
+    // O teclado e o mouse falam por HID comum: sem driver e sem permissão de administrador.
     async Task ApplyKeyboard(Device device)
     {
         SetBusy(true);
         status.Text = "Aplicando…";
         Look sent = Look.Parse(device.Look.ToString());
         int result;
-        try { result = await Task.Run(() => Keyboard.Apply(sent)); }
+        bool mouse = device.Target == "mouse";
+        try { result = await Task.Run(() => mouse ? Mouse.Apply(sent) : Keyboard.Apply(sent)); }
         finally { if (!IsDisposed) SetBusy(false); }
         if (result > 0)
         {
             device.Applied = sent;
             SaveLooks();
+            if (mouse) Mouse.Hold(sent);
         }
         if (IsDisposed) return;
         DescribeRows();
-        status.Text = result > 0 ? "Aplicado no teclado." : result == 0 ? "O teclado foi desconectado ou não é compatível. Nada foi alterado."
+        if (mouse) status.Text = result > 0 ? "Aplicado no mouse." : result == 0 ? "O mouse foi desconectado. Nada foi alterado." : "O mouse não respondeu. Feche o NGENUITY e tente de novo.";
+        else status.Text = result > 0 ? "Aplicado no teclado." : result == 0 ? "O teclado foi desconectado ou não é compatível. Nada foi alterado."
             : "O teclado não respondeu. Feche o programa da Philco e tente de novo.";
     }
 

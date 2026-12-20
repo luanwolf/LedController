@@ -144,7 +144,7 @@ static class Keyboard
     }
 
     // HIDP_CAPS: 0 uso, 1 página, 2 a 4 tamanho dos relatórios de entrada, saída e feature. null se o Windows não deixa consultar.
-    static ushort[] Caps(string path)
+    internal static ushort[] Caps(string path)
     {
         using (SafeFileHandle h = CreateFileW(path, 0, 3, IntPtr.Zero, 3, 0, IntPtr.Zero))
         {
@@ -165,7 +165,7 @@ static class Keyboard
             .ConvertAll(c => c[1].ToString("X4") + "/" + c[0].ToString("X4") + " " + c[2] + "/" + c[3] + "/" + c[4]);
     }
 
-    static List<string> Paths()
+    internal static List<string> Paths()
     {
         var paths = new List<string>();
         Guid hid;
@@ -193,7 +193,7 @@ static class Keyboard
         return paths;
     }
 
-    static SafeFileHandle Open(string path) { return CreateFileW(path, 0xC0000000, 3, IntPtr.Zero, 3, 0, IntPtr.Zero); }
+    internal static SafeFileHandle Open(string path) { return CreateFileW(path, 0xC0000000, 3, IntPtr.Zero, 3, 0, IntPtr.Zero); }
 
     [StructLayout(LayoutKind.Sequential)] struct Interface { public int Size; public Guid Class; public int Flags; public IntPtr Reserved; }
 
@@ -201,7 +201,7 @@ static class Keyboard
     [DllImport("hid")] [return: MarshalAs(UnmanagedType.U1)] static extern bool HidD_GetPreparsedData(SafeFileHandle device, out IntPtr parsed);
     [DllImport("hid")] [return: MarshalAs(UnmanagedType.U1)] static extern bool HidD_FreePreparsedData(IntPtr parsed);
     [DllImport("hid")] static extern int HidP_GetCaps(IntPtr parsed, [Out] ushort[] caps);
-    [DllImport("hid")] [return: MarshalAs(UnmanagedType.U1)] static extern bool HidD_SetFeature(SafeFileHandle device, byte[] report, int size);
+    [DllImport("hid")] [return: MarshalAs(UnmanagedType.U1)] internal static extern bool HidD_SetFeature(SafeFileHandle device, byte[] report, int size);
     [DllImport("hid")] [return: MarshalAs(UnmanagedType.U1)] static extern bool HidD_GetFeature(SafeFileHandle device, [In, Out] byte[] report, int size);
     [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern SafeFileHandle CreateFileW(string path, uint access, int share, IntPtr security, int creation, int flags, IntPtr template);
     [DllImport("setupapi", CharSet = CharSet.Unicode)] static extern IntPtr SetupDiGetClassDevsW(ref Guid guid, string enumerator, IntPtr window, int flags);

@@ -57,6 +57,9 @@ class Effect
         new Effect(100, "Desligado", false, false, false, 0),
     };
 
+    // O mouse HyperX só recebe uma cor: "Desligado" manda preto.
+    public static readonly Effect[] Mouse = { All[0], All[9] };
+
     public static Effect ByMode(int mode)
     {
         return Array.Find(All, e => e.Mode == mode) ?? Array.Find(Keyboard, e => e.Mode == mode);
