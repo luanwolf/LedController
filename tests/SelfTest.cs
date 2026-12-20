@@ -11,7 +11,7 @@ class FakeStick
 {
     public int Addr = 0x77, Slot, Reg;
     public Dictionary<int, int> Mem = new Dictionary<int, int>();
-    public bool Saved;
+    public bool Saved, NoQuickRead; // NoQuickRead: só responde à leitura de registro
 
     public FakeStick(int slot, string version, int leds)
     {
@@ -39,6 +39,7 @@ static class SelfTest
             int result = -1;
             foreach (FakeStick s in sticks.FindAll(x => x.Addr == addr))
             {
+                if (s.NoQuickRead && read && protocol == 1) continue;
                 result = 0;
                 if (read && protocol == 2 && cmd >= 0xA0 && cmd < 0xB0) result = cmd - 0xA0;
                 else if (read && protocol == 2 && cmd == 0x81) result = s.Get(s.Reg);
@@ -121,7 +122,19 @@ static class SelfTest
         }
 
         var strange = new List<FakeStick> { new FakeStick(0, "OUTRO-CHIP-0001", 5) };
-        Check(Ene.Apply(Bus(strange, new List<int>()), 1, 2, false, Color.Red) == 0 && !strange[0].Mem.ContainsKey(0x8021), "chip desconhecido é ignorado");
+        Check(Ene.Apply(Bus(strange, new List<int>()), 1, 2, false, Color.Red) == Ene.Strange && !strange[0].Mem.ContainsKey(0x8021), "chip desconhecido é ignorado e avisado");
+        // Pentes que outro programa (SignalRGB) já tirou de 0x77 para um endereço do fim da lista.
+        var moved = new List<FakeStick> { new FakeStick(0, "AUMA0-E6K5-0107", 0) { Addr = 0x39 }, new FakeStick(1, "AUMA0-E6K5-0107", 0) { Addr = 0x3A, NoQuickRead = true } };
+        moved.ForEach(s => s.Mem[0x1C03] = 8);
+        var movedWrites = new List<int>();
+        Check(Ene.Apply(Bus(moved, movedWrites), 1, 2, false, Color.Red) == 2 && moved.TrueForAll(s => s.Saved && s.Addr < 0x3E), "pentes em 0x39/0x3A, inclusive sem leitura simples");
+        Check(movedWrites.TrueForAll(a => a == 0x39 || a == 0x3A), "só escreve nos pentes achados");
+        // SSD: o mesmo chip, um registro por comando NVMe.
+        byte[] cmd = Spectrix.Build(false, 0x8021, 7);
+        Check(cmd[80] == 0xFB && BitConverter.ToUInt32(cmd, 128) == (0x2180u << 16 | 0x67 << 1) && BitConverter.ToUInt32(cmd, 132) == 0x01100001 && cmd[0xD0] == 7
+            && BitConverter.ToUInt32(cmd, 32) == 1 && BitConverter.ToUInt32(cmd, 48) == 0xD0, "comando NVMe de escrita do S40G");
+        cmd = Spectrix.Build(true, 0x1000, 0);
+        Check(cmd[80] == 0xFA && BitConverter.ToUInt32(cmd, 132) == 0x81100001 && BitConverter.ToUInt32(cmd, 36) == 1 && BitConverter.ToUInt32(cmd, 52) == 0xD0, "comando NVMe de leitura do S40G");
         Check(Ene.Apply((a, r, c, p, d) => -1, 1, 2, false, Color.Red) == 0, "barramento vazio");
         var micron = new FakeStick(0, "AUDA0-E6K5-0101", 5) { Addr = 0x70 };
         foreach (char ch in "Micron") micron.Mem[0x1030 + "Micron".IndexOf(ch)] = ch;
@@ -147,7 +160,8 @@ static class SelfTest
         Check(pkb92.Target == "teclado" && pkb92.Effects == Effect.Keyboard && pkb92.Support == Support.Controllable, "teclado PKB92 controlável");
         Check(usb(@"USB\VID_FFFF&PID_FFFF\1", false).Support == Support.Unknown && usb(@"USB\VID_FFFF&PID_FFFF\1", true).Support == Support.Known, "desconhecido e Iluminação Dinâmica");
         Check(Scanner.ClassifyGpu("x", @"PCI\VEN_10DE&DEV_1B82&SUBSYS_243519DA&REV_A1\4", models).Id == "10DE:1B82 19DA:2435" && Scanner.ClassifyGpu("x", @"ROOT\DISPLAY\0", models) == null, "placa de vídeo real e virtual");
-        Check(Scanner.ClassifyDisk("XPG SPECTRIX S40G").Support == Support.Known && Scanner.ClassifyDisk("ST2000DM005").Support == Support.Unknown, "discos com e sem LED");
+        Check(Scanner.ClassifyDisk("XPG SPECTRIX S40G").Target == "ssd" && Scanner.ClassifyDisk("XPG SPECTRIX S20G").Support == Support.Known
+            && Scanner.ClassifyDisk("ST2000DM005").Support == Support.Unknown, "discos com e sem LED");
         Check(Scanner.ClassifyMemory("m", true, true, 4).Support == Support.Controllable && Scanner.ClassifyMemory("m", true, true, Ene.Strange).Support == Support.Known
             && Scanner.ClassifyMemory("m", false, true, null).Support == Support.Unknown && Scanner.ClassifyMemory("m", true, true, PawnIo.BusError).Support == Support.Unverified, "memórias em cada situação");
 

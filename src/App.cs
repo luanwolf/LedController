@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("LED Controller")]
 [assembly: AssemblyCompany(Installer.Publisher)]
 [assembly: AssemblyCopyright("© 2026 Heyash Softwares. GPL-2.0-or-later")]
-[assembly: AssemblyVersion("0.3.3")]
+[assembly: AssemblyVersion("0.3.4")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 static class Program
@@ -73,6 +73,7 @@ static class Program
         switch (a[1])
         {
             case "memoria": return PawnIo.Apply(look);
+            case "ssd": return Spectrix.Apply(look);
             case "teclado": return Array.IndexOf(Effect.Keyboard, look.Effect) < 0 ? PawnIo.BusError : Keyboard.Apply(look);
             default: return PawnIo.BusError;
         }
@@ -370,7 +371,7 @@ class MainForm : Form
     static int? SavedChips(string memory)
     {
         object value = Registry.GetValue(DeviceKey(new Device { Kind = "Memória", Name = memory }), "Chips", null);
-        return value is int && (int)value > 0 ? (int?)value : null;
+        return value is int && ((int)value > 0 || (int)value == Ene.Strange) ? (int?)value : null;
     }
 
     // null se não há nada salvo ou se o efeito não existe neste aparelho.
@@ -688,7 +689,7 @@ class MainForm : Form
         SaveSettings();
         Device device = current; // a seleção pode mudar enquanto o Windows pede permissão
         if (device.Target == "teclado") { await ApplyKeyboard(device); return; }
-        if (!PawnIo.Installed)
+        if (device.Target == "memoria" && !PawnIo.Installed)
         {
             status.Text = "Sua escolha foi salva, mas falta instalar o driver PawnIO para mudar as memórias.";
             return;
@@ -712,8 +713,8 @@ class MainForm : Form
             DescribeRows();
         }
         // O resultado também diz se o chip é compatível; a lista precisa refletir isso.
-        if (result == 0 || result > 0 && device.Support != Support.Controllable) await Verified(device, result);
-        status.Text = Describe(result);
+        if (device.Target == "memoria" && (result == 0 || result == Ene.Strange || result > 0 && device.Support != Support.Controllable)) await Verified(device, result);
+        status.Text = device.Target == "ssd" ? (result > 0 ? "Aplicado no SSD." : result == 0 ? "O SSD XPG SPECTRIX S40G não foi encontrado." : Describe(result)) : Describe(result);
     }
 
     // O teclado fala por HID comum: sem driver e sem permissão de administrador.
@@ -755,7 +756,8 @@ class MainForm : Form
 
     Task Verified(Device device, int result)
     {
-        Registry.SetValue(DeviceKey(device), "Chips", Math.Max(0, result));
+        // Erro de acesso não diz nada sobre o chip: guardar 0 tiraria a memória da lista.
+        if (result >= 0 || result == Ene.Strange) Registry.SetValue(DeviceKey(device), "Chips", result);
         return Search(result);
     }
 
@@ -778,6 +780,7 @@ class MainForm : Form
         switch (result)
         {
             case 0: return "Nenhuma memória com LED compatível foi encontrada.";
+            case Ene.Strange: return "O chip de LED respondeu, mas esta versão ainda não tem suporte. Nada foi alterado.";
             case PawnIo.NoDriver: return "Falta o driver PawnIO.";
             case PawnIo.NoModule: return "Esta cópia do app foi compilada sem o módulo SmbusPIIX4.bin.";
             case PawnIo.NoAccess: return "O driver PawnIO recusou o acesso.";

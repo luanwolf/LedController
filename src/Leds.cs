@@ -113,7 +113,8 @@ static class Ene
     // Resultados especiais de Scan
     public const int Unmapped = 100, Strange = -10;
     // Só endereços de controladores ENE. Nunca incluir 0x30-0x37 nem 0x50-0x57: é o SPD, e escrever lá inutiliza o pente.
-    static readonly int[] Addresses = { 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x66, 0x67 };
+    // Os do fim são os que o OpenRGB também procura: outro programa (SignalRGB, Aura) pode ter deixado o pente lá.
+    static readonly int[] Addresses = { 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x66, 0x67, 0x4F, 0x39, 0x3A, 0x3B, 0x3C, 0x3D };
 
     const int Byte = 1, ByteData = 2, WordData = 3;
 
@@ -139,7 +140,8 @@ static class Ene
 
     static bool Present(SmbusXfer bus, int addr)
     {
-        return bus(addr, true, 0, Byte, 0) >= 0;
+        // Alguns chips não respondem à leitura simples, só à de registro.
+        return bus(addr, true, 0, Byte, 0) >= 0 || bus(addr, true, 0x00, ByteData, 0) >= 0;
     }
 
     // Só leitura: os registros A0-AF de um ENE devolvem 0 a 15.
@@ -213,36 +215,39 @@ static class Ene
         return count > 0 ? count : strange ? Strange : 0;
     }
 
-    // Retorna quantos pentes foram atualizados.
+    // Retorna quantos pentes foram atualizados, ou Strange se só achou chips de versão desconhecida.
     public static int Apply(SmbusXfer bus, int mode, int speed, bool reverse, Color color)
     {
         Remap(bus);
         int done = 0;
+        bool strange = false;
         foreach (int addr in Addresses)
+            if (IsEne(bus, addr)) { if (ApplyAt(bus, addr, mode, speed, reverse, color)) done++; else strange = true; }
+        return done > 0 ? done : strange ? Strange : 0;
+    }
+
+    // false se a versão do chip não é suportada: aí nada é escrito.
+    public static bool ApplyAt(SmbusXfer bus, int addr, int mode, int speed, bool reverse, Color color)
+    {
+        int[] layout = Layout(bus, addr);
+        if (layout == null) return false;
+        int colors = layout[0];
+
+        int leds = Math.Min(Read(bus, addr, layout[1]), colors == 0x8160 ? 32 : 5);
+        for (int i = 0; i < leds; i++)
         {
-            if (!IsEne(bus, addr)) continue;
-
-            int[] layout = Layout(bus, addr);
-            if (layout == null) continue;
-            int colors = layout[0];
-
-            int leds = Math.Min(Read(bus, addr, layout[1]), colors == 0x8160 ? 32 : 5);
-            for (int i = 0; i < leds; i++)
-            {
-                Write(bus, addr, colors + i * 3, color.R);
-                Write(bus, addr, colors + i * 3 + 1, color.B); // a ordem do chip é R, B, G
-                Write(bus, addr, colors + i * 3 + 2, color.G);
-            }
-            Write(bus, addr, 0x8020, 0);
-            Write(bus, addr, 0x8021, mode);
-            Write(bus, addr, 0x8022, speed);
-            Write(bus, addr, 0x8023, reverse ? 1 : 0);
-            Write(bus, addr, 0x80A0, 0x01);
-            if (Read(bus, addr, 0x8021) != mode) throw new IOException("Verificação");
-            Write(bus, addr, 0x80A0, 0xAA); // grava no chip: sobrevive a desligar o PC
-            done++;
+            Write(bus, addr, colors + i * 3, color.R);
+            Write(bus, addr, colors + i * 3 + 1, color.B); // a ordem do chip é R, B, G
+            Write(bus, addr, colors + i * 3 + 2, color.G);
         }
-        return done;
+        Write(bus, addr, 0x8020, 0);
+        Write(bus, addr, 0x8021, mode);
+        Write(bus, addr, 0x8022, speed);
+        Write(bus, addr, 0x8023, reverse ? 1 : 0);
+        Write(bus, addr, 0x80A0, 0x01);
+        if (Read(bus, addr, 0x8021) != mode) throw new IOException("Verificação");
+        Write(bus, addr, 0x80A0, 0xAA); // grava no chip: sobrevive a desligar o PC
+        return true;
     }
 }
 
@@ -327,5 +332,75 @@ static class PawnIo
             }
         }
         finally { pawnio_close(handle); }
+    }
+}
+
+// SSD XPG SPECTRIX S40G: o mesmo chip ENE, em 0x67, acessado por comandos NVMe do fabricante. Exige administrador.
+// Adaptado do ENESMBusInterface_SpectrixS40G_Windows do OpenRGB, de Adam Honse (CalcProgrammer1), GPL-2.0-or-later.
+static class Spectrix
+{
+    const int Chip = 0x67, Data = 0xD0; // Data: onde o dado vai e volta dentro do STORAGE_PROTOCOL_COMMAND
+    const uint ProtocolCommand = 0x2DD3C0; // IOCTL_STORAGE_PROTOCOL_COMMAND
+
+    [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern int QueryDosDevice(string name, char[] buffer, int size);
+    [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern Microsoft.Win32.SafeHandles.SafeFileHandle CreateFile(string path, uint access, uint share, IntPtr security, uint mode, uint flags, IntPtr template);
+    [DllImport("kernel32", SetLastError = true)]
+    static extern bool DeviceIoControl(Microsoft.Win32.SafeHandles.SafeFileHandle device, uint code, byte[] input, int inSize, byte[] output, int outSize, out int returned, IntPtr overlapped);
+
+    static string Find()
+    {
+        var names = new char[1 << 20];
+        int length = QueryDosDevice(null, names, names.Length);
+        foreach (string name in new string(names, 0, Math.Max(length, 0)).Split('\0'))
+            if (name.IndexOf("SCSI#Disk&Ven_NVMe&Prod_XPG_SPECTRIX_S40#", StringComparison.OrdinalIgnoreCase) >= 0) return name;
+        return null;
+    }
+
+    // Comando NVMe de administração com um byte de dado.
+    public static byte[] Build(bool read, int reg, int value)
+    {
+        var b = new byte[512];
+        Action<int, uint> put = (at, v) => BitConverter.GetBytes(v).CopyTo(b, at);
+        put(0, 1);                          // Version
+        put(4, 84);                         // Length = sizeof(STORAGE_PROTOCOL_COMMAND)
+        put(8, 3);                          // ProtocolTypeNvme
+        put(12, 0x80000000);                // STORAGE_PROTOCOL_COMMAND_FLAG_ADAPTER_REQUEST
+        put(24, 64);                        // CommandLength: comando NVMe
+        put(28, 0x40);                      // ErrorInfoLength
+        put(read ? 36 : 32, 1);             // um byte para ler ou escrever
+        put(40, 1);                         // TimeOutValue
+        put(44, 0x90);                      // ErrorInfoOffset
+        put(read ? 52 : 48, Data);          // onde fica o byte
+        put(56, 1);                         // STORAGE_PROTOCOL_SPECIFIC_NVME_ADMIN_COMMAND
+        b[80] = (byte)(read ? 0xFA : 0xFB); // CDW0: código do fabricante
+        put(80 + 48, (uint)(((reg << 8 & 0xFF00) | (reg >> 8 & 0xFF)) << 16 | Chip << 1)); // CDW12
+        put(80 + 52, read ? 0x81100001u : 0x01100001u); // CDW13
+        if (!read) b[Data] = (byte)value;
+        return b;
+    }
+
+    // Retorna 1 se aplicou, 0 se o SSD não está no PC, Ene.Strange se o chip tem versão desconhecida, ou um código de PawnIo.
+    public static int Apply(Look look)
+    {
+        if (Array.IndexOf(Effect.All, look.Effect) < 0) return PawnIo.BusError;
+        string name = Find();
+        if (name == null) return 0;
+        using (var drive = CreateFile(@"\\?\" + name.ToLowerInvariant(), 0xC0000000, 3, IntPtr.Zero, 3, 0, IntPtr.Zero))
+        {
+            if (drive.IsInvalid) return PawnIo.NoAccess;
+            // Ene fala SMBus: a escrita em 0x00 escolhe o registro, 0x81 lê e 0x01 escreve.
+            int reg = 0;
+            SmbusXfer bus = (addr, read, cmd, protocol, data) =>
+            {
+                if (cmd == 0x00 && !read) { reg = (data & 0xFF) << 8 | data >> 8; return 0; }
+                byte[] b = Build(read, reg, data);
+                int returned;
+                if (!DeviceIoControl(drive, ProtocolCommand, b, b.Length, b, b.Length, out returned, IntPtr.Zero)) return -1;
+                return read ? b[Data] : 0;
+            };
+            try { return Ene.ApplyAt(bus, Chip, look.Effect.Mode, 4 - look.Speed, look.Reverse && look.Effect.HasDirection, look.Color) ? 1 : Ene.Strange; }
+            catch (IOException) { return PawnIo.BusError; }
+        }
     }
 }

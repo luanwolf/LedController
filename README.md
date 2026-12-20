@@ -10,7 +10,7 @@
   </p>
 </div>
 
-Troque a cor e o efeito dos LEDs das memórias RAM e do teclado Philco PKB92 pelo mesmo app, sem instalar o programa do
+Troque a cor e o efeito dos LEDs das memórias RAM, do SSD XPG SPECTRIX S40G e do teclado Philco PKB92 pelo mesmo app, sem instalar o programa do
 fabricante.
 
 **Por enquanto ele funciona com poucos aparelhos.** Confira a lista antes de baixar.
@@ -26,6 +26,7 @@ Feito por **Heyash**.
 | Aparelho | Do que precisa | Onde foi testado |
 | --- | --- | --- |
 | Memórias RAM com chip de LED ENE ("Aura") | Placa-mãe **AMD** e o driver [PawnIO](https://pawnio.eu/) | 4 pentes GeIL DDR4 numa ASUS PRIME X370-A. Outras marcas usam o mesmo chip e podem funcionar, mas ainda não foram testadas |
+| SSD XPG SPECTRIX S40G | Permissão de administrador ao aplicar | Ainda não foi testado num SSD de verdade. Usa os mesmos comandos do OpenRGB |
 | Teclado Philco PKB92 | Só o cabo USB | Um teclado. Os efeitos funcionam, mas ainda falta conferir se todas as cores saem certas |
 
 ### NÃO funciona
@@ -38,7 +39,7 @@ Feito por **Heyash**.
 | Mouse, headset e mousepad | Nenhum modelo tem suporte |
 | LEDs da placa-mãe e fitas ligadas nela | Sem suporte, inclusive em placas com Aura, Mystic Light ou RGB Fusion |
 | Placa de vídeo | Sem suporte |
-| SSD e HD com LED | Sem suporte |
+| Outros SSDs e HDs com LED | Sem suporte |
 | Fans e water cooler | Sem suporte. Os que têm controle remoto ou cor fixa nem aparecem para o Windows, porque o PC só manda energia para eles |
 
 > [!WARNING]

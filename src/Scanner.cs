@@ -27,8 +27,8 @@ class Device
     // Cada aparelho tem a própria luz: a que está em edição e a última que ele confirmou. Look é null se não há controle.
     public Look Look, Applied;
 
-    // shortcut: só as memórias e o teclado PKB92 têm protocolo. Para outro tipo, incluir aqui, em Program.ApplyFromArgs e no Scanner.
-    public string Target { get { return Support > Support.Unverified ? null : Kind == "Memória" ? "memoria" : Kind == "Teclado" ? "teclado" : null; } }
+    // shortcut: só as memórias, o SSD SPECTRIX S40G e o teclado PKB92 têm protocolo. Para outro tipo, incluir aqui, em Program.ApplyFromArgs e no Scanner.
+    public string Target { get { return Support > Support.Unverified ? null : Kind == "Memória" ? "memoria" : Kind == "Teclado" ? "teclado" : Kind == "Disco" ? "ssd" : null; } }
     public Effect[] Effects { get { return Target == "teclado" ? Effect.Keyboard : Effect.All; } }
     public int MaxSpeed { get { return Target == "teclado" ? 3 : 4; } }
 
@@ -120,6 +120,8 @@ static class Scanner
 
     public static Device ClassifyDisk(string model)
     {
+        if (Regex.IsMatch(model, @"SPECTRIX S40G", RegexOptions.IgnoreCase))
+            return new Device { Kind = "Disco", Name = model, Support = Support.Unverified, Note = "O app confere o chip de LED quando você aplica" };
         bool led = Regex.IsMatch(model, @"SPECTRIX|RGB", RegexOptions.IgnoreCase);
         return new Device { Kind = "Disco", Name = model, Support = led ? Support.Known : Support.Unknown, Note = led ? "Modelo com LED" : "Sem indicação de LED no nome",
             Advice = led ? Device.Blocked : "Pelo nome, este disco não tem LED." };
@@ -142,6 +144,7 @@ static class Scanner
         else if (chips == Ene.Strange) { d.Support = Support.Known; d.Note = "O chip de LED é da família certa, mas esta versão ainda não tem suporte"; }
         else if (chips == 0)
         {
+            d.Support = Support.Known; // continua na lista, para dar para verificar de novo
             d.Note = "Nenhum chip de LED compatível foi encontrado";
             d.Advice = "Estas memórias podem não ter LED ou usar um chip que o app não conhece.\n\nSe elas acendem, feche os outros programas de RGB e clique em Verificar memórias.";
         }
